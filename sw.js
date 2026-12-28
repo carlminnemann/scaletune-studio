@@ -8,10 +8,12 @@
    localhost). Served over plain http:// on a LAN address it will not install,
    and the app still works — just without the offline cache. */
 
-const CACHE = 'scaletune-lab-v97';
+const CACHE = 'scaletune-studio-v1';
 const ASSETS = [
   './',
   './index.html',
+  './app.css',
+  './app.js',
   './manifest.webmanifest',
   './vendor/soundfont-player.min.js',
   './vendor/piano-real-aac.js',

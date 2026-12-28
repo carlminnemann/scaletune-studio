@@ -1,0 +1,2460 @@
+:root{
+  color-scheme:dark;
+  /* Three greys that were not three greys: the steps between them measured
+     1.085 and 1.094, which is nothing — a panel did not read as sitting on the
+     page, and a fold inside a panel did not read as sitting inside it. The
+     ground drops most, because that is the only direction with room: below #222
+     the whole span down to black is worth 1.32:1, so the levels have to be won
+     by darkening the page rather than by lightening the panels. Even steps of
+     about 1.2 now, which is where a surface starts to look like a surface. */
+  /* The buttons are the app: they were 1.19 brighter than the ground they sit on
+     and the step did not read as an edge on a phone in daylight. The panels come
+     up and the page stays where it was, so the ladder is the same ladder with a
+     longer first rung — 1.45 now, and the lines on it come up with it. */
+  --bg:#060606;--bg2:#262626;--bg3:#343434;
+  /* The lines rise with the surfaces they are drawn on, or the panels gain their
+     edges only to lose their outlines. */
+  --border:#444;--border2:#585858;--border3:#6a6a6a;
+  /* The muted grey was #666, which is 2.8:1 on this ground — under the readable
+     minimum, and it carried the group labels and the info lines, which are text
+     you have to read. Raised until it clears, with the secondary grey lifted
+     with it so the three levels stay three levels. */
+  /* Measured against the palest surface each one ever sits on — #222 in the
+     dark it is now #2b2b2b, the cream panels in the light. The old --text3 came out at 4.61:1 and
+     4.67:1: over the standard's 4.5 for normal reading text, and this is not
+     normal reading text. It is 10 and 11px labels read at arm's length on a
+     stand with the room lit. These reach 7:1, which is the point where the eye
+     stops working for it — and no further, or the labels would start competing
+     with the values they name. */
+  /* Raising the muted grey to 7:1 pushed it into the secondary one: #b0b0b0 and
+     #acacac stood 1.047 apart, which is the same colour twice. Both rise off the
+     new palest surface — the muted grey keeps its 7:1 there, and the secondary
+     one goes above it again, so the ladder is a ladder. */
+  --text:#eee;--text2:#c8c8c8;--text3:#b8b8b8;
+  --blue:#f0f0f3;--blue-bg:#42424a;   /* selections inside panels: grey, not blue */
+  /* One green in the app, and it is the wordmark's: what is sounding now, the
+     starting degree, and a tuner sitting on the note all wear it. */
+  --green:#8d9c93;--green-bg:#2e3a34;--green-hi:#c3d0c8;
+  --yellow:#eab308;--yellow-bg:#3a2a00;
+  --red:#ef4444;--red-bg:#450a0a;
+  /* The transport while it runs: red, but matte — the same muted weight as the
+     green, not the deep blood red it was. Its own tokens, because the bright red
+     still flashes the accented beat and that mark is worth keeping. */
+  --stop:#c98d86;--stop-bg:#6e3b38;--stop-fg:#f9efed;
+  /* The same hue at reading weight, for the things that take something
+     away. Stop is filled because the transport is running; a Clear is not
+     running, so it is written in the colour rather than wearing it. */
+  /* Reads as a word on a button, so it is held to the same 7:1 as the rest. */
+  --wipe:#ddaca6;--wipe-bd:#6a4844;
+  /* the mode row is top-level navigation, so it gets a hue of its own that
+     none of the in-panel selections use */
+  /* The selection colour, taken from the wordmark's own grey-green. --mode is
+     the tint itself, for borders and for text on a panel; --mode-fg is the text
+     that sits ON the fill, which has to be near-white to be read. */
+  --mode:#8d9c93;--mode-bg:#2e3a34;--mode-fg:#eef3ef;
+  /* Three weights for a hit, and now three colours rather than three shades of
+     one: grey, green, red, which are three the app already owns. Luminance alone
+     was doing the telling and it was doing it too quietly.
+
+     Muted, not vivid. The first pass at three colours reached for saturation to
+     separate them and they shouted; these are matte, and the separating is done
+     by hue and brightness together instead. The red is the app's own matte one
+     — the tone the transport wears, not the bright red that flashes a beat —
+     and the green is the wordmark's with a little of the grey taken out, which
+     is what a grey beside it needs to be a different colour at all.
+
+     Chroma 0, 15 and 23, against 22 and 65 in the pass that was too strong. */
+  --hit1:#5f5f5f;--hit2:#86a493;--hit3:#c58e86;
+  --brand:#8d9c93;      /* muted grey-green, for the wordmark capitals */
+  /* The help mark: the plainest ink there is, so it reads as a mark rather
+     than as a warning. Red is the transport's and the accents', and a ? is
+     never the loudest thing on a screen. */
+  --qink:#ffffff;--qbd:#6a6a6a;
+  --fader:#e8e8ec;      /* the part of a fader that is filled in */
+  --r:8px;
+  /* One spacing scale and one control height. There were fifteen different
+     vertical gaps and eleven different control heights before this; that is
+     what made the panels read as careless rather than calm. */
+  --s1:4px;--s2:8px;--s3:12px;--s4:18px;--s5:24px;
+  --h:36px;
+  /* Where the light comes from. One direction for the whole app — from above —
+     so a button is lit on its top edge, shaded on its bottom one, and sits on a
+     shadow of its own. Pressed, the shadow goes inside it. */
+  --lift-hi:rgba(255,255,255,.16);--lift-lo:rgba(0,0,0,.32);
+  --lift-sh:0 1px 2px rgba(0,0,0,.5),0 8px 18px rgba(0,0,0,.42);
+  --lift-in:0 4px 12px rgba(0,0,0,.5) inset;
+  /* The line of light along the top edge — what makes a surface look wet rather
+     than painted. Gloss and matte were telling each other apart by a shadow
+     nobody could see; this is the difference you notice first. */
+  --sheen:rgba(255,255,255,.3);
+  --toque:rgba(255,255,255,.5);
+  /* The tuner reads at arm's length while both hands are busy, so its two
+     answers are the app's own red and green taken up in brightness until they
+     carry across a room. Nothing else wears these. */
+  --afina-mal:#ff5f52;--afina-bem:#57d98d;
+  /* Right and wrong, fixed. Every other colour in the app belongs to the
+     palette; these two belong to the answer. */
+  --certo:#4ade80;--certo-bg:#10331f;--certo-fg:#dcfce7;
+  --errado:#ff6b5e;--errado-bg:#3a1512;--errado-fg:#ffe4e0;
+  --premido:1.22;          /* how much a button brightens under the finger */
+}
+/* Accent colours are darkened for light mode: the same hue that reads as a
+   highlight on black becomes unreadable as text on a pale tint. */
+/* Warm paper rather than white: easier on the eyes under stage and practice-room
+   lighting, and it stops the page glaring next to a dark instrument. */
+:root[data-theme="light"]{
+  color-scheme:light;
+  /* Paper, not a sheet of white: 65% brightness, so coming from the dark theme
+     is a change of light and not a flash. The panels and the borders come down
+     with it — a bright panel on a dimmed page gives the glare back inverted. */
+  /* The same on paper: the page goes down a shade and the cards come up one, so
+     a button is read as a card and not as a slightly different patch of paper. */
+  --bg:#d6cba8;--bg2:#f2ecd9;--bg3:#e2d8bd;
+  --border:#c0b28c;--border2:#a89777;--border3:#8d7d5c;
+  /* The greys come down with the paper. On the old near-white they cleared the
+     readable minimum; on this tone the muted grey fell to 3.5:1, so it is
+     darkened until it clears again — the paper stays the tone chosen, the text
+     stops paying for it. */
+  /* The same collapse as in the dark, and inverted on top of it: the muted grey
+     had ended up darker than the secondary one, so the ladder ran backwards.
+     The muted grey holds its 7:1 on the palest paper and the secondary one
+     moves down between it and the ink. */
+  --text:#2b2418;--text2:#332d21;--text3:#3a362a;
+  --blue:#f7f3e8;--blue-bg:#5f5a4c;   /* inverted: on paper the selected chip goes dark */
+  --green:#3f5147;--green-bg:#cdd6d0;--green-hi:#2f3f36;
+  --yellow:#7c4a0c;--yellow-bg:#f2e2b4;
+  --red:#b91c1c;--red-bg:#f9dedb;
+  /* On paper a pale tint reads as pink, so it is solid, the way the selected
+     chip is. */
+  --stop:#7d443d;--stop-bg:#9c5a52;--stop-fg:#faf0ee;
+  --qink:#000000;--qbd:#8d846c;
+  --fader:#3f3b30;      /* on paper the ink is dark, or the fill vanishes */
+  /* Darker than --stop: that tone was made to carry white on a fill, and
+     as ink on the paper it measured 4.43:1, just under the readable
+     minimum. At this shade it is 4.87:1. */
+  /* The clear colour is a word on a button, not a decoration: it was the last
+     normal text under 5:1 on the cream. */
+  --wipe:#5f2f29;--wipe-bd:#b98f85;
+  /* --mode also writes the italic line beside a closed family, which sits on the
+     darkest paper, so the ink is a shade deeper than the fill. On the chip
+     itself that shade is only the border, invisible against it. */
+  --mode:#3f5147;--mode-bg:#5c6f63;--mode-fg:#f3f6f3;
+  /* The same three, going dark into the paper instead of bright out of the
+     dark. The grey is a true neutral against a warm ground, which is what makes
+     it read as the quiet one and not as another shade of the green. */
+  --hit1:#868680;--hit2:var(--green);--hit3:var(--stop);
+  --brand:#5c6f63;      /* darkened: the dark-theme tone vanishes on paper */
+  /* On paper the same two have to go the other way to stay bright against a
+     warm ground: saturated rather than pale. */
+  --afina-mal:#d92b1f;--afina-bem:#1c8f52;
+  --certo:#12703c;--certo-bg:#cdeedb;--certo-fg:#0b3d22;
+  --errado:#c1291c;--errado-bg:#f6d5d1;--errado-fg:#5a140e;
+  --premido:0.92;          /* on paper it darkens instead */
+  /* On paper the relief is the other way round in weight: the highlight has to
+     be strong enough to read on a warm ground, and the shadows soft, or the
+     boxes look printed on top of the page rather than raised out of it. */
+  --lift-hi:rgba(255,255,255,.95);--lift-lo:rgba(0,0,0,.14);
+  --lift-sh:0 1px 2px rgba(60,45,20,.28),0 8px 18px rgba(60,45,20,.22);
+  --lift-in:0 4px 12px rgba(60,45,20,.3) inset;
+  --sheen:rgba(255,255,255,.95);
+  /* A white bloom on cream is invisible, which is exactly what he saw: on paper
+     the light of a tap is a shadow rather than a light. */
+  --toque:rgba(52,40,18,.34);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+/* iOS grows the text of a block it thinks is too narrow to read, which makes a
+   screen that fits on every other browser overflow on a phone — and the app
+   measures what it lays out, so it never knew. The sizes here are chosen. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* The app is a frame with a scrolling middle: the name and its two buttons, the
+   modes, and Start hold their places, and only the settings move under them.
+   The page itself never scrolls, so there is no rubber-band, and the Start
+   button cannot be left behind however long a panel gets. */
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  padding:calc(1rem + env(safe-area-inset-top)) calc(1rem + env(safe-area-inset-right))
+          calc(0.4rem + env(safe-area-inset-bottom)) calc(1rem + env(safe-area-inset-left))}
+/* dvh follows the phone's URL bar as it hides and shows; vh above it as the
+   fallback for browsers that do not know dvh */
+@supports(height:100dvh){html,body{height:100dvh}}
+/* An iPad reports the wrong height on the first paint and nothing measures
+   again until the device is turned, which is how the Start button went missing
+   in portrait and came back after a rotation. Where the window can be measured,
+   the measurement wins. */
+html,body{height:var(--app-h,100dvh)}
+.container{max-width:560px;margin:0 auto;height:100%;display:flex;flex-direction:column}
+/* min-height:0, or a flex child refuses to shrink below its content and the
+   scrolling never starts */
+.scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;margin:0 -4px;padding:0 4px 4px}
+
+/* One column, at every size and in both orientations. Two columns were tried on
+   a wide screen and read as lopsided; scaling the column up to fill read as
+   oversized. The column stays the size it was designed at.                  */
+
+/* The side columns match the buttons, so the wordmark sits optically centred
+   between them however many there are. Three of them is 110px on the right, and
+   the name gives way rather than being written over. */
+/* Three buttons of 34 and two gaps of 6 is 116, and the side columns have to be
+   that or the name is written over. Below 400px the buttons come down to 30 —
+   .header .theme-btn, because the plain .theme-btn rule comes later in the file
+   and would otherwise win. */
+.header{display:grid;grid-template-columns:var(--headside) minmax(0,1fr) var(--headside);
+  align-items:center;gap:6px;margin-bottom:var(--s4);flex:0 0 auto;--headside:128px}
+/* Two a side at most now, so each can be bigger than when there were three. */
+.header .theme-btn{width:38px;height:38px;font-size:16px}
+/* The two that belong to the work sit against the name — undo on its left, the
+   drawer on its right — and the guide keeps the far corner to itself, which is
+   where a thing you consult rather than use belongs. */
+/* The left group is shrink-to-fit and pushed to the end of its column, so the
+   undo already sits against the name. The right group has to fill its column
+   instead — otherwise it is only as wide as its two buttons and there is
+   nothing for an auto margin to spend. */
+.header>.head-btns:last-of-type{justify-self:stretch;justify-content:flex-start}
+#help-toggle{margin-left:auto}
+.header h1.wordmark{min-width:0;white-space:nowrap}
+@media(max-width:400px){
+  .header{--headside:116px}
+  .header .theme-btn{width:34px;height:34px;font-size:15px}
+  .header{--wordmark:20px}
+}
+/* Below this the three buttons have to give the name room of its own, rather
+   than the name giving way to them. */
+@media(max-width:365px){
+  .header{--headside:104px;gap:4px}
+  .head-btns{gap:4px}
+  .header .theme-btn{width:32px;height:32px;font-size:14px}
+}
+/* On a 320 screen the name was at its 13px floor and still needed 80 pixels in
+   a box of 72: the lab mark — the one thing that says which of the two apps
+   this is — was being drawn under the disk. The buttons do not need the width
+   they are given here, so the columns give sixteen pixels back to the name. */
+@media(max-width:345px){
+  .header{--headside:96px}
+}
+/* The narrowest screen anyone actually carries is the folded Galaxy Fold. */
+@media(max-width:300px){
+  .header{--headside:84px}
+  .head-btns{gap:3px}
+  .header .theme-btn{width:27px;height:27px;font-size:12px}
+}
+/* Lowercase runs smaller so the two capitals carry the name. */
+/* Optima on Apple devices; Android has nothing like it, so it falls back
+   through the nearest humanist faces to the system font. */
+h1.wordmark{font-family:Optima,'Gill Sans','Gill Sans MT',Candara,'Trebuchet MS',sans-serif;
+  font-size:var(--wordmark,23px);font-weight:400;text-align:center;color:var(--text);
+  letter-spacing:0.015em;line-height:1;white-space:nowrap}
+/* The capitals are a proportion of the name, not a size of their own, so
+   shrinking the name keeps its shape instead of flattening it. */
+h1.wordmark .cap{font-size:1.65em;color:var(--brand)}
+/* Everywhere but on the home screen the name is the way back to it. */
+body:not(.home) h1.wordmark{cursor:pointer;touch-action:manipulation;
+  -webkit-user-select:none;user-select:none;transition:opacity .12s}
+body:not(.home) h1.wordmark:active{opacity:.65}
+h1.wordmark:focus-visible{outline:2px solid var(--text3);outline-offset:4px;border-radius:6px}
+/* Which of the two this is. Small, set apart, and in the colour the app uses
+   for something switched on — a tester should never have to wonder whether the
+   thing in their hand is the app or the workbench. */
+h1.wordmark .lab-mark{font-size:0.42em;font-weight:600;letter-spacing:0.14em;
+  text-transform:uppercase;color:var(--mode);vertical-align:0.9em;margin-left:0.35em}
+/* The T's crossbar hangs over whatever follows it, so the u sits in a void the
+   S never makes. Sidebearings say the two pairs are evenly spaced — and they
+   are, measured across the whole letter — but the eye reads the white area at
+   the height the lowercase actually occupies, and there the gap after the T was
+   1.75 times the one after the S. Hence a tuck, in em of the capital so it
+   holds at both sizes of the wordmark. Measured at startup for the face the
+   device really has; this value is Optima's, and the fallback. */
+h1.wordmark .cap.tuck{margin-right:var(--tuck,-0.125em)}
+/* The ✕ in the header asks before it acts, and the second tap is the one
+   that empties everything. Armed, it stops being written in the colour and
+   starts wearing it — the same fill as Stop, for the same reason. */
+.theme-btn.armed{background:var(--stop-bg);border-color:var(--stop);color:var(--stop-fg)}
+/* A Save that is about to write over something wears the same colour as the ✕
+   that is about to empty something: this tap is the one that cannot be undone. */
+.pick-btn.armed{background:var(--stop-bg);border-color:var(--stop);color:var(--stop-fg)}
+.theme-btn{flex:0 0 auto;width:34px;height:34px;border:1px solid var(--border2);border-radius:var(--r);background:var(--bg2);color:var(--text2);font-size:15px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.q-btn{flex:0 0 auto;width:17px;height:17px;padding:0;border:1px solid var(--qbd);border-radius:50%;
+  background:transparent;color:var(--qink);font-size:11px;font-weight:700;line-height:1;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+/* Switched on, the mark stops being written in the ink and starts wearing it —
+   the same move the armed ✕ makes. */
+.q-btn.on{background:var(--qink);color:var(--bg);border-color:var(--qink)}
+.theme-btn.on{background:var(--qink);color:var(--bg);border-color:var(--qink)}
+/* Nothing to undo yet: still there, so the header does not shuffle about, but
+   plainly not offering anything. */
+.theme-btn.empty{opacity:.35;pointer-events:none}
+/* A 17px circle is a 17px target, and a finger is not. The circle stays the
+   size it looks, and the tap area grows around it — wide beside the word Mode,
+   where there is nothing else to hit, and only into its own gap on a panel
+   head, where the title beside it opens the panel and must keep its taps. */
+.q-btn{position:relative}
+.q-btn::after{content:'';position:absolute;top:-11px;bottom:-11px;left:-10px;right:-10px}
+.q-btn.q-mark::after{top:-7px;bottom:-7px;left:-4px;right:-4px}
+/* A group's head is spread apart — label at one end, control at the other — so
+   a mark dropped in it flew to the far side and read as belonging to nothing.
+   It stays with the letters it answers for. */
+.head>.q-mark{margin-right:auto}
+.section-label{font-size:11px;color:var(--text3);margin-bottom:8px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em}
+.divider{border:none;border-top:1px solid var(--border);margin:1.25rem 0}
+
+.mode-row.two{grid-template-columns:1fr 1fr;margin-bottom:var(--s2)}
+.mode-row.two .mode-btn{padding:0.5rem 0.6rem;font-size:13px}
+.mode-row{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s1);margin-bottom:var(--s3);flex:0 0 auto}
+.mode-btn{min-width:0;height:44px;padding:0 4px;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.15;cursor:pointer;border:1px solid var(--border2);border-radius:var(--r);background:var(--bg2);color:var(--text2);transition:all 0.15s;touch-action:manipulation}
+.mode-btn.active{background:var(--mode-bg);border-color:var(--mode);color:var(--mode-fg)}
+
+/* ---------- the six on their own ----------
+   The app opens on nothing but its name and the six ways of practising, each
+   one big enough to hit without looking. Everything else — the panels, the
+   Start button, the undo, the guide — belongs to a mode, and appears when you
+   are in one. The column is kept narrower than the screen on purpose: six bars
+   running edge to edge read as a list to scroll rather than a choice to make. */
+/* A plain block, not the three-column grid: with the side buttons gone the
+   name is the only grid item there is, and it would be laid into the first
+   column — which is the one that was made zero wide to give it the room. */
+/* The name takes its size from the narrower of the two dimensions: on a phone
+   held sideways there are 360 pixels of height for six buttons and a title, and
+   a title sized by width alone ate forty of them. */
+body.home .header{display:block;margin-bottom:clamp(12px,4vh,34px);
+  --wordmark:clamp(26px,min(8.5vw,7vh),42px)}
+body.home .head-btns{display:none}
+/* Nothing is chosen here yet. The mode the state happens to hold is not a
+   choice the player made on this screen, so it does not wear one. */
+body.home #mode-row .mode-btn.active{background:var(--bg2);border-color:var(--border2);color:var(--text2)}
+body.home .scroll,body.home .btn-row,
+body.home .current-note,body.home .current-freq{display:none!important}
+/* By id, not by class: Single / Study list borrows .mode-row to be shaped like
+   the modes, and hiding the class hid it too — which is how the study list
+   vanished from Scale and Arpeggio. */
+/* Two columns, and the ear across the foot of them when the count is odd: seven
+   boxes read as two columns and a conclusion, where seven in a line read as a
+   list. With the keyboard there are eight, and eight pair off — the statement
+   would be made by leaving a hole beside the last one, which says nothing.
+   The kinds inside Ear keep the single column — four is not enough to need
+   two. */
+body.home #mode-row{grid-template-columns:1fr 1fr}
+body.home #mode-row:not(:has(>.mode-btn:nth-child(8))) #btn-mode-ear{grid-column:1 / -1}
+body.home #mode-row,body.ouvido #ear-row{grid-auto-rows:1fr;
+  gap:clamp(7px,1.9vh,15px);flex:1 1 auto;min-height:0;
+  width:min(92%,420px);margin:0 auto clamp(8px,2vh,18px)}
+body.ouvido #ear-row{grid-template-columns:1fr}
+body.home #mode-row .mode-btn,body.ouvido #ear-row .mode-btn{height:auto;min-height:clamp(42px,8vh,66px);
+  font-size:clamp(14px,2.2vh,18px);border-radius:13px;padding:0 10px}
+/* The list of kinds is only there while none is chosen, and while it is there
+   the exercise's own screen is not. */
+body:not(.ouvido) #ear-row{display:none}
+/* Marked important on purpose: these two screens are whole screens, and a rule
+   written later for a panel must not be able to put a panel back on them. */
+body.ouvido .scroll,body.ouvido .btn-row,
+body.ouvido .current-note,body.ouvido .current-freq{display:none!important}
+/* The settings are read-once choices — the language, the theme, what the notes
+   are called — so on this screen they sit at the foot rather than in the corner
+   beside the name. A 34px button under six big ones looked like a mistake: it
+   takes the width of the column and the shape of the rows above it, and stays
+   quieter than them by being drawn rather than filled. */
+.home-foot{flex:0 0 auto;display:flex;justify-content:center;
+  padding:0 0 clamp(6px,2vh,18px);width:min(92%,420px);margin:0 auto}
+/* The same box as the seven above it, drawn rather than filled so it stays the
+   quieter thing on the screen. */
+.home-foot .theme-btn{width:100%;height:auto;min-height:clamp(42px,8vh,66px);
+  border-radius:13px;background:transparent;border-color:var(--border2);
+  color:var(--text);font-size:17px}
+/* Drawn, not typed: the ⚙ character renders as a blue emoji on some systems,
+   and an icon whose colour the platform chooses cannot follow the theme. This
+   one is written in the text colour — white on the dark, black on the light. */
+#home-settings svg{width:19px;height:19px;fill:none;stroke:currentColor;
+  stroke-width:1.6;stroke-linejoin:round;pointer-events:none}
+body:not(.home) .home-foot{display:none}
+/* And in a mode, the name of the mode is the way back to the six. The row it
+   sits in is there so the guide's ? can stand beside it rather than inside a
+   button, which is neither valid markup nor clickable. */
+body.home .mode-bar{display:none}
+body:not(.home) #mode-row{display:none}
+/* The settings are the home screen's. Inside a mode they are one tap away —
+   the name of the mode at the top — and up there they were a third icon
+   competing with the two that do belong to a mode. */
+/* The settings are the home screen's: inside a mode they are one tap away —
+   the name of the mode at the top — and up there they were a third icon
+   competing with the two that do belong to a mode. */
+/* Under 520px tall the app gives up its fixed frame and scrolls as a page —
+   that is the right answer for a mode, where there is more than a screenful.
+   The home screen is exactly one screenful by construction, so there it keeps
+   the frame and the six share the height. */
+@media(max-height:520px){
+  html:has(body.home),body.home,html:has(body.ouvido),body.ouvido{height:var(--app-h,100dvh);overflow:hidden}
+  body.home .container,body.ouvido .container{height:100%;display:flex}
+  /* And the keyboard, for the same reason: it is one screen by construction —
+     an instrument you reach for, with nothing under it to scroll to. Held
+     sideways is where it is at its best, and that is exactly the height at
+     which the app otherwise gives up its frame. */
+  html:has(body.teclas),body.teclas{height:var(--app-h,100dvh);overflow:hidden}
+  body.teclas .container{height:100%;display:flex;flex-direction:column}
+  body.teclas .scroll{display:flex;flex-direction:column;min-height:0;overflow:hidden;flex:1 1 auto}
+}
+/* A phone on its side, or a small window: everything gives a little so the six
+   still fit without the screen scrolling. */
+@media(max-height:430px){
+  body.home .header{--wordmark:21px;margin-bottom:7px}
+  body.home #mode-row,body.ouvido #ear-row{gap:5px}
+  body.home #mode-row .mode-btn,body.ouvido #ear-row .mode-btn{min-height:32px;font-size:13px;border-radius:10px}
+  .home-foot{padding-bottom:3px}
+  .home-foot .theme-btn{min-height:26px;font-size:13px;border-radius:10px}
+  #home-settings svg{width:15px;height:15px}
+}
+/* The undo was a thin glyph in the app's quietest grey, and he could not read
+   it. It is the one control in the header that undoes work, so it is written in
+   the text colour at the size of a control rather than of a caption. */
+#undo-btn{font-size:21px;color:var(--text);font-weight:600}
+/* Nothing to undo yet. Still readable — he could not see it at the general
+   .35, and a control you cannot read is not saying "nothing to do", it is
+   saying nothing at all. */
+#undo-btn.empty{opacity:.5}
+/* 20x18 for a 22x20 drawing: the disk is taller than the folder was, and given
+   the folder's box it would have been squashed a tenth out of square. */
+#folder-btn svg{width:20px;height:18px;fill:none;stroke:currentColor;
+  stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+/* The way into the whole guide, hanging under the ? while the marks are up. It
+   wears the marks' own ink, because it is one of them: the same question asked
+   about everything at once. It hangs rather than sits in the row — it is on the
+   screen for as long as the marks are, and the header is not to grow a button
+   for it. */
+.head-btns{position:relative}
+#help-manual{position:absolute;top:calc(100% + 5px);right:0;z-index:30;
+  padding:3px 10px;border:1px solid var(--qbd);border-radius:999px;
+  background:var(--bg2);color:var(--qink);font-size:12px;font-weight:600;
+  line-height:1.5;white-space:nowrap;cursor:pointer;font-family:inherit;
+  box-shadow:0 2px 8px rgba(0,0,0,.35);touch-action:manipulation}
+/* An empty drawer says so quietly, and stays open to a finger — it is exactly
+   where the first exercise gets saved. It borrowed the undo's "empty" class,
+   which carries pointer-events:none, and that made the one button you need in
+   order to save anything the one button that could not be pressed. */
+#folder-btn.vazia{opacity:.6}
+/* ---------- the drawer, on its own screen ----------
+   Opening it is going somewhere, not unfolding a panel: the mode's settings go
+   away, the drawer takes the screen, and the bar at the top says where you are
+   and takes you back. */
+body.pasta .scroll>*:not(#sec-exercises){display:none}
+body.pasta #sec-exercises{border:0;background:none;margin:0;overflow:visible}
+body.pasta #sec-exercises>summary{display:none}
+body.pasta #sec-exercises .sec-body{padding:0}
+body.pasta .btn-row,body.pasta .current-note,body.pasta .current-freq{display:none}
+/* On a screen of its own the drawer can be read at arm's length, like the six:
+   the rows and the two things you can do in it take the size they deserve. */
+body.pasta .ex-list{gap:9px;margin-bottom:var(--s5)}
+body.pasta .ex-row .pick-btn{min-height:50px;font-size:15px;border-radius:12px}
+body.pasta .ex-row .pick-btn.ex-del,body.pasta .ex-row .pick-btn.ex-move{flex:0 0 44px;width:44px;min-width:44px}
+body.pasta .ex-name{height:48px;font-size:15px;border-radius:12px}
+body.pasta .ex-new{gap:9px}
+body.pasta .ex-new .pick-btn{min-height:48px;font-size:15px;border-radius:12px;padding:0 18px}
+body.pasta #undo-btn{visibility:visible}
+body.pasta #folder-btn,body.pasta #help-toggle,body.pasta #help-manual{visibility:hidden}
+/* Small, and at the end of the line it shares with Tempo: a way in, not a
+   control competing with the one beside it. Lit, it wears the mode's colour
+   like everything else that is on. */
+.poly-switch{margin-left:auto;flex:0 0 auto;padding:3px 10px;font-size:11px;
+  font-weight:600;text-transform:uppercase;letter-spacing:0.06em;
+  border:1px solid var(--border2);border-radius:999px;background:var(--bg2);
+  color:var(--text3);cursor:pointer;touch-action:manipulation}
+.poly-switch.on{background:var(--mode-bg);border-color:var(--mode);color:var(--mode-fg)}
+/* ---------- ear training, on the screen ---------- */
+.ear-panel{padding:var(--s4) var(--s4) var(--s3)}
+.ear-head{display:flex;align-items:center;gap:10px;margin-bottom:var(--s2)}
+.ear-score{font-size:12px;color:var(--text3);letter-spacing:0.04em}
+
+/* What just happened, in one line, where the eye already is. It keeps its
+   height when it has nothing to say, so answering does not move the buttons
+   under the finger that is about to press the next one. */
+/* Block, not flex: a flex container makes a separate item of every text node
+   and trims the space at each end of them, so "It was m3 — you said m2" came
+   out as "It wasm3— you said m2". The height it holds when it has nothing to
+   say is the min-height, which needs no flex at all. */
+.ear-say{min-height:2.6em;font-size:15px;line-height:1.3;color:var(--text2);
+  margin-bottom:var(--s3)}
+/* Right and wrong are not the palette's business: green and red mean what they
+   mean, and an exercise that marked a wrong answer in the theme's own yellow
+   would be asking the player to learn the theme first. These two are the only
+   colours in the app that no palette touches. */
+.ear-say .ear-mark{font-weight:600}
+.ear-say.certo .ear-mark{color:var(--certo)}
+.ear-say.errado .ear-mark{color:var(--errado)}
+/* A written bar is wide and there are four of them: one to a row, and the
+   drawing takes the width it needs. */
+#ear-answers.ritmo{grid-template-columns:1fr;display:grid;gap:8px}
+#ear-answers.ritmo .pick-btn{width:100%;height:auto;padding:6px 8px}
+.ear-ritmo{width:100%;height:auto;max-height:calc(46px * var(--linhas,1));display:block}
+.ear-linha{stroke:var(--border2);stroke-width:1}
+.ear-cheia{fill:currentColor}
+.ear-tinta{stroke:currentColor;stroke-width:1.4}
+.ear-tres{fill:currentColor;font-size:9px;font-style:italic}
+/* The metronome's figures, written rather than named: one beat of notation on
+   the button, and the word only where a value is read back in a line of text.
+   Drawn at the size of the button so that a button grown to fill a screen has
+   a figure you can see from across the room. */
+.fig-desenho{display:block;width:auto;height:clamp(24px,2.6em,42px);max-width:100%;margin:0 auto}
+.pick-btn.numbered .fig-desenho{display:inline-block;vertical-align:middle;margin:0}
+.fig-cheia{fill:currentColor}
+.fig-tinta{stroke:currentColor;stroke-width:1.4}
+.fig-tres{fill:currentColor;font-size:9px;font-style:italic}
+#ear-answers .pick-btn.certo{background:var(--certo-bg);border-color:var(--certo);color:var(--certo-fg)}
+#ear-answers .pick-btn.errado{background:var(--errado-bg);border-color:var(--errado);color:var(--errado-fg)}
+/* ---------- a mode's panels, as boxes ----------
+   Six folds stacked one on another is a page to scroll; six boxes are a choice
+   to make. Tapping one gives it the screen and takes the rest away, and the
+   name at the top brings the boxes back. Only where there are enough of them to
+   be worth choosing between: a menu of two boxes is not a menu, so Drone, Metro
+   and the tuner keep what they had. */
+#panel-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-bottom:var(--s3)}
+/* Two boxes or three stand one above the other; four and more take two columns.
+   A row of three is a column with one beside a hole, and the hole is what the
+   eye reads first. One rule, every row of boxes in the app. */
+#panel-row:has(>*:nth-child(2)):not(:has(>*:nth-child(4))),
+#pag-row:has(>*:nth-child(2)):not(:has(>*:nth-child(4))),
+#fam-row:has(>*:nth-child(2)):not(:has(>*:nth-child(4))),
+#ear-optbox-row:has(>*:nth-child(2)):not(:has(>*:nth-child(4))),
+#set-boxes:has(>*:nth-child(2)):not(:has(>*:nth-child(4))),
+.tuner-boxes:has(>*:nth-child(2)):not(:has(>*:nth-child(4))){grid-template-columns:1fr}
+/* The box, wherever it is used: a mode's panels, a panel's families, anything
+   that opens a page of its own. */
+.panel-box{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:clamp(58px,11vh,86px);padding:10px 12px;text-align:center;width:100%;
+  border:1px solid var(--border2);border-radius:14px;background:var(--bg2);
+  color:var(--text);font-size:clamp(15px,2.3vh,19px);font-weight:500;line-height:1.2;
+  cursor:pointer;touch-action:manipulation}
+/* The name, in the middle, and under it the value — but only where the value is
+   not what the app opened with. Six italic lines on an untouched screen turned a
+   page of choices back into a page of reading; no line at all meant an hour's
+   work left no trace anywhere until each box was opened again. A box says
+   nothing while it holds the default and says what it holds once it does not. */
+/* Two grounds, two inks: on a marked box the line sits on the mode's fill, and
+   on a plain one — the ear's boxes, which always say what is in play — it sits
+   on the panel. One colour for both was near-white on cream. */
+.panel-box .sub{display:block;font-size:11px;font-style:italic;color:var(--text3);
+  font-weight:400;line-height:1.25;margin-top:3px;
+  overflow-wrap:anywhere;max-width:100%}
+.panel-box.tem .sub{color:var(--mode-fg);opacity:.85}
+/* On a short screen the line says what it can in one line rather than pushing a
+   grid of boxes into scrolling. */
+@media(max-height:700px){
+  .panel-box .sub{font-size:10px;margin-top:1px;display:-webkit-box;
+    -webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  body.paginas #sig-block .beats-hint{display:none}
+  body.paginas #tempo-block .head{margin-bottom:2px}
+  /* On a short screen a polyrhythm brings a second row of pulses and its own
+     numbers onto the tempo page: the fader gives way first, being the one thing
+     there that the number above it and Tap already do. */
+  body.compoly.sub #bpm-slider{display:none}
+  body.compoly.sub .tempo-now{margin-bottom:var(--s2)}
+
+}
+/* Wordless, and it answers the one thing the value line was really for: this is
+   the family the scale being played lives in. */
+.panel-box.tem{border-color:var(--mode);background:var(--mode-bg);color:var(--mode-fg)}
+/* ---------- something worth pressing ----------
+   A flat rectangle on a flat ground reads as a word with a line drawn round it.
+   These are cards: lit along the top edge, shaded under the bottom one, sitting
+   on a shadow — and they travel down into it under the finger, where before
+   only a border changed colour.
+
+   The light of a tap starts at the point of contact. On a box the size of a
+   thumb and a half that is the difference between an answer and a coincidence:
+   a glow from the middle does not belong to a touch that happened in the
+   corner. Nothing here is a new colour — it is the same greys with a direction
+   for the light. */
+.panel-box,.root-box,.mode-btn,.pick-btn,.tonic-btn,.theme-btn,.note-btn,.timbre-btn{
+  position:relative;overflow:hidden;
+  /* Measured in pixels and not in percentages: a box that grows to fill a
+     screen is 250 tall, and a highlight given as a percentage of that is a wash
+     down half the card rather than a lit edge. Thirty pixels of light at the
+     top and twenty-four of shade at the foot, whatever size the box ends up. */
+  /* Three layers, and matte turns all three off by emptying the colours they
+     are drawn in: a curved sheen across the top, the lit edge under it, and the
+     shade at the foot. Gloss and matte were telling each other apart by a
+     shadow nobody could see. */
+  background-image:radial-gradient(130% 90% at 50% -40%,var(--lift-hi),rgba(0,0,0,0) 62%),
+                   linear-gradient(180deg,var(--lift-hi),rgba(0,0,0,0) 30px),
+                   linear-gradient(0deg,var(--lift-lo),rgba(0,0,0,0) 24px);
+  box-shadow:inset 0 1px 0 var(--sheen),var(--lift-sh);
+  transition:transform .11s ease,box-shadow .11s ease,border-color .11s ease}
+/* Pressed, the ground changes too. The travel and the inner shadow alone were
+   nothing on paper, where a shadow is the faintest thing there is. */
+.panel-box:active,.root-box:active,.mode-btn:active,.pick-btn:active,
+.tonic-btn:active,.theme-btn:active,.note-btn:active,.timbre-btn:active{
+  transform:translateY(1px) scale(.985);box-shadow:var(--lift-in);
+  filter:brightness(var(--premido,1.18))}
+.panel-box:active,.root-box:active{border-color:var(--mode)}
+/* The settings are drawn rather than filled, on purpose — they are the quietest
+   thing on the home screen. The light along the top edge was enough to make the
+   button read as filled on paper, so it keeps the shadow and gives up the
+   gradient: raised, still not filled. */
+.home-foot .theme-btn{background-image:none}
+/* Drawn on ::after, so nothing inside the button has to move to make room for
+   it, and gone in a third of a second. */
+.acende::after{content:'';position:absolute;left:var(--px,50%);top:var(--py,50%);
+  width:200%;aspect-ratio:1;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,var(--toque),rgba(255,255,255,0) 70%);
+  animation:acende .45s ease-out forwards}
+@keyframes acende{
+  from{opacity:1;transform:translate(-50%,-50%) scale(.2)}
+  60%{opacity:.85}
+  to{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+@media(prefers-reduced-motion:reduce){
+  .acende::after{display:none}
+  .panel-box,.root-box,.mode-btn,.pick-btn,.tonic-btn,.theme-btn,.note-btn,.timbre-btn{transition:none}
+}
+/* The notes of the drone and of Free are a grid of divs rather than of buttons,
+   for the octave stepper inside each one — so they are named here as well, or
+   they would be the only things on a page that do not light under the finger.
+   And on a page they fill it, like every other grid of choices. */
+body.painel .sec-body>.note-grid{flex:1 1 auto;min-height:min-content;
+  grid-auto-rows:1fr;align-content:stretch;margin-bottom:var(--s3)}
+body.painel .sec-body>.legend{flex:0 0 auto;justify-content:center;text-align:center}
+/* An odd one at the end of a two-column grid sat in the left column with a hole
+   beside it, which reads as a row that failed to fill rather than as a choice.
+   It goes to the middle at the size of the others. Full width is a statement,
+   and it stays reserved for the things that deserve one — Ear training on the
+   home screen. */
+/* Only where the row is in two columns: in a column of three the last box is
+   the third of three, not an odd one out. */
+#panel-row:has(>*:nth-child(4))>.panel-box:last-child:nth-child(odd),
+#pag-row:has(>*:nth-child(4))>.panel-box:last-child:nth-child(odd),
+#fam-row:has(>*:nth-child(4))>.panel-box:last-child:nth-child(odd),
+#ear-optbox-row:has(>*:nth-child(4))>.panel-box:last-child:nth-child(odd),
+body.sub:not(.notas) .btn-wrap:not(.seg)>button:last-child:nth-child(odd),
+body.painel .sec-body>div[id$="-block"]>.btn-wrap:not(.seg)>button:last-child:nth-child(odd),
+body.painel .sec-body>div[id$="-line"]>.btn-wrap:not(.seg)>button:last-child:nth-child(odd),
+body.earpag #ear-page .btn-wrap:not(.seg):not(.notas)>button:last-child:nth-child(odd){
+  grid-column:1 / -1;justify-self:center;width:calc(50% - var(--s2)/2)}
+/* Inside a panel, its own title is the bar at the top, so the fold's summary
+   would say it twice. */
+/* ---------- inside a panel, pages rather than folds ----------
+   A fold under your thumb is a small target and a page that grows; a box that
+   opens a page of its own is neither. The note everything is built on gets the
+   size it deserves, and the families under it are boxes like all the others. */
+/* The note everything is built on: the letter in the middle and its name under
+   it, the way the tempo's number and the word BPM stand — one shape for the one
+   big reading on a screen, wherever it is. */
+/* It never gives up height. The panel around it is a flex column, so the note
+   was being shrunk to its own floor and then clipping the letter it exists to
+   show — at 568px tall the floor is 74px and the letter and its caption need
+   77. A box the size of one reading is not where a screen should find its
+   room. */
+.root-box{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  flex:0 0 auto;
+  gap:2px;width:100%;min-height:clamp(64px,13vh,110px);margin-bottom:var(--s3);
+  padding:8px 14px;border:1px solid var(--mode);border-radius:14px;
+  background:var(--mode-bg);color:var(--mode-fg);cursor:pointer;touch-action:manipulation}
+.root-box .root-big{font-size:clamp(34px,9vh,62px);font-weight:300;line-height:1}
+.root-box .root-cap{font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:0.08em;opacity:.7}
+#fam-row,#pag-row,#ear-optbox-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+/* Ear training: what is in play above, the exercise at the foot next to the
+   button that runs it, and a page of options taking the screen when one is
+   open. */
+body.earx .scroll{display:flex;flex-direction:column;min-height:0}
+body.earx #ear-section{display:flex;flex-direction:column;flex:1 1 auto;min-height:min-content}
+/* Last of everything in the list, so nothing — not even the timbre — comes
+   between the question and the button that asks the next one. */
+body.earx #ear-section{order:9}
+/* The options take the room between the name of the exercise and the question
+   at the foot: held to their own height they left a hole in the middle of the
+   screen, which is the one thing the boxes were meant to end. */
+body.earx #ear-opts{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+body.earx #ear-optbox-row{flex:1 1 auto;min-height:min-content;
+  grid-auto-rows:1fr;align-content:stretch}
+body.earx .ear-panel{margin-top:auto;flex:0 0 auto}
+/* ---------- the game ----------
+   In play there is nothing on the screen but the question and the answers, and
+   the answers are the screen: a quiz, not a form. */
+body.jogo #sec-sound,body.jogo #ear-opts{display:none!important}
+/* All of them or none of them: a pair of small words above a list, not two more
+   of the things in it. */
+/* Two answers on a page of the ear's own take it the way they do everywhere
+   else: one above the other. */
+body.earpag #ear-page .btn-wrap:not(.ear-todos):has(>button:nth-child(2):last-child){
+  grid-template-columns:1fr!important}
+#ear-page .ear-todos{display:flex!important;justify-content:center;gap:var(--s2);
+  margin-bottom:var(--s3);flex:0 0 auto}
+/* Two actions, centred on a line of their own. */
+body.earpag #ear-page .ear-acoes{display:flex!important;justify-content:center;
+  align-items:center;flex:0 0 auto!important;gap:var(--s3);margin-top:var(--s5)}
+body.earpag #ear-page .ear-acoes>button{min-height:58px!important;height:58px!important;
+  width:auto!important;flex:0 1 auto;padding:0 22px;font-size:15px;border-radius:13px;
+  align-self:center}
+/* And they are two words, not two slabs: the rule that gives the answers below
+   them the height of the screen matches these as well, so this one says so
+   louder — the pair keeps its own size and stands on one line, centred. */
+body.earpag #ear-page .ear-todos{align-items:center}
+body.earpag #ear-page .ear-todos>button{min-height:44px!important;height:44px!important;
+  font-size:14px;border-radius:11px;padding:0 20px;width:auto!important;
+  flex:0 1 auto;align-self:center!important;background:var(--bg2);
+  border:1px solid var(--border2);color:var(--text2);cursor:pointer}
+/* A tempo is one number, and on a page that asks only for it the number stands
+   in the middle of the screen with a step either side. The short list of usual
+   tempos was a column of slabs under it and is gone: what is wanted is the
+   number. */
+/* The fader under the voices, centred under them and not stretched into one. */
+body.earpag #ear-page .ear-vol{display:flex;align-items:center;justify-content:center;
+  gap:var(--s3);flex:0 0 auto;margin-top:var(--s4);width:100%}
+body.earpag #ear-page .ear-vol label{min-width:0;font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--text3)}
+body.earpag #ear-page .tuner-a4-now.so-numero{margin:auto 0;flex:0 0 auto}
+body.earpag #ear-page .tuner-a4-now.so-numero .val{font-size:clamp(52px,13vh,104px);
+  flex:0 1 auto;min-width:0}
+body.earpag #ear-page .tuner-a4-now.so-numero button{flex:0 0 auto;
+  width:clamp(58px,11vh,80px);height:clamp(58px,11vh,80px);font-size:26px}
+/* And the other way round: the question and its answers are the game. On the
+   screen where the exercise is set up they were a panel at the foot showing
+   what would be asked, which reads as an instruction nobody asked for. */
+body.earx:not(.jogo) .ear-panel{display:none!important}
+/* The line that says an instrument has loaded belongs to setting the app up,
+   not to answering a question. */
+body.ouvido .status-bar,body.earx .status-bar{display:none!important}
+body.jogo .ear-panel{margin-top:0;flex:1 1 auto;display:flex;flex-direction:column;
+  min-height:min-content;padding:var(--s3)}
+body.jogo .ear-say{min-height:2.4em;font-size:clamp(16px,2.6vh,22px);
+  text-align:center;margin-bottom:var(--s3)}
+body.jogo .ear-head{margin-bottom:var(--s2)}
+body.jogo .ear-score{font-size:14px}
+body.jogo #ear-answers{flex:1 1 auto;min-height:min-content;grid-auto-rows:1fr;
+  align-content:stretch;gap:var(--s2)}
+/* Two across, whatever the builder asked for: four narrow columns turned
+   "Aumentado" into three syllables down a strip. And an odd one at the end goes
+   to the middle, as it does everywhere else. */
+body.jogo #ear-answers:not(.ritmo){grid-template-columns:1fr 1fr!important}
+body.jogo #ear-answers:not(.ritmo)>.pick-btn:last-child:nth-child(odd){
+  grid-column:1 / -1;justify-self:center;width:calc(50% - var(--s2)/2)}
+body.jogo #ear-answers .pick-btn{font-size:clamp(17px,3vh,26px);border-radius:14px;
+  min-height:clamp(52px,10vh,110px);padding:6px 10px}
+/* A written bar is a picture, so it keeps its own height and grows with the
+   room rather than stretching the drawing out of shape. */
+body.jogo #ear-answers.ritmo .pick-btn{min-height:0;padding:8px}
+body.jogo .ear-ritmo{max-height:none;height:calc(clamp(34px,7vh,64px) * var(--linhas,1))}
+body.earpag #ear-opts{flex:1 1 auto;display:flex;flex-direction:column;min-height:0}
+body.earpag #ear-page{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+body.earpag #ear-page .btn-wrap{flex:1 1 auto;min-height:min-content;grid-template-columns:1fr 1fr!important;
+  gap:var(--s2)!important;grid-auto-rows:1fr;align-content:stretch;align-items:stretch}
+body.earpag #ear-page .btn-wrap>button{min-height:clamp(46px,8.5vh,72px);font-size:15px;
+  border-radius:13px;width:auto;height:auto;align-self:stretch}
+/* A small phone with long words: the boxes give a little so that what is in
+   play, the question and the answers all stay on one screen. Measured — six
+   families and four written bars were 25 and 80 pixels over on a 320x640 in
+   German and in Russian. */
+/* A page takes the screen — the timbre panel included, which is a setting like
+   any other and has its own box to be reached from. */
+body.earpag #sec-sound{display:none}
+@media(max-height:700px){
+  /* Eleven boxes on a small screen: they give what they can before the list
+     gives up and scrolls. */
+  body.painel #pag-row .panel-box,body.caixas #panel-row .panel-box{min-height:40px;padding:6px 10px}
+  body.earx #ear-optbox-row .panel-box{min-height:44px;padding:7px 10px}
+  body.earx .ear-panel{padding:var(--s3)}
+  body.earx .ear-say{min-height:2.1em;font-size:14px;margin-bottom:var(--s2)}
+  body.earx #ear-answers.ritmo{gap:5px}
+  body.earx .ear-ritmo{max-height:calc(30px * var(--linhas,1))}
+  body.earx .ear-head{margin-bottom:4px}
+}
+/* ---------- filling the screen ----------
+   A grid of boxes that ends half way up reads as a list that was cut short. In
+   these two states the column of boxes is the page, so it is given the height:
+   the scrolling area becomes a column, whatever holds the boxes grows into it,
+   and the rows share what there is. It is the same trick the home screen uses
+   on the modes, carried down two levels. */
+body.caixas .scroll,body.sub .scroll{display:flex;flex-direction:column;min-height:0}
+body.caixas .scroll>*,body.sub .scroll>*{flex:0 0 auto}
+body.caixas #panel-row{flex:1 1 auto;min-height:min-content;grid-auto-rows:1fr;align-content:stretch}
+body.sub #pitch-section,body.sub #sec-scales,body.sub #sec-scales>.sec-body,
+body.sub #scale-lists,body.sub #arp-lists,body.sub details.fam{display:flex;
+  flex-direction:column;flex:1 1 auto;min-height:0}
+/* The labels and the line under them keep their own height; the boxes take
+   what is left. Written this way round because a blanket "everything else does
+   not grow" is a rule that wins against the one thing that should. */
+/* A modern browser wraps what is inside a <details> in a box of its own —
+   ::details-content — and that box, not the panel body, is the flex child. The
+   chain stopped there: everything above and below it stretched and the boxes
+   stayed the height of their text. */
+body.sub #sec-scales::details-content,body.sub details.fam::details-content{
+  display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:auto}
+body.sub #root-cap-line,body.sub #pitch-info,body.sub #pitch-clear,
+body.sub #blue-line,body.sub #blue-info{flex:0 0 auto}
+body.sub #sec-scales .btn-wrap{flex:1 1 auto;min-height:min-content;grid-auto-rows:1fr;align-content:stretch}
+/* The other panels' fronts and pages, filling the same way. */
+/* The front of a panel is a grid of boxes that shares out the screen, so its
+   levels are flex and take the height. A page is not: it is as tall as what is
+   on it, and it has to be able to be taller than the screen. Flex columns with
+   min-heights were the way that was done and Safari does not compute
+   min-content on a flex item the way every other engine does — which is why a
+   page taller than an iPhone could not be scrolled to. A page is plain block
+   flow now, inside the one box that scrolls; only the stretching case asks for
+   flex, and that case fits by construction. */
+body.painel:not(.sub) .scroll,
+body.painel:not(.sub) #pitch-section,body.painel:not(.sub) #free-section,
+body.painel:not(.sub) details.sec,
+body.painel:not(.sub) details.sec>.sec-body{display:flex;
+  flex-direction:column;flex:1 1 auto;min-height:0}
+body.painel:not(.sub) details.sec::details-content{display:flex;flex-direction:column;
+  flex:1 1 auto;min-height:0;height:auto}
+body.painel:not(.sub) .scroll>*{flex:0 0 auto}
+/* The two wrappers hold two panels each — the scales and the range, the free
+   notes and their range — and only the one whose panel is open has anything to
+   show. Growing both took 121 pixels off the top of the metronome inside Scale
+   and gave them to an empty box: the boxes started a third of the way down the
+   screen with nothing above them. It grows when it holds the open panel, and
+   not otherwise. */
+body.painel #pitch-section,body.painel #free-section{flex:0 0 auto}
+body.painel #pitch-section:has(>details.sec[open]),
+body.painel #free-section:has(>details.sec[open]){flex:1 1 auto}
+body.painel #pag-row,body.painel #fam-row{flex:1 1 auto;min-height:min-content;
+  grid-auto-rows:1fr;align-content:stretch}
+body.painel .sec-body>div[id$="-block"],body.painel .sec-body>div[id$="-line"]{
+  display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+body.painel .sec-body>div[id$="-block"]>.group-label,
+body.painel .sec-body>div[id$="-line"]>.group-label{flex:0 0 auto}
+body.painel .sec-body>div[id$="-block"]>.btn-wrap,
+body.painel .sec-body>div[id$="-line"]>.btn-wrap{flex:1 1 auto;min-height:min-content;
+  grid-template-columns:1fr 1fr!important;gap:var(--s2)!important;
+  grid-auto-rows:1fr;align-content:stretch;align-items:stretch}
+body.painel .sec-body>div[id$="-block"]>.btn-wrap>button,
+body.painel .sec-body>div[id$="-line"]>.btn-wrap>button{min-height:clamp(46px,8.5vh,72px);
+  font-size:15px;border-radius:13px;width:auto;height:auto;align-self:stretch}
+
+/* Which block of a page-driven panel is on the screen. Written as a rule so
+   that nothing a builder does to style.display can undo it. */
+/* The pulse is not one of the panel's blocks: it belongs to the transport, so it
+   stays whether the boxes or a page are on the screen. */
+body.paginas .sec-body>*:not(#pag-row):not(.panel-clear):not(.pagina-aberta):not(#pulse-wrap){display:none!important}
+/* min-content, or the page is a flex child that has been squeezed and its
+   contents hang below it with nothing able to scroll to them: the pattern grid
+   at two bars was laid out 330 pixels under the bottom of the screen and the
+   scrolling area was reporting nothing to scroll. It claims the height it needs
+   and the screen scrolls to it. */
+body.paginas .sec-body>.pagina-aberta{display:block!important;min-height:min-content}
+/* And the chain above it has to let go: every level of the panel is a flex child
+   with min-height:0, which is what lets a grid of boxes share out the screen —
+   and what let a page taller than the screen be squeezed to nothing with its
+   contents hanging below, unreachable, while the scrolling area reported
+   nothing to scroll. With a page open the levels claim their content instead,
+   and a page that does not fit scrolls, as a page should. */
+/* And with a page open every level above it is block flow: its height is what
+   is on it, and the scrolling area scrolls when that is more than fits. */
+body.painel.sub .scroll,
+body.painel.sub #pitch-section,body.painel.sub #free-section,
+body.painel.sub details.sec,
+body.painel.sub details.sec>.sec-body{display:block;min-height:0;height:auto}
+body.painel.sub details.sec::details-content{display:block;min-height:0;height:auto}
+/* A page is one question. What will play next, and the clear for the whole
+   mode, belong to the mode and were taking 142 pixels off the top of every page
+   in Scale — enough on a small phone to push the tempo into scrolling. They
+   stay on the mode's own screens. */
+body.painel.sub #rotation-panel,body.painel.sub .mode-reset{display:none!important}
+/* A page is one question, and a fold inside it asks it twice: the pattern, the
+   mixer and the subdivision each opened onto a bar with their own name on it
+   that had to be tapped again. The bar above the page already says which page
+   this is. */
+body.paginas .pagina-aberta .pat-head{display:none}
+body.paginas .sec-body>.pagina-aberta.mgroup{margin-bottom:0}
+
+/* A page of choices takes the screen: two columns for words, three for the
+   twelve notes, and every box the same height. */
+body.sub .btn-wrap{grid-template-columns:1fr 1fr!important;gap:var(--s2)!important}
+body.sub .btn-wrap{align-items:stretch}
+/* Every button in the row, whatever it is called — the twelve notes are
+   tonic-btn and the scales are pick-btn, and on a page of choices they are the
+   same thing. */
+body.sub .btn-wrap>button{min-height:clamp(46px,8.5vh,72px);font-size:15px;
+  border-radius:13px;width:auto;height:auto;align-self:stretch}
+body.sub.notas .btn-wrap{grid-template-columns:repeat(3,1fr)!important}
+body.sub details.fam>summary{display:none}
+body.sub details.fam{border:0;background:none;margin:0}
+
+/* Single or Study list governs every panel, so it belongs with the boxes and
+   not inside one of them. */
+body.painel #listmode-row,body.painel #listlink-row{display:none}
+body.painel details.sec>summary{display:none}
+/* A panel drawn as a panel is a rounded card that clips its own corners. Inside
+   a mode it is not drawn at all — no border, no ground — but it went on
+   clipping to that 13px curve, and the first label of a panel sits exactly in
+   the top left corner of it. The R of ROOT was not being shaved by the font or
+   by the margin: it was standing in the curve. Nothing is rounded here, so
+   nothing is clipped round. */
+body.painel details.sec{border:0;background:none;margin:0;border-radius:0}
+body.painel details.sec .sec-body{padding:0}
+.mode-bar{display:flex;align-items:center;gap:7px;flex:0 0 auto;margin:0 0 var(--s3)}
+.mode-back{display:flex;align-items:center;gap:7px;width:auto;
+  margin:0;padding:4px 2px;border:0;background:none;cursor:pointer;
+  color:var(--text2);font-size:15px;font-weight:500;touch-action:manipulation}
+.mode-back .chev{font-size:20px;line-height:1;color:var(--mode);margin-top:-2px}
+.mode-back:active{opacity:.6}
+
+.panel{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:1rem;margin-bottom:1.25rem}
+
+/* Collapsible sections, built on <details> so the browser handles the state
+   and keyboard behaviour; the open/closed choice is remembered per section. */
+/* Inside a mode the panels answer to the same idea as the six modes do: a short
+   column of things to choose, each big enough to hit without looking, with room
+   between them. A closed panel is a row and not a caption — the title in the
+   size the mode buttons use, and what the panel holds written under it. */
+details.sec{border:1px solid var(--border2);border-radius:13px;background:var(--bg2);
+  margin-bottom:var(--s3);overflow:hidden}
+/* A header that opens something should not look like the panel it opens: the
+   summaries carry a tint of their own, so the chevron is not the only sign that
+   there is anything behind them. */
+details.sec>summary{list-style:none;cursor:pointer;padding:0.8rem 0.95rem;display:flex;
+  align-items:center;flex-wrap:wrap;gap:2px 9px;min-height:54px;
+  background:var(--bg3);
+  font-size:15px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--text2);
+  touch-action:manipulation;user-select:none;-webkit-user-select:none}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:'';margin-left:auto;order:2;width:8px;height:8px;flex:0 0 auto;
+  border-right:1.5px solid var(--text3);border-bottom:1.5px solid var(--text3);
+  transform:rotate(45deg) translate(-2px,-2px);transition:transform 0.15s}
+details.sec[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+details.sec[open]>summary{color:var(--text2);border-bottom:1px solid var(--border)}
+/* In Metro the metronome is the only panel on screen, so folding it away would
+   leave nothing at all. It is held open there and its summary stops being a
+   control: no chevron, no pointer, nothing to press. */
+details.sec.pinned>summary{cursor:default;pointer-events:none}
+/* — except the mark on it. The whole line refuses taps so the panel cannot be
+   folded away in Metro, and that refusal swallowed the one thing on the line
+   that is meant to be tapped. A script's click ignores pointer-events, which is
+   why every test of mine passed and a finger found nothing. */
+details.sec.pinned>summary>.q-mark{pointer-events:auto;cursor:pointer}
+details.sec.pinned>summary::after{display:none}
+/* and in Metro it says nothing the screen does not already say, so it goes */
+/* Pinned already takes the arrow and the tap away, leaving a plain title. It
+   used to be hidden outright, on the grounds that Metro is nothing but the
+   metronome and does not need saying — but with the guide reached from the
+   panels, the one mode that IS the metronome was the one with nowhere to ask
+   about it, and its card began abruptly on Tempo. */
+#metro-section.pinned>summary{color:var(--text3)}
+/* the tempo and the bar sit in the middle of what is left, with More at the
+   foot of it: the auto margins take the free space above and below equally */
+.scroll.centred{display:flex;flex-direction:column}
+.scroll.centred>*{flex:0 0 auto}
+.scroll.centred>#metro-section,.scroll.centred>#tuner-section{margin-top:auto;margin-bottom:auto}
+/* It gives its airiness back a step at a time rather than let the screen it
+   opens on start scrolling. Which step it is on is decided by measuring, not by
+   guessing from the height of the window: how much room the panel actually has
+   depends on the browser's own bars, the safe area, the size of the type — none
+   of which a media query can see. */
+.scroll.tight #tempo-block,.scroll.tight #sig-block{padding:var(--s3) var(--s4)}
+.scroll.tight #sig-block .clear-btn{margin-top:var(--s3)}
+.scroll.tight #tempo-block .head{margin-bottom:var(--s2)}
+.scroll.tight #tempo-block .vol-line{margin-top:var(--s2)}
+.scroll.tight #tempo-block .tempo-3{margin-bottom:var(--s3)}
+.scroll.tight #tap-btn{height:46px;min-width:150px}
+
+.scroll.tighter #tempo-block,.scroll.tighter #sig-block{padding:var(--s2) var(--s4)}
+.scroll.tighter .bpm-big{font-size:32px}
+.scroll.tighter #sig-block .clear-btn{margin-top:var(--s2)}
+.scroll.tighter #sig-block .head{margin-bottom:var(--s1)!important}
+.scroll.tighter #sig-block .beats-row{margin-bottom:var(--s1)}
+
+.scroll.tightest .bpm-big{font-size:26px}
+
+/* ---------- the pattern editor ----------
+   A step sequencer is a grid, and the only real constraint is the finger: at
+   sixteen cells to the bar a cell is about 19px on a phone, which works; at the
+   twelfths the engine actually uses it would be 6px, which does not. So the grid
+   is a view — sixteenths, or triplets for the swung things — onto the twelfths
+   underneath. */
+/* The hand-written shape gets a box of its own so it reads as a thing you are
+   filling in rather than more controls in the column. */
+#seqcustom-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);
+  padding:10px 12px;margin-top:var(--s3)}
+#seqcustom-box .group-label{margin-top:0}
+
+/* Three separate choices live in Practice Progressions — the shape the line
+   walks, what moves the key between passes, and whether it stops — and with the
+   pattern's own reading directly above it, Root Movement was touching it with
+   nothing between. They are set apart by the same gap, so each reads as its own
+   thing rather than as one column of controls. */
+#progress-body>div+div{margin-top:var(--s3)}
+#progress-body>#rootmove-block{margin-top:var(--s5)}
+
+/* Every pixel here is a pixel of cell: on a phone the sixteen cells of a bar
+   have about 300px between them, so the labels are two letters and the gaps are
+   one pixel. Below a cell of 17px it scrolls sideways instead of shrinking. */
+/* Room above for the rule that marks the sounding bar: this box scrolls, so
+   anything drawn past its edge is cut off, and at the top the rule was being
+   cut off entirely. */
+/* Sideways only. On iOS a box that scrolls in both directions takes the whole
+   gesture: a drag up inside the grid was being spent on a scroller with nothing
+   above it to reach, and the page behind it never moved — which is why the
+   pattern's own options could not be got to on a phone. */
+.pat-scroll{overflow-x:auto;overflow-y:hidden;touch-action:pan-x;
+  -webkit-overflow-scrolling:touch;padding:7px 2px 2px;margin:0 -2px}
+.pat-grid{display:flex;flex-direction:column;gap:var(--s3);min-width:260px}
+.pat-half{display:flex;flex-direction:column;gap:3px}
+/* ---------- the grid ----------
+   The beat was marked by tinting the first cell of it in each lane, which was
+   the right idea and the wrong weight: the tint was the same shade the empty
+   cells had become, so it marked nothing. The beat cell keeps the panel's own
+   ground while the others sit on the ground below it, which makes a band of
+   lighter cells running down through every lane at every beat — a line by
+   construction, aligned with the cells because it is made of them.
+
+   Not lines drawn over the top. Those were tried first: the cells are a grid
+   with a 1px gap, so a rule at a round percentage of the row lands a fraction
+   off the boundary and shaves the cell beside it. */
+.pat-lanes{position:relative;display:flex;flex-direction:column;gap:3px}
+.pat-lane{display:grid;grid-template-columns:30px 1fr;gap:6px;align-items:center}
+.pat-name{font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;
+  color:var(--text3);text-align:right;line-height:1.1}
+.pat-cells{display:grid;gap:1px}
+/* An empty cell was --bg3, and so is the panel it sits in: they were the same
+   colour to the byte, and the grid was ninety-six invisible squares. They had
+   been a step apart until --bg3 moved in the contrast work and met the panel.
+   The cell takes the other ground now — darker than the panel in the dark and
+   lighter on paper, both ways round — and carries its own outline, so a cell
+   reads as a place you can put something whatever it is sitting on. */
+.pat-cell{height:26px;border-radius:3px;background:var(--bg2);border:0;padding:0;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pat-cell[data-v="0"]{box-shadow:inset 0 0 0 1px var(--border2)}
+/* the first cell of a beat: the ground above, and a harder outline with it */
+.pat-cell.beat[data-v="0"]{background:var(--bg3);box-shadow:inset 0 0 0 1px var(--border3)}
+.pat-cell[data-v="1"]{background:var(--hit1)}
+.pat-cell[data-v="2"]{background:var(--hit2)}
+.pat-cell[data-v="3"]{background:var(--hit3)}
+/* A cell lights when its own hit sounds, and only then. Lighting the whole beat
+   said where the pulse was, which the bar of circles above already says; what
+   is worth seeing here is what is playing — and where three drums land
+   together, three cells light together. */
+.pat-cell.now{box-shadow:inset 0 0 0 1px var(--text2)}
+.pat-cell.now[data-v="1"],.pat-cell.now[data-v="2"],.pat-cell.now[data-v="3"]{
+  filter:brightness(var(--lit,1.45))}
+/* On paper the light goes the other way. Brightening a mark on a pale ground
+   moves it towards the ground, so a lit cell read as a faded one — which is the
+   opposite of what it is saying. */
+:root[data-theme="light"]{--lit:0.72}
+/* One thin rule over the beat that is sounding, the width of that beat, sliding
+   along as the bar goes by. Over the beat and not over the bar: the bar is the
+   whole of what is on screen, and a rule across all of it says only that
+   something is playing. */
+.pat-lanes::before{content:'';position:absolute;z-index:2;pointer-events:none;
+  top:-5px;height:2px;border-radius:1px;background:var(--red);opacity:0;
+  left:calc(36px + var(--beat-i,0) * (100% - 36px) / var(--beat-n,4));
+  width:calc((100% - 36px) / var(--beat-n,4));
+  transition:left .06s linear,opacity .06s linear}
+.pat-lanes.live::before{opacity:.85}
+/* the level buttons carry the shade they write, so the choice is visible and
+   not only spelled */
+.pen-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.pen-dot{width:10px;height:10px;border-radius:2px;flex:0 0 auto}
+.pen-btn[data-v="1"] .pen-dot{background:var(--hit1)}
+.pen-btn[data-v="2"] .pen-dot{background:var(--hit2)}
+.pen-btn[data-v="3"] .pen-dot{background:var(--hit3)}
+.pat-ruler{display:grid;grid-template-columns:30px 1fr;gap:6px}
+.pat-ruler-cells{display:grid;gap:1px;font-size:9px;color:var(--text3);
+  font-variant-numeric:tabular-nums}
+
+#pattern-block{padding-left:var(--s1);padding-right:var(--s1)}
+#pat-info{white-space:pre-line}
+#mixer-block{padding-left:var(--s2);padding-right:var(--s2)}
+.mix-row{display:grid;grid-template-columns:80px 1fr 46px;gap:var(--s3);align-items:center;
+  min-height:46px;
+  margin-bottom:6px}
+.mix-name{font-size:12px;color:var(--text2)}
+/* Room between one fader and the next, so the finger that misses one does not
+   land on another. */
+#mix-rows .mix-row+.mix-row{margin-top:var(--s2)}
+.mix-row.unused{opacity:.45}
+.mix-row input[type=range]{width:100%;min-width:0}
+.mix-row .val{font-size:11px;color:var(--text3);text-align:right;font-variant-numeric:tabular-nums}
+/* The editor is a fold of its own inside the panel: it is the tallest thing in
+   the metronome and nobody wants it in the way while setting a tempo. */
+.pat-head{cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;
+  background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:7px 10px}
+.pat-head::after{content:'';margin-left:auto;width:7px;height:7px;flex:0 0 auto;
+  border-right:1.5px solid var(--text3);border-bottom:1.5px solid var(--text3);
+  transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.pat-head[aria-expanded="true"]::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.pat-head:focus-visible{outline:2px solid var(--text3);outline-offset:3px;border-radius:4px}
+.pat-sum{font-size:11px;font-style:italic;color:var(--text3);margin-left:8px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:0 1 auto}
+.pat-head[aria-expanded="true"] .pat-sum{display:none}
+
+/* Under an accompaniment the circles still show the beat but no longer take a
+   tap, since the accents belong to the pattern. */
+.beats-row.locked{pointer-events:none}
+.beats-row.locked .beat-dot{opacity:.75}
+/* This line belongs to the tightest fitting step and had lost its prefix, so it
+   was hiding the hint under the beats in every mode, at every size, since the
+   day it was written. */
+.scroll.tightest .beats-hint{display:none}
+.scroll.tightest #tempo-block .head{margin-bottom:var(--s1)}
+.scroll.tightest #tempo-block .tempo-3{margin-bottom:var(--s2)}
+.scroll.tighter #tap-btn{min-width:110px}
+.scroll.tightest #tap-btn{height:40px;font-size:13px;min-width:96px;padding:0 8px}
+.scroll.tightest .tempo-3{gap:var(--s2)}
+.scroll.tightest #tempo-block .vol-line{margin-top:var(--s1)}
+.scroll.tightest #tempo-block,.scroll.tightest #sig-block{padding:var(--s1) var(--s4)}
+
+/* and what every mode can spare, in the same order: the headers give up some of
+   their height first — seven closed panels are seven times whatever is taken —
+   then the note grid's legend loses its air, then the legend itself, then the
+   cards lose some padding */
+.scroll.tight details.sec>summary{padding:0.45rem 0.85rem}
+.scroll.tight .mode-row.two .mode-btn{padding:0.36rem 0.6rem}
+.scroll.tighter details.sec{margin-bottom:6px}
+.scroll.tight .legend{font-size:10px;line-height:1.35}
+.scroll.tighter .legend{display:none}
+.scroll.tightest details.sec .sec-body,.scroll.tightest #drone-section{padding:0.7rem}
+details.sec .sec-body{padding:1rem}
+/* The reading of a closed panel wraps rather than being cut short. An ellipsis
+   here hid exactly the part that changes — "4 tempos por compasso · semínimas"
+   ends where it matters — and a line that is one word too long for the screen
+   is a fact about the language, not a reason to stop showing it. */
+/* Under the title, on a line of its own: at the size the title now is, the two
+   side by side filled the row and the reading was what got squeezed. */
+details.sec .sec-sum{margin-left:0;font-weight:400;text-transform:none;letter-spacing:0;
+  color:var(--text3);font-style:italic;font-size:12px;
+  flex:0 0 100%;order:3;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+details.sec .sec-sum:empty{display:none}
+details.sec[open] .sec-sum{display:none}
+.group-label{font-size:11px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;margin-top:12px}
+/* only the label that opens a panel loses its top margin — one inside a wrapper
+   div lower down is still a new group and needs the space above it */
+.sec-body>.group-label:first-child,
+.sec-body>div:first-child>.group-label:first-child{margin-top:0}
+/* A row of choices is a grid, not a wrapped flex line: with equal columns every
+   row starts and ends on the same two edges, and a short last row leaves an
+   empty cell instead of a ragged tail. The column count is set from the number
+   of items by gridify(). */
+/* ---------- tuner ---------- */
+/* trimmed to fit a phone without scrolling: the reading is the one panel that
+   has to be seen whole, and it was 92px too tall on a 700px screen */
+.tuner-panel{padding:var(--s3);text-align:center}
+.tuner-read{min-height:56px;display:flex;flex-direction:column;justify-content:center}
+/* The note is read from a stand, at arm's length, while both hands are on the
+   instrument: it takes the size the screen can give it rather than a fixed 46px
+   with half a screen left empty underneath. */
+.tuner-note{font-size:clamp(46px,15vh,136px);font-weight:200;line-height:1;
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tuner-note .oct{font-size:.42em;color:var(--text3);margin-left:2px}
+.tuner-note.in-tune{color:var(--green-hi)}
+/* It keeps its line whether or not there is anything to say. Empty, it was worth
+   no height at all, so the moment a note was recognised the reading grew by
+   seventeen pixels and — the panel being centred — the meter and the needle
+   moved down under the eye that was reading them. Nothing on this screen may
+   move except the needle. */
+.tuner-cents{font-size:clamp(13px,2.2vh,19px);color:var(--text3);margin-top:6px;
+  font-variant-numeric:tabular-nums;min-height:1.3em;line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* In tune, the number says so in the same colour the note and the needle wear —
+   three things agreeing is what makes it readable without being read. */
+.tuner-cents.in-tune{color:var(--afina-bem)}
+/* the bar: fifty cents either side, with the in-tune zone marked */
+.tuner-bar{position:relative;height:clamp(26px,6vh,52px);margin-top:var(--s3);
+  border-radius:var(--r);background:var(--bg3);overflow:hidden}
+.tuner-zone{position:absolute;left:48%;width:4%;top:0;bottom:0;background:var(--green-bg);opacity:.55}
+.tuner-ticks{position:absolute;inset:0;
+  background:repeating-linear-gradient(to right,var(--border2) 0 1px,transparent 1px 10%)}
+/* A three-pixel hair was the whole reading, and it was the thinnest thing on the
+   screen. It is a bar now, wide enough to see moving, and in tune it lights the
+   way a beat does. */
+/* Red while it is not there, green when it is, both bright enough to be read
+   from the stand — the needle is the answer, so it is the answer's colour and
+   not the ink of everything else. */
+.tuner-needle{position:absolute;top:3px;bottom:3px;width:9px;border-radius:4px;
+  background:var(--afina-mal);box-shadow:0 0 12px 1px var(--afina-mal);
+  left:50%;transform:translateX(-50%);
+  transition:left 90ms linear,background-color 120ms,box-shadow 120ms}
+.tuner-needle.in-tune{background:var(--afina-bem);box-shadow:0 0 16px 3px var(--afina-bem)}
+/* Nothing being heard is not the same as being out of tune: with no note the
+   needle is ink again, in the middle, saying nothing. */
+.tuner-needle.parado{background:var(--text3);box-shadow:none}
+.tuner-scale{display:flex;justify-content:space-between;font-size:10px;color:var(--text3);
+  margin-top:4px;letter-spacing:.06em}
+/* ---------- the tuner's own screen ----------
+   The reading takes what there is, the two boxes sit under it, and a page of
+   choices takes the screen from both — the same law as everywhere else. */
+/* No transport in the tuner. Every other mode has one thing you press to make
+   it happen; this one happens by itself from the moment you arrive, so a button
+   at the foot of it would have nothing left to say — and the room it gives back
+   goes to the needle, which is the thing being read at arm's length. */
+body.afina .btn-row,body.afinapag .btn-row{display:none}
+/* The one way back in when the microphone was refused: the reading itself. */
+body.afina .tuner-panel{cursor:default}
+body.afina.sem-micro .tuner-panel{cursor:pointer}
+body.afina .scroll{display:flex;flex-direction:column;min-height:0}
+body.afina .scroll>*{flex:0 0 auto}
+body.afina #tuner-section{display:flex!important;flex-direction:column;flex:1 1 auto;min-height:min-content}
+body.afina .tuner-panel{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+.tuner-boxes{display:none}
+body.afina .tuner-boxes{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);
+  flex:0 0 auto;margin-top:var(--s3)}
+/* Two boxes standing one above the other take twice the height of two side by
+   side, and the reading above them is the point of the screen: here they are
+   the height of a line rather than of a card. */
+body.afina .tuner-boxes .panel-box{min-height:clamp(46px,7vh,62px)}
+body.afinapag .tuner-panel,body.afinapag .tuner-boxes{display:none!important}
+body.afinapag #tuner-page{display:flex!important;flex-direction:column;flex:1 1 auto;
+  min-height:0;gap:var(--s3)}
+#tuner-page .btn-wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);
+  flex:1 1 auto;min-height:min-content;grid-auto-rows:1fr;align-content:stretch}
+#tuner-page .btn-wrap.notas,body.earpag #ear-page .btn-wrap.notas{
+  grid-template-columns:repeat(3,1fr)!important}
+body.earpag #ear-page .btn-wrap.notas>button{min-height:clamp(44px,7vh,64px)}
+#tuner-page .btn-wrap>button{min-height:clamp(44px,8vh,72px);font-size:15px;
+  border-radius:13px;width:auto;height:auto}
+#tuner-page .btn-wrap:not(.notas)>button:last-child:nth-child(odd){grid-column:1 / -1;
+  justify-self:center;width:calc(50% - var(--s2)/2)}
+/* The twelve notes a temperament can be built on come under the five names of
+   the temperaments, and on a 640-tall phone the two grids at the same height
+   were 21px too many. The twelve are the smaller question, so they give. */
+#tuner-page .btn-wrap.notas>button{min-height:clamp(38px,6vh,64px)}
+#tuner-page .tuner-devs{flex:0 0 auto}
+#tuner-page .section-label{flex:0 0 auto;margin-bottom:0}
+/* The reference is a number you nudge as often as you pick it: the value stands
+   at the top with a step either side of it, and the settings luthiers and
+   orchestras actually use are underneath. */
+.tuner-a4-now{display:flex;align-items:center;justify-content:center;gap:var(--s3);
+  flex:0 0 auto}
+/* The unit goes under the number rather than beside it, so what is centred
+   between the two steps is the number itself: written on one line, "442 Hz" is
+   centred and the 442 is not. */
+.tuner-a4-now .val{font-size:clamp(34px,8vh,64px);font-weight:300;line-height:1;
+  font-variant-numeric:tabular-nums;min-width:3.4em;display:flex;
+  flex-direction:column;align-items:center;justify-content:center}
+.tuner-a4-now .val small{font-size:.3em;color:var(--text3);margin:4px 0 0;
+  text-transform:uppercase;letter-spacing:.08em}
+.tuner-a4-now button{width:clamp(48px,10vh,68px);height:clamp(48px,10vh,68px);
+  border-radius:50%;font-size:26px;font-weight:300;border:1px solid var(--border2);
+  background:var(--bg2);color:var(--text);cursor:pointer;touch-action:manipulation}
+/* the strobe: stripes that stand still when the pitch is right, and drift in the
+   direction of the error. Reads finer than any needle, and needs no numbers. */
+.tuner-strobe{display:block;width:100%;height:32px;margin-top:var(--s2);
+  border-radius:var(--r);background:var(--bg3)}
+/* the deviation list is a reference, not a sentence: small and tight */
+.tuner-devs{font-size:11px;line-height:1.45;margin-top:var(--s2)}
+/* One line, always: with the frequencies written out this wraps in Portuguese
+   and in German on a narrow phone, and a second line here moves the meter as
+   surely as the cents line did. */
+.tuner-hz{font-size:11px;color:var(--text3);margin-top:6px;
+  font-variant-numeric:tabular-nums;min-height:18px;line-height:18px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* A label line: what the group is on the left, and on the right the switch that
+   says HOW you choose within it. A modifier given the same size as the things it
+   modifies reads as one of them; this is the fix for that, in one rule. */
+/* A label on the left and its control on the right, on one line while they fit.
+   A longer word in another language, or a narrow phone, and they take a line
+   each instead of the control being pushed off the edge. */
+.head{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);
+  flex-wrap:wrap;min-height:26px;margin-bottom:var(--s3)}
+.head>*{min-width:0}
+.head-btns{display:flex;gap:6px;justify-self:end}
+
+
+/* The guide itself: a sheet over the app, not another panel inside it. */
+/* Its height is the height the app measured, not inset:0. A fixed box is laid
+   out against the viewport the browser claims to have, and on a phone held
+   sideways that is the tall one — the browser's own bar is drawn over the foot
+   of it. So the sheet ended below the screen: its scroller reached the end of
+   the text while the last lines were still under the toolbar, and the window
+   could not be scrolled the rest of the way. --app-h is what is actually
+   visible, measured on every turn of the phone, and the frame of the app has
+   been built on it all along; this is the one window that was not.
+   overscroll-behavior keeps a flick at the end of the sheet inside the sheet,
+   rather than handing it to the page underneath. */
+.help-overlay{position:fixed;top:0;left:0;right:0;bottom:auto;
+  height:var(--app-h,100dvh);z-index:50;background:var(--bg);
+  overflow-y:auto;overscroll-behavior:contain;
+  padding:calc(1rem + env(safe-area-inset-top)) calc(1rem + env(safe-area-inset-right))
+          calc(3rem + env(safe-area-inset-bottom)) calc(1rem + env(safe-area-inset-left))}
+.help-overlay[hidden]{display:none}
+.help-inner{max-width:560px;margin:0 auto}
+/* The close button is fixed to the corner rather than riding a sticky bar: a
+   sticky bar cannot cover the overlay's own safe-area padding, so text slid
+   through the gap above it. */
+.help-top{display:flex;align-items:center;padding:0 0 var(--s4)}
+.help-top h2{font-size:15px;font-weight:600;letter-spacing:.01em}
+.help-close{position:fixed;z-index:2;
+  top:calc(0.75rem + env(safe-area-inset-top));right:calc(0.75rem + env(safe-area-inset-right))}
+.help-sec{margin-bottom:var(--s5);scroll-margin-top:var(--s3)}
+.help-sec>h3{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--text2);padding-bottom:6px;border-bottom:1px solid var(--border2);margin-bottom:var(--s3)}
+.help-sec dt{font-size:13px;font-weight:600;color:var(--text);margin-top:var(--s3)}
+.help-sec dt:first-of-type{margin-top:0}
+.help-sec dd{font-size:12.5px;color:var(--text2);line-height:1.6;margin-top:3px}
+/* A group inside a panel, fenced by a hairline rather than by nothing. */
+.metro-body{padding:0}
+.mgroup{padding:var(--s4)}
+.mgroup+.mgroup{border-top:1px solid var(--border)}
+/* More holds eight unrelated groups one after another. Separated by hairlines
+   they read as one long strip with things floating in it — no group looks like
+   a group, and the three that fold looked like controls rather than sections,
+   because their heading wore a box the others did not. So each group is a card:
+   the box IS the group, the heading sits on it, and a chevron is the only thing
+   that says this one opens. */
+#metro-more-body{padding:var(--s4)}
+#metro-more-body>.mgroup{
+  background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);
+  padding:10px 12px;margin-bottom:8px}
+#metro-more-body>.mgroup:last-child{margin-bottom:0}
+#metro-more-body>.mgroup+.mgroup{border-top:1px solid var(--border)}
+/* a heading belongs to what is under it: near its own controls, far from the
+   next group */
+#metro-more-body>.mgroup .section-label{margin-bottom:6px}
+#metro-more-body>.mgroup>.head:first-child{margin-bottom:0}
+/* the fold heading gives up its own box — the card is the box now */
+#metro-more-body>.mgroup>.pat-head{background:none;border:0;padding:0}
+#metro-more-body>.mgroup>.pat-head .section-label{margin-bottom:0}
+/* A hidden group is still a sibling, so the group under it drew a line with
+   nothing above it. Outside Drone the switch is not there and neither is that. */
+.metro-body.no-switch>#tempo-block{border-top:0}
+.mgroup>.head:last-child,.mgroup>*:last-child{margin-bottom:0}
+/* ---------- the tempo row ----------
+   Three things that are not the same kind of thing, and they were sharing two
+   lines: the number you read, the button you hit, and how long the bar is. Now
+   they stand side by side — the number on the left where reading starts, the
+   bar length on the right where the wheel already was, and Tap tempo between
+   them, which is where the hand goes. The middle column takes the slack, so the
+   button grows on a wide screen and the other two never move.
+
+   The button is filled and it is the green: everything else in a panel is an
+   outline, and this is the one control here you hit in time rather than set. */
+/* The side columns are told to share what is left equally, and are allowed to
+   go under their content to do it, so the middle column sits on the centre of
+   the panel whatever is beside it. Sized to content they were not equal — the
+   number is narrower than the wheel and its word — and the button sat off
+   centre by the difference. */
+/* A floor on the sides as well as a share: equal shares alone let a column go
+   under its own content, and on a narrow screen in German the wheel came off
+   its column and sat on the button. With a floor they stay equal — so the
+   middle stays centred — and the button is what gives way instead. */
+.tempo-3{display:grid;grid-template-columns:minmax(66px,1fr) auto minmax(66px,1fr);
+  align-items:center;gap:var(--s3);margin-bottom:var(--s4)}
+.t3-cell{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
+.t3-left{align-items:flex-start}
+.t3-right{align-items:flex-end}
+.t3-left .bpm-big{width:auto;text-align:left;margin:0}
+.t3-cell .bpm-label,.t3-cell .sig-unit{margin:0}
+#tap-btn{min-width:190px;height:52px;padding:0 14px;font-size:15px;font-weight:600;
+  white-space:normal;line-height:1.15;
+  /* The same fill as Start and as the mode you are in — the app's one filled
+     button, and it reads the same in both themes. The green tokens did not: in
+     the dark they are a dark fill with a pale word, and on paper they invert to
+     a pale fill, so the button changed character between themes. */
+  background:var(--mode-bg);border-color:var(--mode);color:var(--mode-fg)}
+/* A straight inversion, and it has to be a straight one. Flashing to the border
+   tint goes the wrong way in one theme or the other — the tint is lighter than
+   the fill in the dark and darker than it on paper — and on paper that left the
+   word at 1.6:1, which is no word at all. Swapping the fill and the word keeps
+   both themes readable and makes the same gesture in each: the button goes
+   bright for as long as the beat lasts. */
+#tap-btn.tapping{background:var(--mode-fg);border-color:var(--mode);color:var(--mode-bg)}
+/* On a phone the button takes what is left after the two of them, and its words
+   wrap rather than push anything aside. */
+@media (max-width:420px){#tap-btn{min-width:0}}
+/* the sliders under it get the room the two lines used to take */
+#tempo-block #bpm-slider{margin-top:var(--s1)}
+.sig-unit{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.val{font-size:12px;font-weight:500;color:var(--text)}
+.vol-line{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s3)}
+.vol-line input[type=range]{flex:1;min-width:0}
+.vol-line .val{min-width:36px;text-align:right}
+.head .group-label,.head .section-label{margin:0}
+/* .seg has to out-rank .btn-wrap, which the builders also put on these rows:
+   a switch is a switch whatever produced it, and must not stretch. */
+/* A switch keeps to its own width while it fits, and takes a second row rather
+   than running off the edge — which is what a longer set of words in another
+   language, on a narrow phone, would otherwise do. */
+/* A switch used to be a tray with the chosen one lit inside it: the others had
+   no ground and no edge, so they read as words lying on the panel rather than
+   as things to press — and the tray that was meant to hold them is --bg3, which
+   is the colour of the panel they sit in, so it was invisible too. Each one is
+   a small button now, built like the ones under Range and Direction, and the
+   tray behind them has nothing left to do. */
+.btn-wrap.seg,.seg{display:flex;background:none;border-radius:8px;padding:0;
+  gap:var(--s1);flex:0 1 auto;width:auto;flex-wrap:wrap;max-width:100%}
+.seg>button{height:28px;min-height:0;font-size:11px;padding:0 9px;border-radius:var(--r);
+  color:var(--text2);background:var(--bg2);border:1px solid var(--border2);cursor:pointer;
+  white-space:nowrap;font-family:inherit;touch-action:manipulation;
+  display:flex;align-items:center;justify-content:center}
+.seg>button.active{background:var(--blue-bg);border-color:var(--blue);color:var(--blue)}
+.seg>button.now{background:transparent;color:var(--green-hi);box-shadow:inset 0 0 0 1px var(--green)}
+.mode-reset{margin:var(--s5) 0 var(--s3)}
+.mode-reset .clear-btn{margin-top:0}
+/* Armed, it says what the next tap will do and wears the colour of a thing that
+   takes something away. */
+.clear-btn.armed{background:var(--stop-bg);border-color:var(--stop);color:var(--stop-fg)}
+.btn-wrap{display:grid;gap:var(--s1);grid-template-columns:repeat(var(--cols,4),1fr)}
+.btn-wrap>*{min-width:0}
+.pick-btn{position:relative;min-height:var(--h);padding:4px 7px;font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;white-space:normal;overflow-wrap:break-word;hyphens:auto;cursor:pointer;border:1px solid var(--border2);border-radius:var(--r);background:var(--bg3);color:var(--text2);touch-action:manipulation}
+.pick-btn.active{background:var(--blue-bg);border-color:var(--blue);color:var(--blue)}
+.pick-btn.disabled{opacity:0.32;cursor:not-allowed}
+/* One box per scale family. Showing all twenty-eight modes at once was more
+   noise than help, so a family opens only when it is being used. */
+details.fam{border:1px solid var(--border);border-radius:var(--r);background:var(--bg3);margin-bottom:6px}
+details.fam>summary{background:var(--bg3);list-style:none;cursor:pointer;padding:9px 12px;display:flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);
+  touch-action:manipulation;user-select:none;-webkit-user-select:none}
+details.fam>summary::-webkit-details-marker{display:none}
+details.fam>summary::after{content:'';margin-left:auto;width:6px;height:6px;flex:0 0 auto;
+  border-right:1.5px solid var(--text3);border-bottom:1.5px solid var(--text3);
+  transform:rotate(45deg) translate(-2px,-2px);transition:transform 0.15s}
+details.fam[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+details.fam[open]>summary{color:var(--text2)}
+details.fam>.btn-wrap{padding:0 12px 12px}
+.fam-sum{margin-left:8px;font-weight:400;text-transform:none;letter-spacing:0;font-style:italic;
+  color:var(--mode);min-width:0;flex:1 1 auto;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+details.fam[open] .fam-sum{display:none}
+/* More, when it is nested inside the metronome rather than standing beside it.
+   Same box as a family fold, so the eye reads it as a fold within a panel and
+   not as a panel that has wandered into one. */
+details.mfold{border:1px solid var(--border);border-radius:var(--r);background:var(--bg3);margin-top:var(--s4)}
+details.mfold>summary{background:var(--bg3);list-style:none;cursor:pointer;padding:9px 12px;display:flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--text3);
+  touch-action:manipulation;user-select:none;-webkit-user-select:none;border-radius:var(--r)}
+details.mfold>summary::-webkit-details-marker{display:none}
+details.mfold>summary::after{content:'';margin-left:auto;width:6px;height:6px;flex:0 0 auto;
+  border-right:1.5px solid var(--text3);border-bottom:1.5px solid var(--text3);
+  transform:rotate(45deg) translate(-2px,-2px);transition:transform 0.15s}
+details.mfold[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+details.mfold[open]>summary{color:var(--text2);border-bottom:1px solid var(--border);border-radius:var(--r) var(--r) 0 0}
+/* the panel around it already carries the padding, so this one takes less */
+details.mfold>.sec-body{padding:12px}
+.scroll.tightest details.mfold>.sec-body{padding:9px}
+/* the reading belongs to the fold, so it answers to the fold's own state and
+   not to whether the panel around it happens to be open */
+details.sec[open] details.mfold>summary>.sec-sum{display:inline}
+details.sec[open] details.mfold[open]>summary>.sec-sum{display:none}
+/* What is sounding and what comes next. With the family boxes closed there is
+   otherwise no way to see where you are in a rotation. */
+/* The rotation is a card of its own, and a card under a panel needs a line of
+   air above it: a Clear at the foot of the panel was sitting on its lid. */
+.rot-panel{padding:0.85rem 1rem;margin-top:var(--s3)}
+/* And that Clear gets a foot of its own, so the floor measured under the panel
+   leaves room for it instead of ending on its border. */
+body.painel .sec-body>.clear-btn:last-child,
+#pitch-section .sec-body>.clear-btn:last-child{margin-bottom:var(--s2)}
+.rot-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.rot-clear{margin-top:0;flex:0 0 auto}
+/* The one row of choices that was left as a wrapped flex line, and it showed:
+   ending wherever the names ended, exactly as the rest of the app used to. */
+.rot-chips{display:grid;gap:var(--s1);margin-bottom:var(--s2);
+  grid-template-columns:repeat(var(--cols,3),1fr)}
+.rot-chip.drop{cursor:pointer;font:inherit;gap:5px}
+.rot-chip.drop:hover{border-color:var(--text3)}
+.rot-chip .chip-x{font-size:10px;opacity:.55;padding:2px 1px 2px 3px;cursor:pointer}
+/* Sits before the name, where a direction mark belongs on a line of music. It is
+   a faint dot while the item follows the panel and the arrow itself once it does
+   not, so a rotation with one item going the other way shows exactly one mark. */
+.rot-chip .chip-dir{font-size:10px;opacity:.35;padding:2px 3px 2px 1px;cursor:pointer;order:-1}
+.rot-chip .chip-dir.set{opacity:1;color:var(--mode)}
+.rot-chip.drop:hover .chip-dir{opacity:.8}
+.rot-chip.held{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.rot-chip.drop:hover .chip-x{opacity:1}
+.rot-chip.now .chip-x,.rot-chip.next .chip-x{opacity:.75}
+.rot-chip{min-height:30px;display:flex;align-items:center;justify-content:center;
+  padding:4px 7px;font-size:12px;border:1px solid var(--border2);border-radius:var(--r);
+  background:var(--bg3);color:var(--text3);text-align:center;line-height:1.2;
+  white-space:normal;overflow-wrap:break-word;min-width:0}
+/* Chosen is filled; sounding now is ringed and brighter. With a single green
+   doing both, a difference of shade was not enough — in the dark theme the two
+   ended up on the same fill. A ring against the panel is a difference of kind. */
+.rot-chip.now{background:transparent;border-color:var(--green);color:var(--green-hi);
+  font-weight:600;box-shadow:0 0 0 1px var(--green)}
+.rot-chip.next{border-color:var(--mode);color:var(--mode)}
+.rot-line{font-size:12px;color:var(--text2);line-height:1.6}
+.rot-line b{color:var(--text);font-weight:600}
+.rot-next{color:var(--text3)}
+.step-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.step-lead{font-size:14px;color:var(--text2)}
+.step-unit{font-size:12px;color:var(--text3)}
+.step-input{width:62px;padding:5px 8px;font-size:13px;font-family:inherit;text-align:center;
+  border:1px solid var(--border2);border-radius:var(--r);background:var(--bg3);color:var(--text2);
+  -moz-appearance:textfield}
+.step-input::-webkit-outer-spin-button,.step-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.step-input.active{background:var(--blue-bg);border-color:var(--blue);color:var(--blue)}
+.step-input:focus{outline:none;border-color:var(--blue)}
+/* green marks the item sounding right now as the study list advances */
+.pick-btn.now{background:transparent;border-color:var(--green);color:var(--green-hi);
+  font-weight:600;box-shadow:0 0 0 1px var(--green)}
+/* The rotation number is taken out of the flow and set above the name. Inline it
+   was eating 17px of a cell only 68px wide on a phone, which pushed the longer
+   mode names out of their buttons; in a corner it collided with a long first
+   word. Centred above, with room reserved for it, it can do neither. */
+.pick-btn .idx{position:absolute;top:3px;left:0;right:0;text-align:center;
+  font-size:8px;font-weight:700;line-height:1;opacity:0.7;pointer-events:none}
+.pick-btn.numbered{padding-top:13px}
+.tonic-btn{height:var(--h);padding:0 6px;font-size:13px;display:flex;align-items:center;justify-content:center;cursor:pointer;border:1px solid var(--border2);border-radius:var(--r);background:var(--bg3);color:var(--text2);min-width:34px;text-align:center;touch-action:manipulation}
+.tonic-btn.active{background:var(--mode-bg);border-color:var(--mode);color:var(--mode-fg)}
+/* Everything that takes something away wears one colour, at one weight:
+   the red of the transport, written rather than filled. Same size as
+   before — it is easier to find, not louder. */
+.ex-name{flex:1 1 auto;min-width:0;height:var(--h);padding:0 10px;font-size:13px;
+  border:1px solid var(--border2);border-radius:var(--r);background:var(--bg3);color:var(--text);
+  font-family:inherit}
+.ex-name:focus{outline:none;border-color:var(--blue)}
+.ex-new{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.ex-new .ex-name{flex:1 1 140px}
+.ex-new .ex-save{flex:0 0 auto;width:auto;min-width:0;padding:0 14px}
+/* A saved exercise is a wide button with the cross at its right end: the button
+   is the whole row so it is easy to hit, and the cross has its own box beside
+   it so deleting is never a mis-tap of opening. A column of its own rather than
+   the button grid the rest of the app uses — those size themselves to their
+   shortest label, and a name like "Monday, altered scales" is not a label. */
+/* The trail of folders you are standing in. Small and quiet: it says where a
+   save will land, which is the only question it has to answer. */
+.ex-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:var(--s3);font-size:11px}
+.ex-crumbs:empty{display:none}
+.ex-crumb{border:none;background:none;padding:2px 0;font:inherit;color:var(--text3);
+  cursor:pointer;text-decoration:underline;text-underline-offset:2px;touch-action:manipulation}
+.ex-crumb.here{color:var(--text2);text-decoration:none;cursor:default;font-weight:600}
+.ex-crumb-sep{color:var(--text3);opacity:.7}
+/* Deleting is a thing you go and do, not a thing that is always within reach of
+   a thumb. This opens the crosses and says so while they are open. */
+.ex-del-mode{margin-left:auto;flex:0 0 auto;font-size:11px;line-height:1;padding:4px 8px;
+  border:1px solid var(--border2);border-radius:var(--r);background:var(--bg3);color:var(--text3);
+  cursor:pointer;font-family:inherit;touch-action:manipulation}
+.ex-del-mode.on{background:var(--stop-bg);border-color:var(--stop);color:var(--stop-fg)}
+/* A folder is a row like an exercise, told apart by the mark at its left and by
+   what its second line says. */
+.ex-row .pick-btn.ex-fold{border-color:var(--border3)}
+.ex-fold-name{display:flex;align-items:center;gap:7px}
+.ex-mark{font-size:12px;opacity:.75}
+.ex-row .pick-btn.ex-move{flex:0 0 34px;width:34px;min-width:34px;padding:0;
+  align-items:center;justify-content:center;text-align:center}
+.ex-moving{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:var(--s3);
+  font-size:11px;color:var(--text2);font-style:italic}
+/* An exercise on its way out. It opens where the row it belongs to is, like
+   the line that says what is being moved: sending one is a thing you do to a
+   name in the list, not a screen you have to come back from. The code is set
+   in a monospace so that a character read out loud is the character meant. */
+.ex-share{padding:10px;margin-bottom:var(--s3);border:1px solid var(--border2);
+  border-radius:var(--r);background:var(--bg3)}
+.ex-share-top{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px}
+.ex-share-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:11px;line-height:1.45;color:var(--text2);background:var(--bg2);
+  border:1px solid var(--border3);border-radius:var(--r);padding:8px;
+  /* Five lines of it, and five lines exactly. A cap in round pixels left the
+     last line cut across the middle, which reads as a rendering fault rather
+     than as a box you can scroll — and the box is border-box, so the cap has
+     to carry the padding and the border as well or the fault comes back two
+     pixels tall. A short exercise is shorter than this and shows whole. */
+  max-height:calc(5 * 1.45em + 19px);overflow:auto;overflow-wrap:anywhere;
+  user-select:all;-webkit-user-select:all}
+.ex-share-hint{font-size:11px;line-height:1.5;color:var(--text3);font-style:italic;margin-top:8px}
+.ex-share-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ex-share-row .pick-btn.ex-share-btn{flex:0 1 auto;width:auto;min-width:0;
+  padding:0 14px;min-height:var(--h);justify-content:center;text-align:center}
+.ex-share-row .pick-btn.ex-share-x{flex:0 0 34px;width:34px;min-width:34px;padding:0}
+/* The way in. Closed, it is a quiet line under the drawer — most of the time
+   nobody has sent you anything, and it should not ask to be noticed. */
+.ex-get{margin-top:var(--s2)}
+.ex-get.ex-new{margin-top:var(--s3)}
+.ex-getbtn{padding:5px 10px;font-size:12px;cursor:pointer;border:1px solid var(--border2);
+  border-radius:var(--r);background:var(--bg3);color:var(--text3);font-family:inherit;
+  touch-action:manipulation}
+.ex-list{display:flex;flex-direction:column;gap:6px;margin-bottom:var(--s4)}
+.ex-list:empty{display:none}
+.ex-row{display:flex;align-items:stretch;gap:6px}
+.ex-row .pick-btn{flex:1 1 auto;min-width:0;width:auto;text-align:left;justify-content:flex-start;
+  padding:8px 12px;white-space:normal;line-height:1.25;overflow-wrap:anywhere;
+  display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+/* What is in a saved pattern, under its name: two patterns called "funk" and
+   "funk 2" tell you nothing, "8 hits · 1 bar" tells you which is which. */
+.ex-sub{font-size:11px;color:var(--text3);font-weight:400;text-transform:none;letter-spacing:0}
+/* The cross is a pick-btn too, so the rule above would stretch it as well —
+   and that rule stacks a name over a subtitle, which makes align-items the
+   horizontal axis. Left-aligned, the cross sat 1px from one edge and 24 from
+   the other; it needs centring on both axes, said in the terms of a column. */
+.ex-row .pick-btn.ex-del{flex:0 0 34px;width:34px;min-width:34px;padding:0;
+  color:var(--wipe);border-color:var(--wipe-bd);
+  align-items:center;justify-content:center;text-align:center}
+.clear-btn{padding:5px 10px;font-size:12px;cursor:pointer;border:1px solid var(--wipe-bd);border-radius:var(--r);background:var(--bg3);color:var(--wipe);margin-top:10px;touch-action:manipulation}
+.info-line{font-size:11px;color:var(--text3);margin-top:8px;min-height:16px;font-style:italic;line-height:1.5}
+/* An empty one still took its line and its margin — 24px of nothing under the
+   tempo change while it is off, which is most of the time. */
+.info-line:empty{display:none}
+
+.legend{display:flex;gap:12px;font-size:11px;color:var(--text3);margin-bottom:8px;flex-wrap:wrap}
+.note-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:1.25rem}
+/* Tall enough to be three targets. A note that is on carries its octave
+   stepper, and a stepper needs a third of the card at each end to be hit with a
+   thumb — 48px of card cannot hold that and a name as well. */
+.note-btn{padding:6px 4px;font-weight:500;cursor:pointer;border:1px solid var(--border2);
+  border-radius:var(--r);background:var(--bg2);color:var(--text2);text-align:center;
+  position:relative;user-select:none;-webkit-user-select:none;
+  transition:background 0.12s;touch-action:manipulation;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-height:clamp(66px,11vh,96px)}
+/* Room on both sides for the octave to sit out to the right without pulling the
+   name off centre. */
+.note-btn.active{padding-left:20px;padding-right:20px}
+.note-btn.active{background:var(--blue-bg);border-color:var(--blue);color:var(--blue)}
+.note-btn.start{background:transparent;border-color:var(--green);color:var(--green-hi);
+  box-shadow:0 0 0 1px var(--green)}
+.note-name{font-size:clamp(17px,2.8vh,26px);font-weight:500;line-height:1.05;
+  display:block;min-width:0}
+.free-grid .note-btn{padding:8px 4px}
+
+/* The whole top of the card, and the whole bottom of it. The arrow used to be
+   a glyph with a little padding round it — eighteen pixels tall, floating in the
+   middle of a card whose remaining thirty at each end belonged to the note. Aim
+   at the arrow with a thumb, miss by three millimetres, and you turned the note
+   off instead of moving it.
+
+   So the target is not the glyph: it is a band reaching from the arrow to the
+   rim, the full width of the card and a third of its height. The glyph is drawn
+   at the outer edge, as far from the name as the card allows, so the eye aims
+   where the finger is actually caught. What is left in the middle — the name,
+   and a third of the height around it — is the note itself. */
+.oct-btn{position:absolute;left:0;right:0;
+  /* A third of the card, and never less than a finger's worth. The floor is
+     what the shortest card can give without the two bands closing over the
+     name between them: 24 and 24 of 66, and the name is 18. */
+  height:clamp(24px,34%,40px);
+  border:0;background:none;color:var(--text3);font-size:13px;line-height:1;
+  cursor:pointer;padding:0;margin:0;width:auto;
+  display:flex;justify-content:center;touch-action:manipulation}
+.note-btn>.oct-btn[data-oct="1"]{top:0;align-items:flex-start;padding-top:5px}
+.note-btn>.oct-btn[data-oct="-1"]{bottom:0;align-items:flex-end;padding-bottom:5px}
+/* Pressed, the whole band answers, not the arrow alone — a target you cannot
+   see the edges of is a target you cannot tell you hit. */
+.oct-btn:active{color:var(--text);background:var(--lift-hi)}
+/* The octave itself, out to the right of the name. */
+.note-oct{position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  font-size:12px;font-weight:600;opacity:.8;font-variant-numeric:tabular-nums}
+
+/* The stepper no longer decides how many notes fit across — it is laid over the
+   card rather than inside its column — so what a narrow phone trims is the room
+   the octave number asks for beside the name. */
+@media (max-width:400px){
+  .note-btn.active{padding-left:16px;padding-right:16px}
+  .note-oct{right:4px;font-size:11px}
+}
+.note-btn.active .oct-btn{color:var(--blue);opacity:.75}
+
+.note-btn.start .oct-btn{color:var(--green-hi);opacity:.75}
+
+/* Out of the arrow's way: the stepper reaches the top edge now and the mark sat
+   shoulder to shoulder with it. */
+.start-badge{position:absolute;top:2px;left:5px;font-size:10px;color:var(--green-hi);font-weight:700}
+
+.control-row{display:flex;align-items:center;gap:12px;margin-bottom:1rem}
+.control-row label{font-size:13px;color:var(--text2);min-width:110px}
+.control-row span{font-size:13px;font-weight:500;min-width:52px;text-align:right;color:var(--text)}
+/* touch-action:pan-y lets a vertical swipe scroll the page instead of dragging the slider */
+/* min-width:0 lets the slider shrink as a flex item; without it a range input
+   refuses to go below its intrinsic width and pushes the row off a 320px screen */
+/* The faders were the browser's own: a thick track and an egg on top of it,
+   which is the one thing on the screen that looks like nothing else here. A
+   hairline track, and a handle shaped like the buttons above it — same
+   rounding, same border, same fill — so a fader reads as part of the app.
+
+   The filled part is painted rather than inherited: styling the track at all
+   takes accent-color's fill away in WebKit, and Firefox paints its own through
+   ::-moz-range-progress. Both read --f, which is the value in per cent. */
+/* A fader is aimed at with a thumb on a phone. The track is thicker, the cap is
+   bigger, and the row it lives in is taller — eight of them in the mixer, a
+   finger's width apart, was the thing that could not be hit. */
+/* A fader has a length past which it is only longer. Sideways the page was
+   given the whole screen so its blocks could stand side by side, and the faders
+   went with it — 469px of hairline with a small cap somewhere along it, where
+   upright they are 260. They stop where they stop being worth more. */
+/* touch-action:none, and not pan-y. pan-y was there so that a finger landing on
+   a fader could still scroll the page it was on, and the price was the fader:
+   a touch that starts on it and moves sideways is held by the browser while it
+   decides whether this is a scroll, and by the time it decides the drag is not
+   the element's to do. Which is exactly what it did — tap and the cap goes
+   there, drag and nothing moves. Here the fader takes the gesture whole. The
+   page keeps its scroll everywhere else on the row: the name on the left and
+   the reading on the right are most of its width. */
+input[type=range]{-webkit-appearance:none;appearance:none;background:none;
+  cursor:pointer;height:34px;touch-action:none;min-width:0;max-width:360px;--f:0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;
+  background:linear-gradient(to right,var(--fader) 0 calc(var(--f)*1%),var(--border2) calc(var(--f)*1%) 100%)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:var(--border2)}
+input[type=range]::-moz-range-progress{height:5px;border-radius:3px;background:var(--fader)}
+/* Wider than tall and squared off at the corners: a cap, the shape of the
+   buttons, rather than a bead on a string. */
+/* Ringed in the same ink as the filled part of the track, not in the panel's
+   own border: a hairline of --border3 on a dark panel is a cap you have to go
+   looking for, and this is the thing your finger is aiming at. */
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+  width:28px;height:22px;margin-top:-9px;border-radius:7px;
+  background:var(--bg2);border:2px solid var(--fader);box-sizing:border-box;
+  box-shadow:var(--lift-sh)}
+input[type=range]::-moz-range-thumb{width:28px;height:22px;border-radius:7px;
+  background:var(--bg2);border:2px solid var(--fader);box-sizing:border-box}
+/* A phone this short cannot hold eight faders a finger apart and everything
+   else on one screen: they keep the bigger cap and give back a little of the
+   air around it. Written after the rules it trims, or it would lose to them. */
+@media(max-height:700px){
+  input[type=range]{height:28px}
+  .mix-row{min-height:38px}
+  #mix-rows .mix-row+.mix-row{margin-top:2px}
+}
+input[type=range]:focus-visible{outline:2px solid var(--text3);outline-offset:3px}
+input[type=range]:active::-webkit-slider-thumb{background:var(--fader);border-color:var(--fader)}
+input[type=range]:active::-moz-range-thumb{background:var(--fader);border-color:var(--fader)}
+@media(max-width:360px){
+  .control-row{gap:8px}
+  .control-row label{min-width:66px}
+  .control-row span{min-width:42px}
+}
+
+.timbre-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.timbre-btn{min-height:var(--h);padding:4px 7px;font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;white-space:normal;overflow-wrap:break-word;cursor:pointer;border:1px solid var(--border2);border-radius:var(--r);background:var(--bg2);color:var(--text2);touch-action:manipulation}
+.timbre-btn.active{background:var(--mode-bg);border-color:var(--mode);color:var(--mode-fg)}
+.status-bar{font-size:12px;color:var(--text3);padding:6px 0 10px;min-height:28px}
+/* It is empty nearly all the time, and an empty line of nothing was holding a
+   line's worth of room away from the panels above it. */
+.status-bar:empty{display:none}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-bottom:1rem}
+/* the tempo is an input so it can be typed, but styled as the big readout */
+.bpm-big{font-size:38px;font-weight:300;text-align:center;color:var(--text);margin-bottom:2px;
+  width:100%;background:transparent;border:1px solid transparent;border-radius:var(--r);
+  font-family:inherit;padding:0;-moz-appearance:textfield}
+.bpm-big::-webkit-outer-spin-button,.bpm-big::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.bpm-big:focus{outline:none;border-color:var(--blue);background:var(--bg3)}
+.bpm-label{font-size:11px;color:var(--text3);text-align:center;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.08em}
+/* It sits on the number's line now, not a label line, so it takes the app's
+   standard control height like every other button. */
+.tap-btn{width:auto;margin:0;height:var(--h);padding:0 18px;font-size:13px;cursor:pointer;border:1px solid var(--border2);
+  border-radius:var(--r);background:var(--bg2);color:var(--text2);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tap-btn.tapping{background:var(--blue-bg);border-color:var(--blue);color:var(--blue)}
+/* it sits on a label line now, so it carries no margin of its own */
+.sig-fields{display:flex;gap:var(--s2);align-items:center}
+.sig-select:disabled{opacity:.45}
+.sig-select{font-family:inherit;font-size:15px;padding:6px 18px 6px 8px;min-width:62px;text-align:center;
+  cursor:pointer;border:1px solid var(--border2);border-radius:var(--r);
+  background:var(--bg2);color:var(--text2);touch-action:manipulation;
+  /* the platform's own arrow says "a menu drops from here", and none does any
+     more — and each platform drew a different one anyway */
+  -webkit-appearance:none;appearance:none}
+/* Two marks instead of one: an arrow points at a list, a pair points both ways,
+   which is what a wheel does. */
+.roller-host::after{content:'';position:absolute;right:7px;top:50%;
+  width:7px;height:12px;margin-top:-6px;pointer-events:none;opacity:.75;
+  background:
+    linear-gradient(to bottom right,transparent 49%,currentColor 49%) top left/3.5px 4px no-repeat,
+    linear-gradient(to bottom left, transparent 49%,currentColor 49%) top right/3.5px 4px no-repeat,
+    linear-gradient(to top right,  transparent 49%,currentColor 49%) bottom left/3.5px 4px no-repeat,
+    linear-gradient(to top left,   transparent 49%,currentColor 49%) bottom right/3.5px 4px no-repeat;
+  color:var(--text3)}
+.roller-host:has(>.sig-select.active)::after{color:var(--blue)}
+.roller-host:has(>.sig-select:disabled)::after{opacity:.3}
+.sig-select.active{background:var(--blue-bg);border-color:var(--blue);color:var(--blue);font-weight:600}
+/* A roller holding a word rather than a number: a word is read, not glanced at,
+   so it takes reading size. At the display size the tempo page uses for its
+   numbers, "passagem" ran out of its own box and the marks sat on top of it. */
+.sig-select.palavra{font-size:15px!important;font-weight:600;
+  min-width:0!important;padding:13px 22px 13px 12px!important}
+/* And in the small rollers at the foot of a page the marks go beside the box
+   rather than inside it: there is no room in there for both. */
+.sig-foot .roller-host{margin-right:14px}
+.sig-foot .roller-host::after{right:-13px}
+.sig-foot .roller-host>.sig-select{padding-right:8px!important}
+/* A select renders its own text on some platforms and ignores the parent
+   colour, so state the colour on the options too or the number goes blank. */
+.sig-select option{background:var(--bg2);color:var(--text)}
+.sig-select.active option{color:var(--text)}
+/* the browser's own focus ring is blue, which is the one colour not in the app */
+.sig-select:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.sig-select:focus{outline-color:var(--blue)}
+
+/* ---------- the roller ----------
+   A dropdown is the one control in the app the browser draws, and it draws it
+   its own way on every platform: a grey list on the Mac, a full-height sheet on
+   the phone, nothing that matches the rest. It is also the worst shape for the
+   things it holds here, which are almost all short runs of numbers — beats in a
+   bar, bars of count-in, pulses in a layer. A number you scrub to lands faster
+   than a number you hunt for in a list.
+
+   So the select stays as the value and stops being the control: it cannot be
+   clicked, a transparent button over it opens a wheel instead, and picking a
+   value writes it back and fires the change the app was already listening for.
+   Nothing that used a dropdown had to learn anything. */
+.roller-host{position:relative;display:inline-flex}
+.roller-host>.sig-select{pointer-events:none}
+.roller-tap{position:absolute;inset:0;border:0;background:none;padding:0;margin:0;
+  cursor:pointer;border-radius:var(--r);touch-action:manipulation}
+.roller-tap:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.roller-back{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.18)}
+.roller-back[hidden]{display:none}
+/* The wheel is the control, seen closer. Same corner, same border, same width,
+   opened over the place it came from, and the row you are on wears the chip the
+   value was wearing a moment ago — so what you are looking at reads as the
+   button under a glass rather than as a menu that arrived from somewhere. */
+.roller-box{position:fixed;background:var(--bg2);border:1px solid var(--border2);
+  border-radius:var(--r);padding:3px;box-shadow:0 10px 24px -10px rgba(0,0,0,.55)}
+/* Three rows: the value and one either side. Any more and it stops being a
+   thing that opened out of a small control. */
+.roller-win{position:relative;height:96px;overflow:hidden;border-radius:6px}
+/* Above the band. The band is positioned and the scroller was not, which put
+   the chip on top of the number it was meant to sit behind. */
+.roller-scroll{position:relative;z-index:1;
+  height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.roller-scroll::-webkit-scrollbar{display:none}
+.roller-item{height:32px;display:flex;align-items:center;justify-content:center;
+  scroll-snap-align:center;font-size:14px;line-height:1;color:var(--text3);cursor:pointer;
+  padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:color .12s,font-size .12s;user-select:none;-webkit-user-select:none}
+/* The middle one is bigger, which is the glass. Bigger by type size and not by
+   transform: a scaled row is wider than its column, and that gave the wheel
+   somewhere sideways to slide. */
+.roller-item.on{color:var(--text2);font-weight:600;font-size:17px}
+.roller-box.viva .roller-item.on{color:var(--blue)}
+/* the chip the value was wearing, drawn under the middle row */
+.roller-band{position:absolute;left:0;right:0;top:32px;height:32px;pointer-events:none;
+  border:1px solid var(--border2);border-radius:var(--r);background:var(--bg2)}
+.roller-box.viva .roller-band{background:var(--blue-bg);border-color:var(--blue)}
+.roller-fade{position:absolute;left:0;right:0;height:18px;pointer-events:none;z-index:2}
+.roller-fade.up{top:0;background:linear-gradient(var(--bg2),rgba(0,0,0,0))}
+.roller-fade.down{bottom:0;background:linear-gradient(rgba(0,0,0,0),var(--bg2))}
+
+/* The circles are a picture of the bar, so they are centred rather than lined up
+   with the controls — and a cycle should read as one line. Laid out as a grid
+   whose columns are worked out from the width: they shrink to stay on one row,
+   and only take a second when they would otherwise be too small to tap. */
+.beats-row{display:grid;gap:var(--s2);justify-content:center;margin:0 0 var(--s2);
+  grid-template-columns:repeat(var(--cols,4),auto)}
+/* They were 34px and crowded up against the two pickers. Back to the size of
+   the bar's own circles, with room above so the pulses read as their own thing
+   and not as part of the row that chose them. */
+#poly-row-a{margin-top:var(--s4)}
+#poly-row-a,#poly-row-b{margin-bottom:var(--s2)}
+.beat-dot{width:var(--dot,28px);height:var(--dot,28px);border-radius:50%;border:1px solid var(--border2);background:var(--bg3);
+  cursor:pointer;touch-action:manipulation;transition:background 0.05s,border-color 0.05s}
+.beat-dot.acc-low{border-width:2px;border-color:var(--text2)}
+.beat-dot.acc-off{background:transparent;border-style:dashed;opacity:0.45}
+.beat-dot.active-beat{background:var(--yellow);border-color:var(--yellow)}
+.beat-dot.acc-low.active-beat{background:var(--red);border-color:var(--red)}
+.beat-dot.acc-off.active-beat{background:transparent;border-color:var(--text3);opacity:0.8}
+/* the cross-rhythm dots are smaller and squared off, so the two rows never
+   read as one grid */
+/* Layer B's pulses are squared off and smaller, so the two rows never read as
+   one grid. The row the notes ride on is outlined. */
+/* the second layer keeps the rounded square that tells it apart, but takes the
+   size the row works out, so the two layers line up */
+.beat-dot.poly{border-radius:6px}
+.beat-dot.poly.active-beat{background:var(--brand);border-color:var(--brand)}
+.beat-dot.poly.acc-low.active-beat{background:var(--mode);border-color:var(--mode)}
+/* Once a style is chosen the accompaniment page grows three more questions —
+   the kit, how busy it is, the hi-hat — under ten styles. The styles give a
+   little height and the three keep their labels on the same line as their
+   answers, which is what they were before a page was a page. */
+body.sub #groove-block .btn-wrap>button{min-height:clamp(40px,7vh,62px)}
+body.sub #groove-block .head:has(>.seg){flex-direction:row;align-items:center;
+  gap:var(--s2);margin-bottom:var(--s2)}
+body.sub #groove-block .head:has(>.seg)>.section-label{text-align:left}
+body.sub #groove-block .seg{display:flex!important;width:auto;flex:0 1 auto;gap:var(--s1)}
+body.sub #groove-block .seg>button{min-height:32px;height:32px;font-size:12px;
+  border-radius:8px;padding:0 12px;width:auto}
+/* The pattern is the one page where the buttons are not the point: the grid is.
+   Three levels side by side and two bars beside them, at the size they were —
+   big buttons here would be taking room from the thing being written. */
+/* Wood or digital is the click's own timbre — chosen once and left. It sits on
+   the tempo page beside things that matter more, so it is a pair of small
+   buttons rather than two of the big ones. */
+body.sub #click-block .head:has(>#clicksound-row){flex-direction:row;
+  align-items:center;justify-content:center;gap:var(--s2);margin-bottom:var(--s2)}
+body.sub #click-block #clicksound-row{display:flex!important;width:auto;
+  flex:0 1 auto;gap:var(--s1)}
+body.sub #click-block #clicksound-row>button{min-height:30px;height:30px;
+  font-size:12px;border-radius:8px;padding:0 14px;width:auto}
+body.sub #pattern-block .head:has(>.seg){flex-direction:row;align-items:center;
+  gap:var(--s2);margin-bottom:var(--s2)}
+body.sub #pattern-block .head:has(>.seg)>.section-label{text-align:left}
+body.sub #pattern-block .seg{display:flex!important;width:auto;flex:0 1 auto;
+  gap:var(--s1)}
+body.sub #pattern-block .seg>button{min-height:32px;height:32px;font-size:12px;
+  border-radius:8px;padding:0 10px;width:auto}
+/* And the line that starts a pattern from a style is a footnote here, not the
+   question the page is asking. */
+body.sub #pattern-block .step-row{justify-content:flex-start;margin:var(--s2) 0}
+body.sub #pattern-block .step-row .sig-select{font-size:14px!important;
+  min-width:0!important;padding:3px 8px!important}
+/* ---------- the pattern, on its own page ----------
+   Written when it was a fold at the bottom of a long panel, it opens with the
+   list of saved patterns, the loop length and two rows of settings, and the grid
+   — the thing you came to write in — was the seventh item down and off the
+   screen. On a page the writing surface comes first: the level you are writing
+   at, which bar, the grid, and what to clear or start from. Everything that is
+   asked once and left alone goes under it. Order, not a rewrite of the markup:
+   the same elements, read in the order the hand needs them. */
+body.paginas #pat-body{display:flex;flex-direction:column}
+body.paginas #pat-body>*{order:20}
+body.paginas #pat-level-line{order:1}
+body.paginas #pat-bar-row{order:2}
+body.paginas #pat-body>.pat-scroll{order:3}
+body.paginas #pat-body>.step-row{order:4}
+body.paginas #pat-info{order:5}
+body.paginas #pat-time-line{order:6}
+body.paginas #pat-loop-line{order:7}
+body.paginas #pat-copy-line{order:8}
+body.paginas #pat-mine-head{order:9}
+body.paginas #pat-list{order:10}
+body.paginas #pat-body>.ex-new{order:11}
+body.paginas #pat-mine-info{order:12}
+/* The pattern was split across two pages for a while, because the grid would
+   not fit and the page would not scroll. Both of those are fixed, and the two
+   halves were never two questions: what the bars are made of governs what the
+   grid shows, so they belong on one screen, the grid at the top of it. */
+/* Advance Every is a number and what it counts: the number written the size a
+   metronome writes one, the two words under it the size every other answer in
+   the app is, and the pair of them together in the middle of the screen. */
+/* Short of the screen, and so in the middle of it. Only where the page fits:
+   a page taller than the screen scrolls, and it starts at the top.
+
+   The room above it is written on by centraSeCabe as padding — this was a flex
+   column centring its contents, and a fader laid out that way cannot be dragged
+   on iOS, only tapped. The page still has to be told not to stretch into the
+   height the padding leaves, which is all that is left here. */
+body.sub.centra-pagina .scroll{display:block!important;min-height:0;height:auto}
+body.sub.centra-pagina .scroll>*,
+body.sub.centra-pagina #pitch-section,body.sub.centra-pagina #free-section{
+  flex:0 0 auto!important}
+body.sub #pass-block{gap:var(--s4)}
+body.sub #pass-block #pass-now{flex:0 0 auto;margin-top:auto}
+body.sub #pass-block #pass-now .val{font-size:clamp(52px,13vh,104px);flex:0 1 auto;min-width:0}
+body.sub #pass-block #pass-now button{flex:0 0 auto;
+  width:clamp(58px,11vh,80px);height:clamp(58px,11vh,80px);font-size:26px}
+body.sub #pass-block #pass-unit-row.unica{flex:0 0 auto;margin-bottom:auto}
+/* A finger that lands on the grid has to be able to scroll the page it is on:
+   pan-x alone said the only gesture here is sideways, and on a tablet held
+   sideways that left the rest of the page out of reach. */
+.pat-scroll{touch-action:pan-x pan-y}
+/* The timbres were the last row of small buttons in the app: a wrapped line of
+   six, inside a panel that has a screen to itself. Two columns of the same
+   buttons everything else is made of, the odd one centred, and the volume under
+   them on a line of its own. */
+body.painel .sec-body .timbre-row{display:grid!important;grid-template-columns:1fr 1fr;
+  gap:var(--s2);width:100%;margin-bottom:var(--s3)}
+body.painel .sec-body .timbre-row>button{min-height:clamp(46px,8vh,72px);
+  font-size:15px;border-radius:13px;padding:0 10px}
+body.painel .sec-body .timbre-row>button:last-child:nth-child(odd){grid-column:1 / -1;
+  justify-self:center;width:calc(50% - var(--s2)/2)}
+/* The drone has three voices, and three in two columns is a pair with an odd
+   one under it — a shape that says the third is an afterthought. Three is a
+   list: one above another, each the full width, each the same. */
+body.painel .sec-body .timbre-row.empilhado{grid-template-columns:1fr}
+body.painel .sec-body .timbre-row.empilhado>button:last-child:nth-child(odd){
+  grid-column:auto;justify-self:stretch;width:auto}
+/* And the group sits in the middle of the screen it was given, rather than
+   against the top of it. */
+body.painel #sec-sound>.sec-body{justify-content:center}
+body.painel .sec-body .control-row{justify-content:center;gap:var(--s3)}
+body.painel .sec-body .control-row label{min-width:0;font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--text3)}
+/* ---------- no old rows left on a page ----------
+   A label on the left and a strip of small pills on the right was how a setting
+   was asked before there were pages. On a page the question is the title, the
+   answers are buttons the size of a thumb, and both are centred: one shape for
+   every question in the app, so that nothing you open looks like it came from a
+   different one.
+
+   Written here rather than in the dozen builders that make these rows: they all
+   produce the same two shapes — a .seg of pills and a .btn-wrap of buttons — and
+   what changes is only how a page draws them. */
+body.sub .sec-body .head:has(>.seg),
+body.sub .sec-body .head:has(>.btn-wrap){display:flex;flex-direction:column;
+  align-items:stretch;gap:var(--s2);margin-bottom:var(--s3)}
+body.sub .sec-body .head:has(>.seg)>.section-label,
+body.sub .sec-body .head:has(>.btn-wrap)>.section-label,
+body.sub .sec-body .head:has(>.seg)>.group-label,
+body.sub .sec-body .head:has(>.btn-wrap)>.group-label{text-align:center;margin:0}
+body.sub .sec-body .seg{display:grid!important;grid-template-columns:1fr 1fr;
+  gap:var(--s2);width:100%;max-width:none;flex:1 1 auto}
+body.sub .sec-body .seg>button{height:auto;min-height:clamp(46px,8vh,72px);
+  font-size:15px;border-radius:13px;padding:0 10px;white-space:normal;
+  background:var(--bg2);border:1px solid var(--border2);color:var(--text2)}
+body.sub .sec-body .seg>button.active{background:var(--blue-bg);border-color:var(--blue);color:var(--blue)}
+/* Two answers stand one above the other — where two is the whole question. A
+   page that asks one thing with two answers gives them the width; a page with
+   several rows keeps them side by side, or a page of small settings would
+   become a column of slabs. Which it is, is counted when the page opens. */
+/* A question whose answers fit in a column stands them in one, in the middle of
+   the screen — three answers are three buttons, not three slabs a third of a
+   screen each. Two columns are what you fall back to when they will not fit. */
+body.sub .sec-body .pilha.btn-wrap,body.sub .sec-body .pilha.seg,
+body.painel.sub .sec-body .pilha.btn-wrap,
+body.earpag #ear-page .pilha{grid-template-columns:1fr!important;
+  grid-auto-rows:auto!important;align-content:center!important;gap:var(--s2)!important}
+body.sub .sec-body .pilha>button,body.earpag #ear-page .pilha>button{
+  min-height:76px!important;height:auto!important;font-size:16px;
+  width:min(100%,440px)!important;justify-self:center;grid-column:1 / -1!important}
+body.sub .sec-body .estica{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+/* One question that fits takes the screen, and for that the whole way up has to
+   be a flex column again — but only then, and only when it fits. */
+body.painel.sub.estica-chain .scroll,
+body.painel.sub.estica-chain #pitch-section,body.painel.sub.estica-chain #free-section,
+body.painel.sub.estica-chain details.sec,
+body.painel.sub.estica-chain details.sec>.sec-body{display:flex;flex-direction:column;
+  flex:1 1 auto;min-height:0;height:auto}
+body.painel.sub.estica-chain details.sec::details-content{display:flex;
+  flex-direction:column;flex:1 1 auto;min-height:0;height:auto}
+body.painel.sub.estica-chain .scroll>*{flex:0 0 auto}
+/* And a section that has nothing on this page takes no room. The rule above
+   names the scale block so that its own pages can stretch, and on a page
+   belonging to another panel that left an empty block growing at the top of the
+   screen — which is what pushed Repeat down into the bottom half. */
+body.painel.sub.estica-chain .scroll>*:not(:has(.pagina-aberta)){flex:0 0 auto!important}
+/* The block itself is held to display:block by the rule that decides which
+   page is on the screen, and that rule is marked important — so the one page
+   that wants to stretch says so louder. */
+body.paginas.sub .sec-body>.pagina-aberta.estica{display:flex!important;
+  flex-direction:column;flex:1 1 auto}
+body.sub .sec-body .unica{flex:1 1 auto;min-height:min-content;
+  grid-auto-rows:1fr;align-content:stretch}
+body.sub .sec-body .seg>button:last-child:nth-child(odd){grid-column:1 / -1;
+  justify-self:center;width:calc(50% - var(--s2)/2)}
+/* The lines that hold a number and a word — so many BPM every so often — are
+   centred and the number is the size of an answer, the way the reference pitch
+   and the polyrhythm already are. */
+body.sub .sec-body .step-row{justify-content:center;align-items:center;
+  flex-wrap:wrap;gap:var(--s2);margin:var(--s3) 0}
+body.sub .sec-body .step-row .step-input,
+body.sub .sec-body .step-row .sig-select,
+body.sub .sec-body .head .sig-select{font-size:clamp(20px,4.2vh,32px);
+  min-width:2.4em;text-align:center;padding:4px 10px;height:auto}
+body.sub .sec-body .step-row .step-unit,
+body.sub .sec-body .step-row .step-lead{font-size:14px;color:var(--text3)}
+body.sub .sec-body .head .sig-fields{justify-content:center}
+body.sub .sec-body .info-line{text-align:center}
+.titulo-repetido{display:none}
+/* ---------- the settings, in three ----------
+   The same boxes the rest of the app is made of, and the same pages behind
+   them: two across with the odd one centred, and answers big enough to hit. */
+#set-boxes{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);margin-top:var(--s4)}
+#set-boxes:has(>*:nth-child(4)) .panel-box:last-child:nth-child(odd){grid-column:1 / -1;
+  justify-self:center;width:calc(50% - var(--s2)/2)}
+#settings-overlay.numa-pagina #set-boxes{display:none}
+#settings-overlay .set-pagina .btn-wrap{display:grid;grid-template-columns:1fr 1fr;
+  gap:var(--s2);margin-top:var(--s3)}
+#settings-overlay .set-pagina .btn-wrap>button{min-height:clamp(46px,8vh,72px);
+  font-size:15px;border-radius:13px;height:auto;width:auto}
+#settings-overlay .set-pagina .btn-wrap>button:last-child:nth-child(odd){
+  grid-column:1 / -1;justify-self:center;width:calc(50% - var(--s2)/2)}
+/* Two answers stand one above the other, as everywhere else. */
+#settings-overlay .set-pagina .btn-wrap:has(>button:nth-child(2):last-child){
+  grid-template-columns:1fr}
+#settings-overlay .set-pagina .info-line{text-align:center;margin-top:var(--s3)}
+/* A palette is chosen by its colours: three circles in a row inside the button,
+   the ground first and then the two it is written in. */
+.tema-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:0 4px}
+/* The two turns live inside the button and are not it: pressing one moves the
+   three colours round, pressing anywhere else chooses the palette. */
+.tema-seta{flex:0 0 auto;padding:0 8px;font-size:18px;line-height:1;
+  color:var(--text3);cursor:pointer;user-select:none;-webkit-user-select:none;
+  touch-action:manipulation}
+.tema-seta:active{color:var(--text)}
+.tema-cor{width:clamp(18px,4vh,28px);height:clamp(18px,4vh,28px);border-radius:50%;
+  border:1px solid rgba(128,128,128,.45);flex:0 0 auto}
+#settings-overlay .set-sub{font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--text3);text-align:center;margin-top:var(--s5)}
+/* Matte: the same colours with the light taken out of them. One switch, and it
+   holds whatever palette is on. */
+/* Matte: the same colours with the light taken out of them. A shadow of no
+   size rather than none at all, so the rule that lists it beside the sheen
+   stays a valid list. */
+:root[data-brilho="mate"]{--lift-hi:rgba(0,0,0,0);--lift-lo:rgba(0,0,0,0);
+  --sheen:rgba(0,0,0,0);--lift-sh:0 0 0 rgba(0,0,0,0);
+  --lift-in:0 0 0 rgba(0,0,0,0);--toque:rgba(128,128,128,.22)}
+:root[data-brilho="mate"] .tuner-needle,
+:root[data-brilho="mate"] .beats-row.pulse .beat-dot.active-beat,
+:root[data-brilho="mate"] .beats-row.pulse .beat-dot.acc-low.active-beat{box-shadow:none}
+:root[data-brilho="mate"] input[type=range]::-webkit-slider-thumb{box-shadow:none}
+/* ---------- the tempo page ----------
+   The number is what the page is for, so it is the size of one: centred, large,
+   and still the field you tap to type into. Under it, immediately, the circles
+   — they are the star of this page and they were below a rule at the foot of
+   it, where the eye had to go looking for them. Everything that sets the tempo
+   rather than reads it lives below them, which leaves the room the polyrhythm's
+   own controls open into without anything moving. */
+.tempo-now{display:flex;flex-direction:column;align-items:center;
+  margin-bottom:var(--s3)}
+.tempo-now .bpm-big{font-size:clamp(52px,12vh,104px);line-height:1;width:100%;
+  text-align:center;margin:0}
+.tempo-now .bpm-label{margin:2px 0 0}
+.tap-line{display:flex;justify-content:center;margin-bottom:var(--s3)}
+.tap-line .tap-btn{min-width:min(70%,240px);height:44px;font-size:14px}
+/* The bar length sits with the circles it counts, not up beside the number. */
+/* The bar length, discreet at the foot and to the right — the one thing on this
+   page that is set once. */
+.sig-foot{display:flex;align-items:center;justify-content:flex-end;gap:var(--s2);
+  margin-top:var(--s3);opacity:.8}
+.sig-foot .sig-select{font-size:15px!important;padding:2px 8px!important;min-width:0!important}
+.sig-foot .sig-unit{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em}
+/* How long the bar is, under a polyrhythm, is the first of the two numbers —
+   so the picker that used to set it has nothing left to say and goes. It is the
+   only thing on the tempo page that was still there doing nothing. */
+body.compoly #click-block>.sig-foot{display:none}
+/* The two pills, centred under whichever rows are on the screen. */
+/* One at each end of the line, not a pair in the middle: they are two different
+   things — a screen to look at, and a second layer to hear — and side by side
+   they read as a choice between them. */
+#beats-only-line,
+body.paginas .sec-body>#beats-only-line.pagina-aberta{display:flex!important;
+  flex-direction:row!important;justify-content:space-between;align-items:center;
+  gap:var(--s2);margin:var(--s2) 0 var(--s3)}
+#beats-only-line .poly-switch{margin-left:0;padding:5px 14px;font-size:12px}
+/* On this page the polyrhythm has no title of its own — the switch above it is
+   the title — and its two rows come first, where the circles they replace were,
+   with the numbers and the rest opening underneath. */
+body.sub #poly-block>.head{display:none}
+body.sub #poly-block{display:flex;flex-direction:column}
+body.sub #poly-controls{display:flex;flex-direction:column}
+/* Compact on this page: the numbers share it with the tempo above them and the
+   click below, so they are an answer rather than a headline. */
+body.sub #poly-block .step-row{margin:var(--s1) 0 var(--s2)}
+/* Two rows of pulses where there was one is forty-four pixels the page did not
+   have. The line telling you to tap a pulse is the first thing to go: it is the
+   same gesture as the bar's, learnt once. */
+body.sub #poly-controls .beats-hint{display:none}
+/* And the number gives a little of its size back — it is still the biggest
+   thing on the page. */
+body.compoly .tempo-now .bpm-big{font-size:clamp(44px,9vh,78px)}
+body.compoly .tap-line{margin-bottom:var(--s2)}
+body.compoly #beats-only-line{margin:var(--s1) 0 var(--s2)}
+body.sub #poly-row-a,body.sub #poly-row-b{margin-bottom:var(--s1)}
+body.sub #poly-block .step-row .sig-select{font-size:clamp(22px,4.6vh,34px)}
+body.sub #poly-controls .clear-btn,body.sub #poly-block>.panel-clear{margin-top:var(--s2)}
+body.sub #poly-row-a{order:1}
+body.sub #poly-row-b{order:2}
+/* The two faders belong under the two rows of pulses they carry — read against
+   the circles, not against a letter. Without an order of their own they went to
+   the top of the page, above the numbers. */
+body.sub #poly-controls .vol-line{order:3;margin-top:var(--s1)}
+body.sub #poly-controls .beats-hint{order:4}
+body.sub #poly-controls .step-row{order:5}
+body.sub #polynotes-block{order:6}
+body.sub #followevery-line{order:7}
+body.sub #polyacc-clear{order:8}
+/* The four blocks of the tempo page are one page, not four groups: the rules
+   between them cut the number off from the circles that answer it, and cost the
+   eighteen pixels that were making the page scroll. */
+body.paginas.sub #tempo-block,body.paginas.sub #sig-block,
+body.paginas.sub #poly-block,body.paginas.sub #beats-only-line,
+body.paginas.sub #click-block{border-top:0;padding-top:0;padding-bottom:0}
+body.paginas.sub #tempo-block{padding-top:var(--s2)}
+/* Which block goes where on the tempo page: the reading, the circles, the
+   switches, then everything that sets it. */
+body.paginas.sub #tempo-block{order:1}
+body.paginas.sub #sig-block,body.paginas.sub #poly-block{order:2}
+body.paginas.sub #beats-only-line{order:3}
+body.paginas.sub #click-block{order:4}
+/* ---------- the polyrhythm, on its own page ----------
+   Two numbers against each other is the whole question, and they were set in
+   two fifteen-pixel fields on a line with a caption. They are the size of an
+   answer here, centred, with the length of the cycle under them and the two
+   rows of pulses given room to be told apart. */
+body.sub #poly-block .step-row{justify-content:center;align-items:center;
+  gap:var(--s3);flex-wrap:wrap;margin:var(--s3) 0 var(--s4)}
+body.sub #poly-block .step-row .sig-select{font-size:clamp(24px,5.5vh,40px);
+  font-weight:300;padding:4px 10px;min-width:2.4em;text-align:center}
+body.sub #poly-block .step-row .step-unit{font-size:15px;color:var(--text3)}
+body.sub #poly-block #poly-label{flex-basis:100%;text-align:center;margin-top:2px}
+body.sub #poly-block #poly-row-a{margin-bottom:var(--s2)}
+body.sub #poly-block #poly-row-b{margin-bottom:var(--s3)}
+.beats-row.carries{position:relative}
+.beats-row.carries::after{content:'♪';position:absolute;left:-2px;top:50%;transform:translateY(-50%);
+  font-size:12px;color:var(--brand)}
+/* ---------- the pulse, while it runs ----------
+   Off the screen entirely until Start, and then it is the biggest thing on it:
+   circles twice the size of the ones you tap to set the accents, a beat that
+   lights and swells rather than merely changing colour, and the tempo written
+   quietly underneath — the one number worth reading at arm's length from a
+   stand. The accent keeps the app's red and the plain beats its yellow. */
+/* Only beats is a screen, not a strip: everything else goes, including the
+   tempo written under the circles — what is asked for is the circles.
+   The light a beat throws needs somewhere to fall, and the scrolling area cuts
+   what leaves its box, so the room is taken here as padding and the circles are
+   worked out inside it. */
+#pulse-wrap{display:none}
+/* The pages above a page are block flow so that a tall one can scroll, and a
+   block hands no height down — which left the circles pinned to the top of an
+   empty screen. This one screen holds a single row and cannot overflow, so it
+   takes the flex chain back and the circles sit in the middle again. */
+body.bolinhas .scroll{display:flex!important;flex-direction:column;
+  flex:1 1 auto;min-height:0;height:auto}
+body.bolinhas details.sec::details-content{display:flex!important;flex-direction:column;
+  flex:1 1 auto;min-height:0;height:auto}
+body.bolinhas .scroll>*:not(#metro-section){display:none!important}
+body.bolinhas #metro-section{display:flex!important;flex-direction:column;
+  flex:1 1 auto;min-height:min-content;border:0;background:none;margin:0}
+body.bolinhas #metro-section>.sec-body>*:not(#pulse-wrap){display:none!important}
+body.bolinhas #metro-section>.sec-body{display:flex;flex-direction:column;
+  flex:1 1 auto;min-height:0;padding:0}
+body.bolinhas #pulse-wrap{display:flex!important;flex-direction:column;
+  align-items:center;justify-content:center;gap:var(--s4);flex:1 1 auto;
+  padding:8px 20px}
+body.bolinhas .pulse-bpm{display:none}
+.pulse-bpm{font-size:12px;color:var(--text3);letter-spacing:0.06em;
+  font-variant-numeric:tabular-nums}
+/* Stretched across what holds it, or a grid in a centred column shrinks to its
+   own contents — and then it is measuring the circles it was asked to size. */
+.beats-row.pulse{margin:0;align-self:stretch}
+.beats-row.pulse .beat-dot{border-width:2px;cursor:default;
+  transition:transform .07s ease-out,background .07s,box-shadow .07s,border-color .07s}
+/* A beat arrives: the circle fills, grows a little and throws light around
+   itself. At 60 BPM the swell is over in a twelfth of the beat, so it reads as
+   a strike and not as a pulse of its own. */
+.beats-row.pulse .beat-dot.active-beat{transform:scale(1.12);
+  box-shadow:0 0 0 3px var(--yellow-bg),0 0 15px 1px var(--yellow)}
+.beats-row.pulse .beat-dot.acc-low.active-beat{
+  box-shadow:0 0 0 3px var(--red-bg),0 0 17px 2px var(--red)}
+.beats-row.pulse .beat-dot.acc-off.active-beat{transform:scale(1.06);box-shadow:none}
+/* The hint is centred under the circles, so a Clear on the left below it reads
+   as crowded even at the same distance the Scales panel uses — there the text
+   is left-aligned and the two share an edge. It gets the extra room instead. */
+.beats-hint{font-size:11px;color:var(--text3);text-align:center;margin-bottom:0}
+#sig-block .clear-btn,#poly-controls .clear-btn{margin-top:var(--s5)}
+
+/* part of the frame now, so it needs no trick to stay in view */
+.btn-row{display:flex;gap:8px;flex:0 0 auto;padding-top:var(--s2)}
+/* Waiting, it wears the app's green — it is the one thing on the screen you are
+   meant to press. Running, it turns to the matte red. Listen and Stop listening
+   in the tuner are the same button, so they follow without being told. */
+.play-btn{flex:1;padding:14px;font-size:15px;font-weight:500;cursor:pointer;
+  border:1px solid var(--mode);border-radius:var(--r);
+  background:var(--mode-bg);color:var(--mode-fg);transition:all 0.15s;touch-action:manipulation}
+.play-btn.playing{background:var(--stop-bg);border-color:var(--stop);color:var(--stop-fg)}
+
+/* Part of the frame, above Start — but with no height of their own when there is
+   nothing sounding, which is what left a blank stretch at the foot of the page. */
+.current-note{text-align:center;font-size:40px;font-weight:300;color:var(--text);
+  letter-spacing:-0.02em;line-height:1.15;flex:0 0 auto}
+.current-note:empty{display:none}
+.current-freq{text-align:center;font-size:12px;color:var(--text3);flex:0 0 auto}
+.current-freq:empty{display:none}
+.help-build{text-align:center;font-size:10px;color:var(--text3);opacity:0.6;letter-spacing:0.05em;margin-top:var(--s5)}
+/* ---------- the keyboard ----------
+   Keys, not cards: this is the one screen in the app that is an instrument, and
+   an instrument is read by its shape. The whites are a row that shares the
+   width; the blacks are laid over the seams, narrower and shorter, the way they
+   are on a piano.
+
+   Everything here is built for the finger to be believed: touch-action is none,
+   so the browser does not hold a press for a few milliseconds to see whether it
+   was going to be a drag, and a key answers on the press rather than on the
+   release. */
+/* Nothing on the keys is a gesture. On Android the browser decides whether a
+   second finger means a pinch, and once it has decided it takes the touches
+   away — which is a chord that plays sometimes and not others. Over the keys
+   there is nothing for it to decide; over the row above them the ordinary rules
+   apply, because those are buttons and a button wants a tap. */
+body.teclas{overscroll-behavior:none}
+#keys-section{display:none;flex-direction:column;flex:1 1 auto;min-height:0}
+body.teclas #keys-section{display:flex!important}
+body.teclaspag .keys-top,body.teclaspag .keys-board,body.teclaspag #keys-box-row{display:none}
+/* Small, and out of the way: where the keys are is worth a word, not a heading,
+   and the voice takes what is left of the line. */
+.keys-top{display:flex;align-items:center;gap:var(--s2);flex:0 0 auto;margin-bottom:var(--s2)}
+.keys-top>#keys-box-row{flex:1 1 auto;min-width:0}
+.keys-span{flex:0 0 auto;padding:0 10px;min-width:0;white-space:nowrap}
+.keys-oct{font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--text);
+  min-width:6.2em;padding:0 10px;text-align:center;font-variant-numeric:tabular-nums}
+.oct-step{border:1px solid var(--border2);background:var(--bg2);color:var(--text2);
+  border-radius:var(--r);min-width:clamp(44px,11vw,58px);min-height:clamp(36px,6vh,46px);
+  font-size:13px;line-height:1;cursor:pointer;touch-action:manipulation}
+.oct-step:active{background:var(--bg3);color:var(--text)}
+/* A white key is about six times as long as it is wide; given the whole screen
+   it became nine, which reads as a wall rather than as a keyboard. The ceiling
+   is written in from the key's own width once it is known, so it holds whatever
+   the octave count and the screen turn out to be. */
+/* Long keys, filling what the screen has: he asked for them back, and on a
+   phone held sideways it is the difference between a key you play and a key you
+   tap. */
+/* Cropped at the ends, because a stretch that begins or ends on a black key
+   has half of that key over a note that is not on the screen. */
+.keys-board{position:relative;overflow:hidden;flex:1 1 auto;
+  /* The floor is what a phone held sideways can spare once the octave and the
+     voice have had theirs — a key shorter than this is a key you would have to
+     aim at. */
+  min-height:clamp(84px,26vh,180px);
+  display:flex;gap:2px;touch-action:none;user-select:none;-webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent}
+.key{position:relative;flex:1 1 0;min-width:0;border:1px solid var(--border2);
+  border-radius:0 0 9px 9px;cursor:pointer;touch-action:none;
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;
+  font-size:11px;font-weight:600;letter-spacing:.04em}
+/* Black and white, in every palette. This is the one thing in the app that is
+   not a surface of the app: it is an instrument, and a piano is the same
+   instrument in a dark room and a bright one. The greys and the mode's own
+   colour read as a control panel with keys drawn on it, which is exactly what
+   it looked like. The white is ivory rather than paper — a real key is warm and
+   pure white glares — and the black is not quite black, for the same reason. */
+.key.branca{background:#f2efe9;color:#4a4a4a;border-color:rgba(0,0,0,.38)}
+.key.branca:first-child{border-top-left-radius:9px}
+.key.branca:last-child{border-top-right-radius:9px}
+/* The blacks sit over the seam between two whites, at a little over half the
+   width and a little under two thirds of the height — the proportions a hand
+   knows without being told. */
+.key.preta{position:absolute;top:0;z-index:2;height:62%;border-radius:0 0 7px 7px;
+  background:#16171b;border-color:#000;color:#b9b9b9;
+  align-items:flex-end;padding-bottom:6px;font-size:10px}
+/* Pressed, a key is the same key with the light off it — which is what a finger
+   on a real one does. No colour of the app's: the instrument answers as an
+   instrument. */
+.key.branca.soa{background:#cfc9bd;color:#2e2e2e}
+.key.preta.soa{background:#3b3d44;color:#e8e8e8}
+/* Where each octave begins, said in the key's own shadow rather than in a
+   colour — a mark you can find with the eye and forget while playing. */
+.key.raiz{box-shadow:inset 0 -3px 0 rgba(0,0,0,.42)}
+/* Everywhere else the app holds itself to a column you can read across; a
+   keyboard is not read, it is reached, so here it takes the whole screen — on a
+   phone held sideways that is the difference between one octave and two. */
+body.teclas .container{max-width:none}
+body.teclas .btn-row,body.teclas .current-note,body.teclas .current-freq{display:none}
+body.teclas .scroll{display:flex;flex-direction:column;min-height:0}
+body.teclas .scroll>*{flex:0 0 auto}
+body.teclas .scroll>#keys-section{flex:1 1 auto;min-height:0}
+/* The voice, under the keys, the way the tuner keeps what it measures against
+   under the reading — borrowed styling and all, since it is the same kind of
+   box doing the same kind of job. */
+body.teclas .tuner-boxes{display:grid;grid-template-columns:1fr;gap:var(--s2);margin:0}
+body.teclas .tuner-boxes .panel-box{min-height:clamp(36px,6vh,46px);font-size:13px}
+body.teclaspag #keys-page{display:flex!important;flex-direction:column;flex:1 1 auto;
+  min-height:0;gap:var(--s3)}
+body.teclaspag #keys-page .btn-wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);
+  flex:1 1 auto;min-height:min-content;grid-auto-rows:1fr;align-content:stretch}
+body.teclaspag #keys-page.notas-doze .btn-wrap{grid-template-columns:repeat(3,1fr)}
+
+/* On a small phone the tuner is the one panel that still will not fit, because
+   the reading has a size below which it stops being a reading. It gives up what
+   it can rather than scroll. */
+@media(max-height:680px){
+  .tuner-read{min-height:44px}
+  /* The reading no longer shares the screen with a panel of settings — they are
+     two boxes and a page of their own — so the note goes on growing with the
+     screen here instead of dropping to a fixed 38px and leaving the room empty.
+     The floor is what it always was. */
+  .tuner-note{font-size:clamp(38px,13vh,96px)}
+  .tuner-strobe{height:24px}
+  .tuner-bar{height:clamp(22px,5vh,40px)}
+  .tuner-panel{padding:var(--s2) var(--s3)}
+}
+
+/* A screen under 520px tall — a phone on its side.
+
+   It used to let the whole page scroll here, on the grounds that a frame needs
+   height to be worth it: holding the name, the modes and Start in place left
+   113px in the middle. What that cost was worse. Start was then the last thing
+   in a document, stuck to the foot of the screen with the ground drawn behind
+   it, and whatever the page had below it was painted over — a chooser you could
+   see half of and reach by a scroll that gave no sign it existed.
+
+   So the frame holds here too, and the name goes instead (the rule further
+   down): the bar above and Start below stay where they are and what is between
+   them scrolls, the same shape the home screen and the keyboard already kept
+   sideways. It is worth more than the forty pixels it costs, and with the page
+   in columns sideways most pages need no scrolling at all. */
+@media(max-height:520px){
+  html,body{height:var(--app-h,100dvh);overflow:hidden}
+  .container{height:100%;display:flex}
+  .scroll{flex:1 1 auto;min-height:0;overflow-y:auto}
+  /* nothing passes under it now: it is outside what scrolls */
+  .btn-row{position:relative;bottom:auto;margin-bottom:0}
+  .btn-row::before{display:none}
+}
+
+/* A phone on its side is 380px tall: the header alone would take a tenth of it,
+   so the vertical rhythm tightens rather than the layout changing. */
+/* Held sideways, the keyboard gives up the header. The name of the app, the
+   folder and the guide are worth their forty pixels on every screen you set
+   something on; this is the one you play, the way back is the bar under it, and
+   forty pixels is a third more key. */
+@media(max-height:520px) and (orientation:landscape){
+  body.teclas .header{display:none}
+}
+@media(max-height:480px) and (orientation:landscape){
+  body{padding-top:calc(0.6rem + env(safe-area-inset-top));padding-bottom:calc(1.2rem + env(safe-area-inset-bottom))}
+  .header{margin-bottom:0.9rem}
+  h1.wordmark.wordmark{font-size:19px}
+  h1.wordmark .cap{font-size:31px}
+  details.sec>summary{padding:0.6rem 1rem}
+  details.sec .sec-body{padding:0.75rem 1rem}
+}
+
+/* A page held sideways.
+
+   The metronome's first page is four blocks — the tempo, the bar, the click and
+   the pair of switches — and one under another they are 355px on a screen 320
+   tall. The page then scrolls as a page, which is what a short screen does here,
+   but Start is stuck to the foot of it with the ground drawn behind it: the
+   chooser for how many beats are in the bar sat under that button with nothing
+   to say it was there, and the answer to "why can I not reach it" was a scroll
+   nobody could see was possible.
+
+   Sideways there is width and no height. So a page made of more than one block
+   stands its blocks side by side, and the metronome's fits whole — measured at
+   667x320: 342px of page became 320, which is the screen. Everything else about
+   a page sideways is the same trade: the app's name is worth its forty pixels on
+   a screen you read, not on one you are setting with the phone on its side, and
+   the bar under it is still the way back. */
+@media(max-height:520px) and (orientation:landscape){
+  /* The name of the app is worth its forty pixels on a screen you read, not on
+     one you are setting something on with the phone on its side. The home
+     screen keeps it; everywhere you have already chosen a mode, the bar under
+     it is the way back and the forty pixels go to the work. */
+  /* Where the script has not put it in the bar — the home screen, the ear
+     screen, the keyboard, or a browser that ran the CSS before the script —
+     it goes, as it did: the row is worth more as page than as name. */
+  body:not(.home):not(.ouvido):not(.cabeca-na-barra) .header{display:none}
+  body:not(.home):not(.ouvido) .mode-bar{margin-bottom:0.5rem}
+  /* In the bar: the name and the three buttons at the right-hand end of it,
+     small, sharing the row the way back already has. */
+  body.cabeca-na-barra .mode-bar{min-height:30px}
+  body.cabeca-na-barra .mode-bar>.header{
+    display:flex;align-items:center;gap:6px;margin:0 0 0 auto;flex:0 0 auto}
+  body.cabeca-na-barra .mode-bar>.header .head-btns{justify-self:auto;gap:5px}
+  body.cabeca-na-barra .mode-bar>.header .theme-btn{width:27px;height:27px;font-size:13px}
+  body.cabeca-na-barra .mode-bar>.header #folder-btn svg{width:16px;height:15px}
+  body.cabeca-na-barra .mode-bar>.header h1.wordmark.wordmark{font-size:15px;margin:0 2px 0 0}
+  body.cabeca-na-barra .mode-bar>.header h1.wordmark .cap{font-size:23px}
+  /* Sideways there is width: a page uses all of it, and a row of answers takes
+     as many columns as fit rather than two long ones. Not the stacked answers —
+     wide and short is what they are for — and not the twelve notes. */
+  body.sub .container{max-width:none}
+  body.sub .pagina-aberta .btn-wrap:not(.notas):not(.pilha):not(.unica){
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr))!important}
+  /* the page below is tight enough already; the button gives back what the gap
+     above it was for. The foot of the screen keeps its padding: a phone on its
+     side draws its own bar over the bottom, and Start is what would be under */
+  body.sub .btn-row{padding-top:0}
+  body.sub .play-btn{padding:10px}
+  /* More than one block open is what a page in columns is: two blocks where the
+     first has a sibling that is also open. Not while the pulse has the screen
+     to itself — Only beats leaves one block on the page and the columns were
+     still set, so the circles were drawn in the first of them and the big pulse
+     came up the size of a thumbnail in the corner. */
+  /* The click's own column is held to 230: left to ask for what it wants it
+     took 263 and the middle went down to 221, which is narrower than the five
+     circles of a five-against-four and set the whole block wrapping. */
+  body.sub:not(.bolinhas) .sec-body:has(>.pagina-aberta~.pagina-aberta){
+    display:grid!important;grid-template-columns:auto minmax(0,1fr) minmax(0,230px);
+    column-gap:var(--s4);row-gap:var(--s2);align-content:start;align-items:start}
+  /* The tempo, then the bar with its circles — or, with the polyrhythm on, the
+     two pulses in its place — then the click. The block in the middle is the
+     tall one and it takes both rows; the two switches take the line above the
+     other two, one at each end of the screen with what they govern between
+     them.
+
+     Above and not below because of what they do: POLY is what turns this page
+     into the other one, and the other one is taller than the screen. On the
+     line under the blocks it was pushed off by the very thing it had just
+     turned on — you could get in and not out. On the line above, the middle can
+     be as tall as it likes and the way out is still the first thing there. */
+  body.sub:not(.bolinhas) .sec-body:has(>.pagina-aberta~.pagina-aberta)>#tempo-block{
+    grid-area:2/1}
+  body.sub:not(.bolinhas) .sec-body:has(>.pagina-aberta~.pagina-aberta)>#sig-block,
+  body.sub:not(.bolinhas) .sec-body:has(>.pagina-aberta~.pagina-aberta)>#poly-block{
+    grid-area:1/2/3/3}
+  body.sub:not(.bolinhas) .sec-body:has(>.pagina-aberta~.pagina-aberta)>#click-block{
+    grid-area:2/3}
+  /* the line itself steps out of the way so its two switches can sit in cells
+     of their own, one over the tempo and one over the click */
+  body.sub:not(.bolinhas) .sec-body:has(>.pagina-aberta~.pagina-aberta)>#beats-only-line{
+    display:contents!important}
+  body.sub:not(.bolinhas) .sec-body:has(>.pagina-aberta~.pagina-aberta) #only-beats{
+    grid-area:1/1;justify-self:start;align-self:center}
+  body.sub:not(.bolinhas) .sec-body:has(>.pagina-aberta~.pagina-aberta) #poly-switch{
+    grid-area:1/3;justify-self:end;align-self:center}
+}

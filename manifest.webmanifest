@@ -1,7 +1,7 @@
 {
-  "name": "ScaleTune Lab",
-  "short_name": "ScaleTune Lab",
-  "description": "The ScaleTune workbench: what is being tried out, before it reaches the app people use.",
+  "name": "ScaleTune Studio",
+  "short_name": "ScaleTune Studio",
+  "description": "ScaleTune with a new face: the same engine, a different design, being tried before it replaces the one in use.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
