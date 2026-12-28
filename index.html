@@ -543,6 +543,15 @@
     <button class="clear-btn panel-clear" data-panel="tempo" onclick="limpaPainel('tempo')">✕ Clear</button>
   </div>
 
+  <!-- The way to everything else the metronome can do. The metronome opens on
+       the metronome now, so its nine other boxes are not what you are shown on
+       the way in — they are a thing you ask for, and this is where you ask. -->
+  <div class="mgroup" id="metro-opts-line">
+    <button class="panel-box metro-opts" id="metro-opts" type="button" onclick="abreOpcoesDoMetro()">
+      <span data-t="metro.options">Options</span>
+    </button>
+  </div>
+
   <div class="mgroup" id="groove-block">
     <div class="head" style="margin-bottom:0"><span class="section-label" data-t="accompaniment">Accompaniment</span>
       <span class="btn-wrap" id="groove-row"></span></div>

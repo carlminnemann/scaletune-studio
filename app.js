@@ -650,6 +650,12 @@ function splitMetro(active){
     const el=document.getElementById(id);
     if(el&&el.parentNode!==main)main.appendChild(el);
   });
+  /* And the way out goes last, every time. What a page shows is a list of
+     blocks, but the order they are shown in is the order they sit in here —
+     and poly-block is moved to the end by the loop above, so with the
+     polyrhythm on, Options was drawn above the controls it comes after. */
+  const opts=document.getElementById('metro-opts-line');
+  if(opts&&opts.parentNode===main)main.appendChild(opts);
   more.style.display='none';
   more.open=false;
   spreadPanelsSoon();
@@ -3010,7 +3016,7 @@ const TIMBRES=[
   {k:'vibraphone', label:'Vibraphone',  decays:true},
   {k:'sine',       label:'Sine',        decays:false},
 ];
-const APP_VERSION='studio-2026-12-28a';
+const APP_VERSION='studio-2026-12-28b';
 const DEFAULT_WAVE='sine';
 // A drone is a held tone to tune against, so it opens on the voice that sounds
 // like an instrument rather than a test tone. The sequence modes open on the
@@ -3101,6 +3107,15 @@ function pintaCasa(){
     :(state.mode==='keys'&&teclaPag)?(teclaPag==='nota'?tr('keys.startOn','Starts on'):tr('sec.timbre','Timbre'))
     :(state.mode==='ear'&&earPag)?earNomeDaPagina()
     :(state.mode==='ear'&&state.ear.kind)?earKindLabel(state.ear.kind)
+    /* The metronome's own page is not a page called Tempo any more, it is the
+       metronome: the bar says so, in Metro and in every panel that holds one.
+       Behind Options the bar goes back to naming the panel, because there you
+       really are one level in. */
+    :(painelAberto==='metro-section'&&subPag==='tempo'&&!paginaUnica('metro-section'))
+      ?(state.mode==='metro'?modeLabel(state.mode):soTexto(nomeDoPainel('metro-section')))
+    // and the boxes behind it are Options, named after the box that opened them
+    :(painelAberto==='metro-section'&&!subPag&&!paginaUnica('metro-section'))
+      ?tr('metro.options','Options')
     :(subPag&&(painelAberto==='sec-scales'||PAGINAS[painelAberto]))?nomeDaSub()
     :(painelAberto&&state.mode==='metro')?modeLabel(state.mode)
     :(painelAberto&&paineisDoModo())?nomeDoPainel(painelAberto)
@@ -3135,9 +3150,12 @@ function entraModo(m){
   /* Nothing is remembered between visits, the score included: coming into Ear
      is starting a round, not resuming one. */
   if(m==='ear'){earZera();state.ear.kind=null;}
-  /* Metro is the metronome, so it opens on the metronome's boxes rather than on
-     a menu with one box in it. */
-  if(m==='metro')painelAberto='metro-section';
+  /* Metro opens on the metronome. It used to open on the metronome's nine
+     boxes, which is the app asking what you want before handing you what you
+     came for — the tuner listens the moment you enter it and the keyboard is
+     already there to be played, and this was the one instrument that opened on
+     a questionnaire. The rest of what it can do is behind Options. */
+  if(m==='metro'){painelAberto='metro-section';subPag='tempo';}
   setMode(m);
   /* The tuner listens, and there is nothing to press. A mode you go to in order
      to hear yourself should be hearing you by the time it is on the screen —
@@ -3196,6 +3214,18 @@ function voltaHome(){
   if(soBolinhas){fechaBolinhas();return;}
   // inside a kind of ear question, back is back to the kinds
   if(state.mode==='ear'&&state.ear.kind){earVoltaMenu();return;}
+  /* The metronome has three levels, and its front is not its boxes: the
+     metronome, then Options, then one of the questions Options opens. So Back
+     runs the other way round here than it does in a panel whose front is its
+     box grid — out of the metronome from the metronome, and back to it from
+     Options, instead of dropping you on a screen you never walked through. */
+  if(painelAberto==='metro-section'&&!paginaUnica('metro-section')){
+    if(subPag&&subPag!=='tempo'){fechaSub();return;}   // a question → Options
+    if(!subPag){abreSub('tempo');return;}              // Options → the metronome
+    // and from the metronome itself, out: on to whatever this mode's Back is
+    subPag=null;
+    if(paineisDoModo()){fechaPainel();return;}
+  }
   // inside a page of a panel, back is back to that panel's front — and where the
   // panel is nothing but that page, back is out of the panel altogether
   if(subPag&&(painelAberto==='sec-scales'||PAGINAS[painelAberto])){
@@ -3228,6 +3258,13 @@ function abreSub(k){
   arrumaEscalas();arrumaPaginas();pintaCasa();
   const sc=document.getElementById('scroll-area');
   if(sc)sc.scrollTop=0;
+}
+/* Everything else the metronome can do. It is one tap from the metronome and
+   one tap back, and it is a box rather than a word in a corner because on this
+   screen a box is what a thing you can press looks like. */
+function abreOpcoesDoMetro(){
+  if(painelAberto!=='metro-section')return;
+  fechaSub();
 }
 function fechaSub(){
   if(!subPag)return;
@@ -3495,9 +3532,13 @@ const PAGINAS={
        the second of them, which is a page you open to set the accents and close
        again. Tempo, bar length, the circles and the click's own sound are what
        a metronome is. */
-    {k:'tempo', blocos:()=>state.poly.on
+    /* This page is the front of the metronome, so the way to the rest of it
+       travels with it: the Options box is the last block on every version of
+       this page, whichever way the polyrhythm is set. */
+    {k:'tempo', blocos:()=>(state.poly.on
        ?['tempo-block','poly-block','beats-only-line','click-block']
-       :['tempo-block','sig-block','beats-only-line','click-block'],
+       :['tempo-block','sig-block','beats-only-line','click-block'])
+       .concat(['metro-opts-line']),
      nome:()=>tr('tempo','Tempo'),fica:true,
      /* accentsTouched, not the accents themselves: the default downbeat differs
         between Metro and the note modes, so comparing the array marked the box
@@ -3826,8 +3867,14 @@ function abreDobras(el){
 }
 function buildPagRow(){
   const row=document.getElementById('pag-row');
-  const defs=paginasDoPainel();
+  let defs=paginasDoPainel();
   if(!row||!defs)return;
+  /* Options does not offer the screen you opened it from. The metronome's own
+     page is the front of the metronome now, not one of its questions, and a
+     box leading back to where you just were is a box that teaches people the
+     grid is a place you can get lost in. */
+  if(painelAberto==='metro-section'&&!paginaUnica('metro-section'))
+    defs=defs.filter(d=>d.k!=='tempo');
   row.innerHTML='';
   defs.forEach(d=>{
     const b=document.createElement('button');
@@ -3874,6 +3921,11 @@ function abrePainel(id){
   painelAberto=id;
   // a panel opens on its boxes — unless it has only one page, which IS its boxes
   subPag=paginaUnica(id);
+  /* The metronome is the exception, in every mode that has one: it opens on
+     the metronome, the same as entering Metro does, because a panel named
+     after an instrument should hand you the instrument. Options is the way to
+     the rest, and it is on that page. */
+  if(id==='metro-section'&&!subPag)subPag='tempo';
   const d=document.getElementById(id);
   if(d){d.open=true;}
   pintaCasa();
