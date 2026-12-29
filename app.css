@@ -1199,12 +1199,50 @@ details.sec[open] .sec-sum{display:none}
 /* ---------- tuner ---------- */
 /* trimmed to fit a phone without scrolling: the reading is the one panel that
    has to be seen whole, and it was 92px too tall on a 700px screen */
-.tuner-panel{padding:var(--s3);text-align:center}
-.tuner-read{min-height:56px;display:flex;flex-direction:column;justify-content:center}
+/* The dial is round. Carl, 29-12-2026: "consegues por a caixa do tuner num
+   circulo grande? como esta tudo em circulos ou em arredondado, fica estranho
+   esse quadrado." He is right that it was the one square left on a screen of
+   capsules, and a tuner is the one thing in the app with a real-world shape to
+   borrow: every tuner he has ever put on a music stand has a round face.
+
+   Nothing inside changes. What changes is the room there is for it, and that
+   is the whole difficulty: a circle of diameter D only holds a rectangle of
+   D/sqrt(2) across, so a padding of 14.6% a side is what keeps a corner of
+   the content off the curve. 15% here, for the rounding and a hair to spare.
+
+   flex:0 0 auto is not decoration. The panel sits in a flex column and was
+   growing to fill it, which beats aspect-ratio without appearing to: the
+   first attempt measured 343 wide by 462 tall, which is an egg. */
+.tuner-panel{text-align:center;
+  flex:0 0 auto;aspect-ratio:1;min-height:0;
+  width:min(100%,420px);margin-inline:auto;
+  border-radius:50%;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:15%;
+  /* So the note can be measured against the dial instead of the window: see
+     .tuner-note. 1cqi is 1% of the 240px left inside the padding. */
+  container-type:inline-size}
+/* min-height:56px is a licence to shrink: a flex item defaults to min-height
+   auto, which refuses to go under its own contents, and naming a number takes
+   that refusal away. In the dial the reading came out 101.7 tall holding 110.2
+   of note and cents, and the cents went over the side. It keeps its 56 as a
+   floor for when it is empty and stops being shrinkable. */
+.tuner-read{min-height:56px;flex:0 0 auto;
+  display:flex;flex-direction:column;justify-content:center}
 /* The note is read from a stand, at arm's length, while both hands are on the
    instrument: it takes the size the screen can give it rather than a fixed 46px
    with half a screen left empty underneath. */
-.tuner-note{font-size:clamp(46px,15vh,136px);font-weight:200;line-height:1;
+/* …but inside a circle it is measured against the circle. 15vh was written for
+   a rectangle that could be as tall as the screen allowed; in the dial there
+   are 240px between the paddings for everything — the note, the cents, the
+   bar, the scale, the strobe and the line of hertz. At 15vh of an 812 screen
+   the note alone claimed 122 of them, the flex box underneath it was squeezed
+   from 145 to 111, and the cents line overflowed its own parent and came out
+   8px inside the bar, which drew over it and cut the text in half.
+   None of my box measurements caught that, because the child that escaped was
+   measured as part of the parent it had escaped from. The screenshot caught
+   it. 34cqi is about 82px here and leaves the column 37px of room to spare. */
+.tuner-note{font-size:min(clamp(46px,15vh,136px),34cqi);font-weight:200;line-height:1;
   letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .tuner-note .oct{font-size:.42em;color:var(--text3);margin-left:2px}
 .tuner-note.in-tune{color:var(--green-hi)}
@@ -1255,7 +1293,11 @@ body.afina.sem-micro .tuner-panel{cursor:pointer}
 body.afina .scroll{display:flex;flex-direction:column;min-height:0}
 body.afina .scroll>*{flex:0 0 auto}
 body.afina #tuner-section{display:flex!important;flex-direction:column;flex:1 1 auto;min-height:min-content}
-body.afina .tuner-panel{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+/* The dial stops growing. This line used to say flex:1 1 auto, which let the
+   panel take the whole column — fine for a rectangle, fatal for a circle:
+   aspect-ratio only decides a size nobody else has decided, and a flex item
+   told to grow has been decided for. It came out 343 across and 506 down. */
+body.afina .tuner-panel{flex:0 0 auto;display:flex;flex-direction:column;justify-content:center}
 .tuner-boxes{display:none}
 body.afina .tuner-boxes{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2);
   flex:0 0 auto;margin-top:var(--s3)}
@@ -2412,10 +2454,18 @@ body.teclaspag #keys-page.notas-doze .btn-wrap{grid-template-columns:repeat(3,1f
      two boxes and a page of their own — so the note goes on growing with the
      screen here instead of dropping to a fixed 38px and leaving the room empty.
      The floor is what it always was. */
-  .tuner-note{font-size:clamp(38px,13vh,96px)}
+  /* The cap against the dial's own width has to be repeated here, because this
+     line is later in the file and at the same specificity: without it, 13vh
+     came back and the note was 74px inside a 202px circle. */
+  .tuner-note{font-size:min(clamp(38px,13vh,96px),34cqi)}
   .tuner-strobe{height:24px}
   .tuner-bar{height:clamp(22px,5vh,40px)}
-  .tuner-panel{padding:var(--s2) var(--s3)}
+  /* and the padding is NOT trimmed here any more. On a rectangle it was breathing
+     room and the first thing to give up on a short screen; on the dial it is the
+     geometry itself — the 15% is what keeps the corners of a square off a curve.
+     Trimmed to 8px by 12px, the scale and the strobe stood 23px outside the
+     circle at 320x568. Sideways it does get trimmed, by the landscape block
+     further down, which also takes the circle away. */
 }
 
 /* A screen under 520px tall — a phone on its side.
@@ -2485,6 +2535,22 @@ body.teclaspag #keys-page.notas-doze .btn-wrap{grid-template-columns:repeat(3,1f
      it goes, as it did: the row is worth more as page than as name. */
   body:not(.home):not(.ouvido):not(.cabeca-na-barra) .header{display:none}
   body:not(.home):not(.ouvido) .mode-bar{margin-bottom:0.5rem}
+  /* The round face is an upright idea and does not survive the turn. A circle
+     spends height to buy width, and sideways the panel has 127 to 187 of it:
+     the dial would come out 187 across and hold a scale 132 wide, with five
+     labels from -50 to +50 on it. The shape would be right and the instrument
+     unreadable. Sideways it stays the rectangle it already was, which fits. */
+  /* container-type goes too. inline-size containment tells the browser the
+     element's width does not depend on what is inside it — true and useful for
+     a dial whose width is given — but with width back to auto there is then
+     nothing left to work it out from, and the panel came out 26px wide, which
+     is its own two paddings and a border. */
+  body.afina .tuner-panel{aspect-ratio:auto;width:auto;height:auto;
+    border-radius:var(--r);padding:var(--s3);
+    flex:1 1 auto;min-height:0;container-type:normal;
+    /* and the auto margins, which centre the dial upright and, on a flex item
+       whose width is auto, also shrink it: 195px of tuner on an 844px screen. */
+    margin-inline:0}
   /* A panel is a flex child that gives up its height and hides what will not
      fit, so the page's own scroller never learns there is more: sideways, the
      drone's Clear and Options sat 126px past the bottom edge of a panel that
