@@ -854,6 +854,37 @@ function saidaDoClique(){return masterLimit||audioCtx.destination;}
 let houveGesto=false;
 ['pointerdown','mousedown','touchstart','touchend','keydown','click'].forEach(ev=>
   document.addEventListener(ev,()=>{houveGesto=true;},{passive:true,capture:true}));
+
+/* ---------- the trace ----------
+   An iPad is not something I can hold, and I have now been wrong twice about
+   this keyboard from here: the stutter was not the reconciliation, and the
+   notes that stop were not samples cut off while still sounding — measured,
+   every one of them fades to between -45 and -60 dB before it ends. Rather
+   than guess a third time, the device says what it did.
+
+   Off unless the address carries ?diag, and off is genuinely off: one regex
+   on first call, then nothing. It draws over the app rather than inside it,
+   so no layout of the app's can move because of it, and it is deliberately
+   inside the real app instead of a page built to imitate it — what it records
+   is what actually happens, which a copy could not promise. */
+let diagLinhas=null,diagEl=null,diagT0=0;
+function diag(txt){
+  if(diagLinhas===false)return;
+  if(diagLinhas===null){
+    if(!/[?&]diag\b/.test(location.search)){diagLinhas=false;return;}
+    diagLinhas=[];diagT0=performance.now();
+    diagEl=document.createElement('pre');
+    diagEl.id='diag-trace';
+    diagEl.setAttribute('style','position:fixed;left:0;right:0;top:0;z-index:99999;'+
+      'margin:0;padding:4px 6px;max-height:42vh;overflow:hidden;'+
+      'background:rgba(0,0,0,.86);color:#9f9;font:10px/1.25 ui-monospace,monospace;'+
+      'white-space:pre-wrap;pointer-events:none');
+    (document.body||document.documentElement).appendChild(diagEl);
+  }
+  diagLinhas.push(((performance.now()-diagT0)/1000).toFixed(2)+'  '+txt);
+  if(diagLinhas.length>22)diagLinhas.shift();
+  diagEl.textContent=diagLinhas.join('\n');
+}
 let liveNodes=[];          // continuously-sounding drone nodes
 let schedNodes=[];         // nodes scheduled for upcoming beats
 let schedPiano=[];
@@ -1110,6 +1141,10 @@ function initAudio(){
     if(!houveGesto)return Promise.resolve();
     claimAudioSession();
     audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    /* iPadOS interrupts an audio session for its own reasons and the page is
+       told by this and by nothing else. If a held chord dies at a moment with
+       no touch event against it, this is where to look. */
+    try{audioCtx.onstatechange=()=>diag('AUDIO passou a '+audioCtx.state);}catch(e){}
     masterGain=audioCtx.createGain();
     masterGain.gain.value=nivelDeSaida();
     /* Everything the app makes goes out through a limiter. The master used to
@@ -3037,7 +3072,7 @@ const TIMBRES=[
   {k:'vibraphone', label:'Vibraphone',  decays:true},
   {k:'sine',       label:'Sine',        decays:false},
 ];
-const APP_VERSION='studio-2026-12-29l';
+const APP_VERSION='studio-2026-12-29m';
 const DEFAULT_WAVE='sine';
 // A drone is a held tone to tune against, so it opens on the voice that sounds
 // like an instrument rather than a test tone. The sequence modes open on the
@@ -11077,6 +11112,17 @@ function tecladoVoz(sem){
     const q=sampleFor(k,sem+12);
     if(!q)return null;
     const n=S.inst.play(q.name,now,{gain:spec.gain,cents:q.cents,loop:!!spec.loopForDrone});
+    /* Which of the two ways a note can end actually ended it: the recording
+       running out, or something letting the key go. Only told apart here. */
+    /* The end belongs to the source and not to what play() hands back, which
+       is the gain node it was wired into. */
+    if(n&&n.source&&diagLinhas!==false){
+      let largada=false;
+      try{n.source.onended=()=>{
+        if(!largada)diag('A GRAVACAO ACABOU SOZINHA: '+q.name+' ('+diagNome(sem)+')');
+      };}catch(e){}
+      return {parar:()=>{largada=true;try{n.stop(audioCtx.currentTime+0.06);}catch(e){}}};
+    }
     return {parar:()=>{try{n&&n.stop(audioCtx.currentTime+0.06);}catch(e){}}};
   }
   if(k==='vibraphone'){
@@ -11123,16 +11169,21 @@ function tecladoVoz(sem){
     }catch(e){}
   }};
 }
+const DIAG_NOMES=['Do','Reb','Re','Mib','Mi','Fa','Fa#','Sol','Lab','La','Sib','Si'];
+const diagNome=s=>DIAG_NOMES[((s%12)+12)%12]+Math.floor(s/12);
 function tecladoLiga(sem){
   tecladoDesliga(sem);
   const v=tecladoVoz(sem);
   if(v)teclasVivas[sem]=v;
+  diag('LIGA '+diagNome(sem)+'   a soar: '+Object.keys(teclasVivas).length+
+       (audioCtx?'   audio='+audioCtx.state:'   sem audio'));
 }
 function tecladoDesliga(sem){
   const v=teclasVivas[sem];
   if(!v)return;
   delete teclasVivas[sem];
   v.parar();
+  diag('desliga '+diagNome(sem)+'   ficam: '+Object.keys(teclasVivas).length);
 }
 function tecladoSilencia(){
   Object.keys(teclasVivas).forEach(s=>tecladoDesliga(+s));
@@ -11474,6 +11525,7 @@ function tecladoAfere(){
   };
   const inicio=e=>{
     if(!noTabuleiro(e))return;
+    diag('touchstart  dedos='+e.touches.length+(e.cancelable?'':'  NAO RECUSAVEL'));
     if(e.cancelable)e.preventDefault();   // no scrolling, no zoom, no pinch
     reconcilia(e);
   };
@@ -11483,7 +11535,11 @@ function tecladoAfere(){
     if(e.cancelable)e.preventDefault();
     reconcilia(e);
   };
-  const fim=e=>{if(houveToque)reconcilia(e);};
+  const fim=e=>{
+    if(!houveToque)return;
+    diag('touchend  ficam='+e.touches.length);
+    reconcilia(e);
+  };
   /* A cancel is not a lift. When the system decides the hand was a gesture —
      and on an iPad three fingers are its own gesture, which is the difference
      between two fingers that always work and three that stutter — it takes the
@@ -11503,13 +11559,17 @@ function tecladoAfere(){
      finger is holding that semitone. */
   const GRACA=400;
   let emLimbo={},limboT=null;
-  const cancelado=()=>{
+  const cancelado=e=>{
     if(!houveToque)return;
     const presos=Object.keys(teclasDedos).filter(id=>String(id).charAt(0)==='t');
+    diag('TOUCHCANCEL  o sistema levou '+((e&&e.changedTouches)?e.changedTouches.length:'?')+
+         ', seguravam '+presos.length);
     if(!presos.length)return;
     presos.forEach(id=>{emLimbo[id]=1;});
     clearTimeout(limboT);
     limboT=setTimeout(()=>{
+      const largadas=Object.keys(emLimbo).filter(id=>teclasDedos[id]!==undefined).length;
+      if(largadas)diag('a graca expirou, largo '+largadas);
       Object.keys(emLimbo).forEach(id=>{
         if(teclasDedos[id]!==undefined)tecladoLarga(id);
       });
@@ -11578,6 +11638,7 @@ function tecladoAfere(){
          wherever its midpoint fell: two fingers an octave apart have their
          midpoint between them, which can be off the board entirely. */
       if(Object.keys(teclasDedos).length||sobreOTabuleiro(e.clientX,e.clientY)){
+        diag(ev+(e.cancelable?' recusado':'  NAO RECUSAVEL'));
         if(e.cancelable)e.preventDefault();
       }
     },{passive:false});
