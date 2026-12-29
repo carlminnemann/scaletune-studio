@@ -3031,7 +3031,7 @@ const TIMBRES=[
   {k:'vibraphone', label:'Vibraphone',  decays:true},
   {k:'sine',       label:'Sine',        decays:false},
 ];
-const APP_VERSION='studio-2026-12-29d';
+const APP_VERSION='studio-2026-12-29e';
 const DEFAULT_WAVE='sine';
 // A drone is a held tone to tune against, so it opens on the voice that sounds
 // like an instrument rather than a test tone. The sequence modes open on the
@@ -10378,7 +10378,17 @@ function fitNoteGrids(force){
   const need=measureNoteCell(force);
   if(!need)return;
   const deitado=matchMedia('(max-height:520px) and (orientation:landscape)').matches;
-  const teto=deitado?6:4;
+  /* Twelve across sideways, not six. Six put the notes in two rows, and two
+     rows of notes on a phone 330 tall left each button 34px high with five
+     things absolutely positioned inside it — the name, the octave, two arrows
+     to change it, and the tonic badge — all landing on top of each other. A
+     button that small is not a smaller button, it is an unusable one.
+
+     Squeezing the height was the wrong move on a screen that is short and
+     wide: one row uses the width, which is the thing there is plenty of. The
+     line below is self-limiting — if twelve do not fit across, floor() hands
+     back fewer and they wrap as before — so this is a ceiling, not an order. */
+  const teto=deitado?12:4;
   document.querySelectorAll('.note-grid').forEach(g=>{
     const room=g.clientWidth;
     if(!room)return;                 // inside a panel that is still folded away
