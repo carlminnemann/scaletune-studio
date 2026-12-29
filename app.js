@@ -3037,7 +3037,7 @@ const TIMBRES=[
   {k:'vibraphone', label:'Vibraphone',  decays:true},
   {k:'sine',       label:'Sine',        decays:false},
 ];
-const APP_VERSION='studio-2026-12-29k';
+const APP_VERSION='studio-2026-12-29l';
 const DEFAULT_WAVE='sine';
 // A drone is a held tone to tune against, so it opens on the voice that sounds
 // like an instrument rather than a test tone. The sequence modes open on the
@@ -11333,6 +11333,28 @@ function tecladoMedeMapa(){
     (el.classList.contains('preta')?pretas:brancas).push(
       {el:el,l:r.left,r:r.right,t:r.top,b:r.bottom});
   });
+  /* The seams between the whites are closed, so the board has no point on it
+     that belongs to no key. The keys are drawn 2px apart — that gap is the
+     line you see between them, and it is worth seeing — but a gap you can see
+     is not a gap you should be able to land in. Measured, those 14 seams were
+     28px of an 812px board: one tap in thirty landed on nothing and made no
+     sound, and a finger already holding a note lost it by trembling across
+     one. Each white now reaches its neighbour, meeting at the middle of the
+     seam, and the outermost two reach the ends of the board.
+
+     The blacks keep their exact rectangles and are still tested first, so they
+     continue to win where they lie over a seam; closing the whites underneath
+     them changes nothing there. */
+  brancas.sort((a,b)=>a.l-b.l);
+  for(let i=0;i<brancas.length-1;i++){
+    const meio=(brancas[i].r+brancas[i+1].l)/2;
+    brancas[i].r=meio; brancas[i+1].l=meio;
+  }
+  if(brancas.length){
+    const rb=board.getBoundingClientRect();
+    brancas[0].l=Math.min(brancas[0].l,rb.left);
+    brancas[brancas.length-1].r=Math.max(brancas[brancas.length-1].r,rb.right);
+  }
   teclaMapa=pretas.concat(brancas);
 }
 /* How wide the board is decides how many octaves it holds, and the width is not
@@ -11398,13 +11420,32 @@ function tecladoAfere(){
       const sem=k?+k.dataset.sem:null;
       if(teclasDedos[id]===undefined){
         if(k)tecladoPressiona(k,id);
-      } else if(sem!==teclasDedos[id]){
+      } else if(k&&sem!==teclasDedos[id]){
+        /* A note changes only when the finger has found another key. It used
+           to change whenever the semitone differed from the one being held,
+           and "no key" counts as different — so a finger that found nothing
+           let go of its note and put nothing in its place.
+
+           There is plenty of nothing to find. The keys have a 2px gap between
+           them and the map is built from each key's own rectangle, so at the
+           height you actually play, 14 seams of 2px are no key at all: 28px of
+           the 812px board, measured. A finger resting across a seam, or
+           trembling over one, drops its note and gets it back when it moves
+           off — Carl, 29-12-2026: "de vez em quando toca o som todo e de vez
+           em quando toca e para. Tipo, truc, truc. Com 2 dedos funciona
+           sempre." Three fingers are three chances of that per move, and they
+           are not independent of how still a hand can be while holding three.
+
+           A finger between two keys has not left the instrument, so it keeps
+           what it is holding. That also covers sliding off the end of the
+           board: the note holds until the finger lifts, and lifting always
+           releases it, since the touch then leaves e.touches. */
         tecladoLarga(id);
-        if(k)tecladoPressiona(k,id);
+        tecladoPressiona(k,id);
       }
     }
     Object.keys(teclasDedos).forEach(id=>{
-      if(String(id).charAt(0)==='t'&&!vistos[id])tecladoLarga(id);
+      if(String(id).charAt(0)==='t'&&!vistos[id]&&!emLimbo[id])tecladoLarga(id);
     });
     tecladoMostraNotas();
   }
@@ -11443,12 +11484,45 @@ function tecladoAfere(){
     reconcilia(e);
   };
   const fim=e=>{if(houveToque)reconcilia(e);};
+  /* A cancel is not a lift. When the system decides the hand was a gesture —
+     and on an iPad three fingers are its own gesture, which is the difference
+     between two fingers that always work and three that stutter — it takes the
+     touches and sends touchcancel. The fingers are still on the glass. Letting
+     the notes go there is what turns a held chord into "truc".
+
+     So a cancelled finger keeps its note for a moment instead. Usually the
+     browser resumes within a frame or two with a fresh touchstart carrying
+     every finger still down, and the reconciliation above picks them up with
+     nothing heard in between — the ids are new, so the old ones are held back
+     from that pass by emLimbo rather than being swept up as fingers that left.
+     If nothing resumes, they are let go, and the worst case is a note that
+     runs 400ms long rather than one that stops dead.
+
+     Releasing a stale id afterwards is safe even when the same key was taken
+     again under a new id: tecladoLarga stops the sound only when no other
+     finger is holding that semitone. */
+  const GRACA=400;
+  let emLimbo={},limboT=null;
+  const cancelado=()=>{
+    if(!houveToque)return;
+    const presos=Object.keys(teclasDedos).filter(id=>String(id).charAt(0)==='t');
+    if(!presos.length)return;
+    presos.forEach(id=>{emLimbo[id]=1;});
+    clearTimeout(limboT);
+    limboT=setTimeout(()=>{
+      Object.keys(emLimbo).forEach(id=>{
+        if(teclasDedos[id]!==undefined)tecladoLarga(id);
+      });
+      emLimbo={};
+      tecladoMostraNotas();
+    },GRACA);
+  };
   ['touchstart'].forEach(ev=>{
     document.addEventListener(ev,inicio,{passive:false});
   });
   document.addEventListener('touchmove',move,{passive:false});
   document.addEventListener('touchend',fim,{passive:true});
-  document.addEventListener('touchcancel',fim,{passive:true});
+  document.addEventListener('touchcancel',cancelado,{passive:true});
 
   document.addEventListener('pointerdown',e=>{
     if(houveToque||e.pointerType==='touch')return;   // the touch path has it
