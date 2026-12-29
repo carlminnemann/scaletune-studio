@@ -548,20 +548,32 @@
       <input type="range" id="click-vol" min="0" max="1" step="0.05" value="0.7" oninput="updateClickVol(this.value)">
       <span class="val" id="click-vol-out">70%</span>
     </div>
-    <!-- which click, on the same line as its level: both are about the sound
-         of the beat rather than about the beat -->
-    <div class="head" style="margin-top:var(--s3);margin-bottom:0">
-      <span class="section-label" data-t="click.sound">Sound</span>
-      <span class="btn-wrap seg" id="clicksound-row" data-cols="fixed"></span></div>
-    <!-- How long the bar is, which is set once and then left: small, at the
-         foot, on the right — out of the way of the number and the circles. -->
-    <div class="sig-foot">
+    <!-- How long the bar is. It was small, at the foot and on the right, out of
+         the way of the number and the circles — and it was sharing that foot
+         with the click's sound. Carl, 29-12-2026: "aumentar o botão de escolha
+         dos Beats por compasso aproveitando que retirei o tipo de som." The
+         sound has gone to Options, so the bar takes the room it left: a line of
+         its own, its name on the left, and a target you can hit mid-bar without
+         looking down at it. -->
+    <div class="sig-foot sig-grande">
+      <span class="sig-unit" data-t="beats">beats</span>
       <span class="sig-fields">
         <select class="sig-select active" id="sig-4" data-ta="aria.beats" aria-label="Beats per bar"></select>
       </span>
-      <span class="sig-unit" data-t="beats">beats</span>
     </div>
     <button class="clear-btn panel-clear" data-panel="tempo" onclick="limpaPainel('tempo')">✕ Clear</button>
+  </div>
+
+  <!-- Which click, now a question of its own. Carl, 29-12-2026: "no metronomo
+       passar o tipo de som para as opções." It sat on the front sharing a line
+       with the click's volume, and the front of the metronome is the tempo and
+       the bar: the sound of the click is chosen once and then left alone, which
+       is what a box in Options is for. -->
+  <div class="mgroup" id="clicksound-block">
+    <div class="head" style="margin-bottom:0">
+      <span class="section-label" data-t="click.sound">Sound</span>
+      <span class="btn-wrap seg" id="clicksound-row" data-cols="fixed"></span></div>
+    <button class="clear-btn panel-clear" data-panel="som" onclick="limpaPainel('som')">✕ Clear</button>
   </div>
 
   <!-- The way to everything else the metronome can do. The metronome opens on
@@ -574,7 +586,7 @@
   </div>
 
   <div class="mgroup" id="groove-block">
-    <div class="head" style="margin-bottom:0"><span class="section-label" data-t="accompaniment">Accompaniment</span>
+    <div class="head" style="margin-bottom:0"><span class="section-label" data-t="accompaniment">Drum machine</span>
       <span class="btn-wrap" id="groove-row"></span></div>
     <div class="head" id="kit-line" style="display:none;margin-top:var(--s3);margin-bottom:0">
       <span class="section-label" data-t="kit">Kit</span>
@@ -586,6 +598,15 @@
       <span class="section-label" data-t="hi-hat-on-2-amp">Hi-hat on 2 &amp; 4</span>
       <span class="btn-wrap seg" id="hat-row" data-cols="fixed"></span></div>
     <div class="info-line" id="groove-info" style="display:none"></div>
+    <!-- Carl, 29-12-2026: "o botão de patern fica dentro disso." The pattern is
+         what this machine plays, so it is reached from the machine and not from
+         a box beside it in Options. It is the same page either way — it is
+         taken out of the grid and put here, not duplicated. -->
+    <div class="opts-line-in">
+      <button class="panel-box opts-box" id="pat-box" type="button" onclick="abreSub('pat')">
+        <span data-t="pattern">Pattern</span>
+      </button>
+    </div>
     <button class="clear-btn panel-clear" data-panel="accomp" onclick="limpaPainel('accomp')">✕ Clear</button>
   </div>
 
@@ -978,9 +999,9 @@
     <dt data-t="notes-follow-2">Notes follow</dt><dd data-t="under-a-polyrhythm-which-of">Under a polyrhythm, which of the two layers the notes ride.</dd>
   </dl></div>
 
-  <div class="help-sec" id="help-acc"><h3 data-t="accompaniment">Accompaniment</h3><dl>
-    <dt data-t="where-the-accompaniment-lives">Where the accompaniment lives</dt><dd data-t="h.x.where">In Metro, and only there. In the other modes the metronome clicks and nothing more.</dd>
-    <dt data-t="accompaniment-2">Accompaniment</dt><dd data-t="h.x.acc">A groove instead of the click: Rock, Pop, Funk, R&amp;B, Bossa, Jazz Swing, or a Ballad on brushes. Each is a bar that repeats, with no fills — something to play over rather than to listen to. The count-in still clicks.</dd>
+  <div class="help-sec" id="help-acc"><h3 data-t="accompaniment">Drum machine</h3><dl>
+    <dt data-t="where-the-accompaniment-lives">Where the drum machine lives</dt><dd data-t="h.x.where">In Metro, and only there. In the other modes the metronome clicks and nothing more.</dd>
+    <dt data-t="accompaniment-2">Drum machine</dt><dd data-t="h.x.acc">A groove instead of the click: Rock, Pop, Funk, R&amp;B, Bossa, Jazz Swing, or a Ballad on brushes. Each is a bar that repeats, with no fills — something to play over rather than to listen to. The count-in still clicks.</dd>
     <dt data-t="kit-2">Kit</dt><dd data-t="h.x.kit"><em>Recorded</em> is a real kit, warm and big; <em>Machine</em> is dry and tight and cuts through a small speaker. Switch while it plays.</dd>
     <dt data-t="density-2">Density</dt><dd data-t="h.x.density">How full a style plays. A pattern of your own is left exactly as you made it.</dd>
     <dt data-t="mixer-2">Mixer</dt><dd data-t="h.x.mixer">A level for each drum. The faders a style does not use are faded out. <em>Level again</em> puts them all back.</dd>
@@ -990,7 +1011,7 @@
     <dt data-t="h.pt.write.k">Writing it</dt><dd data-t="h.pt.write">Six voices down the side and the bar across — the bar you chose, so three beats gives you three to write in. <em>Level</em> says how hard a tap writes, and tapping the same cell again clears it.</dd>
     <dt data-t="pat.which">Time</dt><dd data-t="h.pt.time">What you are writing on, sixteenths or triplets. Both can live in the same pattern, and one choice is also the one that sounds.</dd>
     <dt data-t="h.pt.loop.k">Loop</dt><dd data-t="h.pt.loop">How many bars go round, up to four, with a tab for each. <em>Clear bar</em> empties the one you are on; <em>Copy into this bar</em> takes any other bar and puts it here.</dd>
-    <dt data-t="h.pt.save.k">Keeping one</dt><dd data-t="h.pt.save">Name it under <em>My patterns</em> and it is there next time. It plays under <em>Accompaniment → Custom</em>, and all of it can be written while it plays.</dd>
+    <dt data-t="h.pt.save.k">Keeping one</dt><dd data-t="h.pt.save">Name it under <em>My patterns</em> and it is there next time. It plays under <em>Drum machine → Custom</em>, and all of it can be written while it plays.</dd>
   </dl></div>
 
   <div class="help-sec" id="help-phrasing"><h3 data-t="phrasing">Phrasing</h3><dl>

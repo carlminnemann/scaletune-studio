@@ -1082,18 +1082,31 @@ details.sec.pinned>summary::after{display:none}
    Not lines drawn over the top. Those were tried first: the cells are a grid
    with a 1px gap, so a rule at a round percentage of the row lands a fraction
    off the boundary and shaves the cell beside it. */
-.pat-lanes{position:relative;display:flex;flex-direction:column;gap:3px}
+.pat-lanes{position:relative;display:flex;flex-direction:column;gap:var(--s1)}
 .pat-lane{display:grid;grid-template-columns:30px 1fr;gap:6px;align-items:center}
 .pat-name{font-size:11px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;
   color:var(--text3);text-align:right;line-height:1.1}
-.pat-cells{display:grid;gap:1px}
+/* Carl, 29-12-2026: "em vez de quadrados para inserir os bombos etc em cada
+   compasso serem bolinhas? Idealmente com um espacinho entre cada uma."
+   1px was a hairline, which is what you use when the cells are squares butted
+   against each other and the grid is read as a block. Circles have to be read
+   as a row of separate things, so they get a real gap — and the same gap down
+   the lanes, because "entre cada uma" is both directions. */
+.pat-cells{display:grid;gap:var(--s1)}
 /* An empty cell was --bg3, and so is the panel it sits in: they were the same
    colour to the byte, and the grid was ninety-six invisible squares. They had
    been a step apart until --bg3 moved in the contrast work and met the panel.
    The cell takes the other ground now — darker than the panel in the dark and
    lighter on paper, both ways round — and carries its own outline, so a cell
    reads as a place you can put something whatever it is sitting on. */
-.pat-cell{height:26px;border-radius:3px;background:var(--bg2);border:0;padding:0;
+/* And it is round. The height is no longer given: aspect-ratio takes it from
+   the column, so the circle is as wide as the room divides into and never an
+   ellipse. The cap keeps it from growing into a saucer on a wide screen, and
+   justify-self centres what is left over in the column. The editor already
+   splits the bar across two rows whenever a cell would fall under 24px, so
+   the circles stay a finger wide without anything being told to here. */
+.pat-cell{aspect-ratio:1;width:100%;max-width:30px;justify-self:center;
+  border-radius:50%;background:var(--bg2);border:0;padding:0;
   cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .pat-cell[data-v="0"]{box-shadow:inset 0 0 0 1px var(--border2)}
 /* the first cell of a beat: the ground above, and a harder outline with it */
@@ -1676,6 +1689,12 @@ body.painel .sec-body>.clear-btn:last-child,
    every other way into a page, but the full width of the screen and quieter
    than the controls above it: it is the exit from this screen, not another
    thing on it. The chevron says there is more behind it. */
+/* The way into the pattern, from inside the machine that plays it. Carl,
+   29-12-2026: "o botão de patern fica dentro disso." It is the same box as the
+   metronome's Options — a full-width bar with a chevron, which is what "there
+   is another screen behind this" looks like everywhere else in the app — so it
+   borrows opts-box and only needs its own spacing. */
+.opts-line-in{margin-top:var(--s3)}
 .panel-box.opts-box{width:100%;min-height:var(--h);padding:0 16px;
   flex-direction:row;align-items:center;justify-content:space-between;
   color:var(--text2);border-color:var(--border2);background:var(--bg3)}
@@ -2247,6 +2266,18 @@ body.sub .sec-body .info-line{text-align:center}
   margin-top:var(--s3);opacity:.8}
 .sig-foot .sig-select{font-size:15px!important;padding:2px 8px!important;min-width:0!important}
 .sig-foot .sig-unit{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em}
+/* …and on the metronome's own page it is not discreet any more. Carl,
+   29-12-2026: "aumentar o botão de escolha dos Beats por compasso aproveitando
+   que retirei o tipo de som." The two of them shared that foot; with the sound
+   gone to Options there is a line's worth of room and this is the one thing
+   left down here. Name on the left, target on the right, at the size of the
+   other answers on this screen rather than at a footnote's.
+   The !important is not swagger: the two rules above carry their own, being
+   written to beat the generic .sig-select, and this has to come past them. */
+.sig-foot.sig-grande{justify-content:space-between;opacity:1;gap:var(--s3)}
+.sig-foot.sig-grande .sig-unit{font-size:12px;color:var(--text2)}
+.sig-foot.sig-grande .sig-select{font-size:clamp(19px,2.6vh,26px)!important;
+  padding:8px 16px!important;min-width:3em!important;font-weight:600}
 /* How long the bar is, under a polyrhythm, is the first of the two numbers —
    so the picker that used to set it has nothing left to say and goes. It is the
    only thing on the tempo page that was still there doing nothing. */
@@ -2582,6 +2613,13 @@ body.teclaspag #keys-page.notas-doze .btn-wrap{grid-template-columns:repeat(3,1f
      a dial whose width is given — but with width back to auto there is then
      nothing left to work it out from, and the panel came out 26px wide, which
      is its own two paddings and a border. */
+  /* The circles keep their gap upright, where the height is there to spend.
+     Sideways it is the scarce thing: six lanes at 30 and 8 stood 24px taller
+     than the squares did, and the pattern already needed a scroll here to
+     reach the last voice. The circles stay circles and come back to the
+     footprint the squares had. */
+  .pat-cells,.pat-lanes{gap:3px}
+  .pat-cell{max-width:26px}
   body.afina .tuner-panel{aspect-ratio:auto;width:auto;height:auto;
     border-radius:var(--r);padding:var(--s3);
     flex:1 1 auto;min-height:0;container-type:normal;

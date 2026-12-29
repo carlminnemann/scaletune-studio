@@ -545,7 +545,13 @@ let state={
      a tablet. Written at the top level it renders at 0.446, which is the style
      to within a hair. Ghost notes are still a tap on the Level buttons away;
      what changes is which one you get without asking. */
-  custom:{grid:16,b16:1,b12:1,h16:[],h12:[],pen:3},
+  /* pen starts at 2, the middle. Carl, 29-12-2026: "deve começar sempre na
+     dinâmica média." It was 3, the hardest, so everything anybody wrote went
+     in at full force and had to be taken down afterwards. "Sempre" is already
+     true without anything else being done: the pen is a tool and not part of
+     the pattern, patLoadInto never carries it, so nothing restores it and
+     every session opens on this number. */
+  custom:{grid:16,b16:1,b12:1,h16:[],h12:[],pen:2},
   // In Drone the metronome is not the point, so there it is asked for
   metroInDrone:false,
   // Practice progressions: what changes each time the sequence comes round.
@@ -1777,7 +1783,7 @@ function loadDrums(){
   })
   .catch(()=>{
     drumsLoading=false;drumsFailed=true;
-    setStatus(tr('drums.failed','The drums could not load \u2014 the accompaniment is clicking instead.'));
+    setStatus(tr('drums.failed','The drums could not load \u2014 the drum machine is clicking instead.'));
   });
 }
 function drumHit(name,t,gain){
@@ -3031,7 +3037,7 @@ const TIMBRES=[
   {k:'vibraphone', label:'Vibraphone',  decays:true},
   {k:'sine',       label:'Sine',        decays:false},
 ];
-const APP_VERSION='studio-2026-12-29g';
+const APP_VERSION='studio-2026-12-29h';
 const DEFAULT_WAVE='sine';
 // A drone is a held tone to tune against, so it opens on the voice that sounds
 // like an instrument rather than a test tone. The sequence modes open on the
@@ -3592,7 +3598,9 @@ const PAGINAS={
      /* accentsTouched, not the accents themselves: the default downbeat differs
         between Metro and the note modes, so comparing the array marked the box
         the moment the mode was entered. */
-     mexeu:ou(dif('bpm','clickVol','clickSound','sig','accentsTouched'),
+     /* clickSound is no longer one of these: the sound left this page for a
+        box of its own, and a page is marked by what it still holds. */
+     mexeu:ou(dif('bpm','clickVol','sig','accentsTouched'),
               dif('poly','polyVolA','polyVolB'),difP('followBars')),
      diz:()=>tr('sum.bpm','{n} BPM',{n:state.bpm})+' · '
             +(state.poly.on?tr('sum.against','{a} against {b}',{a:state.poly.a,b:state.poly.b})
@@ -3614,15 +3622,25 @@ const PAGINAS={
        restartIfPlaying();
      },
      diz:()=>state.metroInDrone?tr('common.on','On'):tr('common.off','Off')},
+    /* Which click, as a question of its own. Carl, 29-12-2026: "no metronomo
+       passar o tipo de som para as opções." */
+    {k:'som',   bloco:'clicksound-block',nome:()=>tr('click.sound','Sound'),fica:true,
+     mexeu:dif('clickSound'),
+     diz:()=>clickVoice()==='digital'?tr('click.digital','Digital'):tr('click.wood','Wood')},
     {k:'sub',   bloco:'subdiv-block',  nome:()=>tr('subdivision','Subdivision'),fica:true,
      quando:()=>!(state.poly.on||(grooveOn()&&pulseOnly())),
      mexeu:ou(dif('subdiv','clickFollowsFigure'),difP('useSubdivList','subdivList','subdivDir')),
      diz:()=>subdivLabel(currentSubdiv())},
-    {k:'acc',   bloco:'groove-block',  nome:()=>tr('accompaniment','Accompaniment'),fica:true,
+    {k:'acc',   bloco:'groove-block',  nome:()=>tr('accompaniment','Drum machine'),fica:true,
      quando:()=>grooveAllowed()&&!state.poly.on,
      mexeu:difG('groove','kit','density','balladHat'),
      diz:()=>state.groove==='click'?tr('groove.click','Click'):grooveLabel(state.groove)},
+    /* Reached from inside the drum machine, not from a box beside it. dentroDe
+       and not quando:false — a page that fails its own quando is closed the
+       moment you open it, which would make the button inside the machine do
+       nothing at all. The page exists; it is only the grid that leaves it out. */
     {k:'pat',   bloco:'pattern-block', nome:()=>tr('pattern','Pattern'),fica:true,
+     dentroDe:'acc',
      quando:()=>grooveAllowed()&&!state.poly.on,
      mexeu:difG('custom'),diz:()=>resumoDe('pat-sum')},
     {k:'mix',   bloco:'mixer-block',   nome:()=>tr('mixer','Mixer'),fica:true,
@@ -3666,7 +3684,7 @@ const PAGINAS={
    silences, how often it moves on — and the band comes after it: the style, the
    pattern it plays and the levels it plays at. Elsewhere the metronome is one
    panel among several and keeps the order it has always had. */
-const ORDEM_METRO=['tempo','ondrone','sub','speed','count','gap','pass','acc','pat','mix'];
+const ORDEM_METRO=['tempo','ondrone','sub','som','speed','count','gap','pass','acc','pat','mix'];
 function paginasDoPainel(){
   const defs=PAGINAS[painelAberto];
   if(!defs)return null;
@@ -3924,6 +3942,9 @@ function buildPagRow(){
      grid is a place you can get lost in. */
   if(painelAberto==='metro-section'&&!paginaUnica('metro-section'))
     defs=defs.filter(d=>d.k!=='tempo');
+  /* And a page that belongs inside another one is not offered here either. It
+     is still a page and still opens — it is reached from the box that owns it. */
+  defs=defs.filter(d=>!d.dentroDe);
   row.innerHTML='';
   defs.forEach(d=>{
     const b=document.createElement('button');
@@ -6192,7 +6213,8 @@ const PANEL_FIELDS={
   freerange:{s:['freeSpan','freeSpanWanted','freeDirection','freeTop','repeatTurn']},
   progress:{s:['seqPattern'],arr:['seqCustom'],p:['rootMove','repeat','modesTour']},
   phrasing:{s:['alignPasses']},
-  tempo:{s:['bpm','clickVol','clickSound']},
+  tempo:{s:['bpm','clickVol']},
+  som:{s:['clickSound']},
   count:{s:['countBars','countWhen']},
   speed:{p:['tempoMode','tempoStep','tempoEvery','rampTo','rampMinutes','rampFrom']},
   gap:{p:['gapMode','gapMinutes','gapKeepOne']},
@@ -7899,7 +7921,7 @@ function buildGrooveRow(){
   if(q){
     const locked=grooveOn()&&state.groove!=='custom';
     q.disabled=locked;
-    q.title=locked?tr('sig.styleIsFour','the accompaniment styles are written in four'):'';
+    q.title=locked?tr('sig.styleIsFour','the drum machine styles are written in four'):'';
   }
   const info=document.getElementById('groove-info');
   if(info){
@@ -8021,7 +8043,7 @@ function patFromStyle(key){
    once for everything written at it. */
 function patToggle(voice,pos){
   const h=patAt(voice,pos);
-  const pen=Math.max(1,Math.min(3,state.custom.pen||3));
+  const pen=Math.max(1,Math.min(3,state.custom.pen||2));
   const a=patHits().filter(x=>x!==h);
   if(!h||patLevel(h)!==pen)a.push([pos,voice,PAT_VELS[pen]]);
   a.sort((x,y)=>x[0]-y[0]);patPut(a);
@@ -8066,7 +8088,7 @@ function buildPatternEditor(){
     pen.innerHTML='';
     [[1,tr('pen.ghost','Ghost')],[2,tr('pen.mid','Mid')],[3,tr('pen.accent','Accent')]].forEach(([v,label])=>{
       const b=document.createElement('button');
-      b.className='pick-btn pen-btn'+((state.custom.pen||3)===v?' active':'');
+      b.className='pick-btn pen-btn'+((state.custom.pen||2)===v?' active':'');
       b.dataset.v=String(v);
       b.innerHTML='<span class="pen-dot"></span>'+label;
       b.onclick=()=>{state.custom.pen=v;buildPatternEditor();};
@@ -9457,7 +9479,7 @@ function paintMixUsed(){
   });
   const note=document.getElementById('mix-note');
   if(!note)return;
-  if(!grooveOn())note.textContent=tr('mix.pickStyle','choose an accompaniment to hear these');
+  if(!grooveOn())note.textContent=tr('mix.pickStyle','choose a style to hear these');
   else if(state.groove==='custom')note.textContent=tr('mix.notYours','the faded ones are not in your pattern yet');
   else{
     const G=grooveDef();
