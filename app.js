@@ -3037,7 +3037,7 @@ const TIMBRES=[
   {k:'vibraphone', label:'Vibraphone',  decays:true},
   {k:'sine',       label:'Sine',        decays:false},
 ];
-const APP_VERSION='studio-2026-12-29h';
+const APP_VERSION='studio-2026-12-29i';
 const DEFAULT_WAVE='sine';
 // A drone is a held tone to tune against, so it opens on the voice that sounds
 // like an instrument rather than a test tone. The sequence modes open on the
@@ -8189,7 +8189,42 @@ function buildPatternEditor(){
      it lying about which beat that was. So the split is counted in beats and
      the cells follow. */
   const perBeat=patPerBeat(),beats=Math.max(1,Math.ceil(cells/perBeat));
-  const rowBeats=(room/cells<24)?Math.ceil(beats/2):beats;
+  /* How many beats go on a row. Carl, 29-12-2026: "no tempo simples aparecem
+     tipo 2 compassos e depois por baixo outros 2, e no tempo composto aparecem
+     os compassos todos seguidos muito mais pequenino."
+
+     He is right and it was worse than he said. The old line decided from the
+     CELL count — room/cells<24 — and compound time has fewer cells to a bar,
+     so it slipped under the threshold, stayed on one row, and ended up with
+     the SMALLER circles, which is backwards. Measured at 303px of room:
+
+        3 beats simple  12 cells  one row   21px      3 compound  9  one row 30px
+        4 beats simple  16 cells  two rows  30px      4 compound 12  one row 21px
+        7 beats simple  28 cells  two rows  15px      7 compound 21  two rows 21px
+
+     Three different circle sizes, and whether it wrapped flipped about with no
+     pattern anybody could learn.
+
+     So the decision is taken from the BEATS and the room, and deliberately
+     against the widest case — four cells to a beat, which is simple time —
+     whatever the subdivision actually is. That is the whole trick: measuring
+     both against simple time is what makes them come out the same shape, and
+     compound then draws the same layout with fewer, bigger circles under the
+     30px cap. 4/4 is two rows of two beats in both. Nothing is hidden and
+     there is no gesture to discover.
+
+     Where the room is there — sideways, a tablet, a desktop — the loop ends
+     with every beat on one row, which is what a drum machine looks like. */
+  const ALVO=28;                 // the smallest circle worth putting a finger on
+  const GAP=4;                   // --s1, the gap between cells
+  const PIOR=4;                  // cells to a beat in simple time
+  const cabe=b=>{const n=b*PIOR;return (room-(n-1)*GAP)/n>=ALVO;};
+  let rowBeats=beats;
+  while(rowBeats>1&&!cabe(rowBeats))rowBeats--;
+  /* and then balanced, so three rows of two and a row of one never happens
+     where three rows of two and a half would have done. The rows are equal or
+     differ by the last one alone. */
+  rowBeats=Math.ceil(beats/Math.ceil(beats/rowBeats));
   const perRow=rowBeats*perBeat;
   const beatsPerRow=rowBeats;
 
@@ -8201,13 +8236,22 @@ function buildPatternEditor(){
        knows whether the beat is in this row and where along it. */
     const lanes=document.createElement('div');lanes.className='pat-lanes';
     lanes.dataset.b0=String(start/perBeat);
-    lanes.style.setProperty('--beat-n',String(Math.max(1,Math.ceil(count/perBeat))));
+    /* The row's width in beats, not what it happens to hold. A bar of seven
+       ends on a row with one beat in it, and the rule that lights the beat
+       being played is positioned as a fraction of this — told the row was one
+       beat wide, it would have drawn that beat across the whole screen. */
+    lanes.style.setProperty('--beat-n',String(beatsPerRow));
     PAT_VOICES.forEach(([voice,name])=>{
       const lane=document.createElement('div');lane.className='pat-lane';
       const label=document.createElement('div');label.className='pat-name';label.textContent=lab('patvoice',voice,name);
       const row=document.createElement('div');
       row.className='pat-cells';
-      row.style.gridTemplateColumns='repeat('+count+',1fr)';
+      /* perRow and not count: every row is laid out to the same width, so a
+         short last row keeps the column size of the ones above it and sits
+         under them. Given its own count, 1fr would have shared the whole
+         screen between the four cells of a lone beat and drawn them half as
+         big again as the rest of the bar. */
+      row.style.gridTemplateColumns='repeat('+perRow+',1fr)';
       for(let c=start;c<start+count;c++){
         const pos=offset+c*step;
         const cell=document.createElement('button');
@@ -8233,7 +8277,7 @@ function buildPatternEditor(){
     const spacer=document.createElement('div');
     const marks=document.createElement('div');
     marks.className='pat-ruler-cells';
-    marks.style.gridTemplateColumns='repeat('+Math.ceil(count/patPerBeat())+',1fr)';
+    marks.style.gridTemplateColumns='repeat('+beatsPerRow+',1fr)';
     const firstBeat=Math.floor(start/patPerBeat())+1;
     for(let b=0;b<Math.ceil(count/patPerBeat());b++){
       const sp=document.createElement('span');sp.textContent=String(firstBeat+b);marks.appendChild(sp);
