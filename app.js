@@ -3037,7 +3037,7 @@ const TIMBRES=[
   {k:'vibraphone', label:'Vibraphone',  decays:true},
   {k:'sine',       label:'Sine',        decays:false},
 ];
-const APP_VERSION='studio-2026-12-29j';
+const APP_VERSION='studio-2026-12-29k';
 const DEFAULT_WAVE='sine';
 // A drone is a held tone to tune against, so it opens on the voice that sounds
 // like an instrument rather than a test tone. The sequence modes open on the
@@ -11467,6 +11467,51 @@ function tecladoAfere(){
   document.addEventListener('pointerup',larga);
   document.addEventListener('pointercancel',larga);
   window.addEventListener('blur',()=>{tecladoSilencia();tecladoMostraNotas();});
+
+  /* What touch-action does not cover. Carl, 29-12-2026: "nao consigo utilizar
+     varios dedos, parece que ele vai assumir funções de touch do telefone ou
+     tablet."
+
+     The reconciliation above is not the problem — driven with three synthetic
+     fingers it plays C, E and G, and letting the middle one go leaves the other
+     two sounding. The touches are being taken away before they arrive.
+
+     Three ways that happens, none of them stopped by touch-action:none:
+
+     - WebKit has its own pinch and rotate events, gesturestart/change/end, and
+       touch-action does not suppress them. user-scalable=no has been ignored on
+       iOS since iOS 10, so on an iPad a second finger on the keys is read as a
+       zoom and the system keeps both. This is the one that matches "it takes
+       over the phone's touch functions" most exactly.
+     - Holding a note IS a long press. Android pops the context menu and iOS the
+       callout, and either cancels every touch in flight — the chord you were
+       holding stops mid-note.
+     - Two quick taps on one key is a double-tap, and a double-tap is a zoom.
+
+     All three are refused, and only over the board: the row above the keys is
+     buttons, and refusing a gesture there is what took that row out on Android
+     once before. gesturestart carries no touch list, only the midpoint between
+     the fingers, so that is what is tested. */
+  const sobreOTabuleiro=(x,y)=>{
+    const b=board();
+    if(!b||!b.offsetParent)return false;
+    const r=b.getBoundingClientRect();
+    return x>=r.left&&x<r.right&&y>=r.top&&y<r.bottom;
+  };
+  ['gesturestart','gesturechange','gestureend'].forEach(ev=>{
+    document.addEventListener(ev,e=>{
+      /* While fingers are already on the keys the gesture is never wanted,
+         wherever its midpoint fell: two fingers an octave apart have their
+         midpoint between them, which can be off the board entirely. */
+      if(Object.keys(teclasDedos).length||sobreOTabuleiro(e.clientX,e.clientY)){
+        if(e.cancelable)e.preventDefault();
+      }
+    },{passive:false});
+  });
+  document.addEventListener('contextmenu',e=>{
+    const b=board();
+    if(b&&b.offsetParent&&b.contains(e.target))e.preventDefault();
+  });
 })();
 
 /* ---------- undo ----------
