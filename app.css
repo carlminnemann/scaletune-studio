@@ -1816,7 +1816,6 @@ body.painel .sec-body>.clear-btn:last-child,
 
 /* Out of the arrow's way: the stepper reaches the top edge now and the mark sat
    shoulder to shoulder with it. */
-.start-badge{position:absolute;top:2px;left:5px;font-size:10px;color:var(--green-hi);font-weight:700}
 
 .control-row{display:flex;align-items:center;gap:12px;margin-bottom:1rem}
 .control-row label{font-size:13px;color:var(--text2);min-width:110px}
@@ -2772,7 +2771,6 @@ body.teclaspag #keys-page.notas-doze .btn-wrap{grid-template-columns:repeat(3,1f
      with its head shaved and it covered the arrow for raising the octave.
      Nothing is lost — the row of roots directly above says which note is the
      tonic, and says it by holding it lit. */
-  body.painel.frente .note-grid .start-badge{display:none}
   /* The help line goes. Sideways there are 167px for a picker of twelve
      roots, a picker of twelve notes and a bar, and a sentence explaining that
      tapping a note turns it on is the one thing here that can be learned once

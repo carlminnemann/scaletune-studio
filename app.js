@@ -3037,7 +3037,7 @@ const TIMBRES=[
   {k:'vibraphone', label:'Vibraphone',  decays:true},
   {k:'sine',       label:'Sine',        decays:false},
 ];
-const APP_VERSION='studio-2026-12-29i';
+const APP_VERSION='studio-2026-12-29j';
 const DEFAULT_WAVE='sine';
 // A drone is a held tone to tune against, so it opens on the voice that sounds
 // like an instrument rather than a test tone. The sequence modes open on the
@@ -7806,8 +7806,12 @@ function renderFreeNote(n){
   div.className='note-btn'+(isRoot&&sel?' start':sel?' active':'');
   // The octave stepper only exists once the note is armed — otherwise nudging
   // it would silently add a note the user never picked.
+  /* No word in the circle. Carl, 29-12-2026: "ja temos a informação em cima,
+     fica redundante." The root is named on the row above the grid, and the
+     button is still marked without it — .note-btn.start gives it the green
+     border and the green text. A badge that repeats what the page already
+     says is the one thing a button this size cannot afford. */
   div.innerHTML=
-    (isRoot?'<span class="start-badge">'+tr('free.rootBadge','root')+'</span>':'')+
     noteInnerHTML(spelledText(DEFAULT_SPELL[NOTES.indexOf(n)]),sel,state.freeSelected[n]);
   div.querySelectorAll('.oct-btn').forEach(b=>{
     b.onpointerdown=e=>{
