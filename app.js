@@ -3031,7 +3031,7 @@ const TIMBRES=[
   {k:'vibraphone', label:'Vibraphone',  decays:true},
   {k:'sine',       label:'Sine',        decays:false},
 ];
-const APP_VERSION='studio-2026-12-29f';
+const APP_VERSION='studio-2026-12-29g';
 const DEFAULT_WAVE='sine';
 // A drone is a held tone to tune against, so it opens on the voice that sounds
 // like an instrument rather than a test tone. The sequence modes open on the
@@ -10670,14 +10670,22 @@ function tunerLoop(){
   renderTuner(show);
 }
 
+let faceVerdeAte=0;   // see the hold in renderTuner
 function renderTuner(f){
   const noteEl=document.getElementById('tuner-note');
   const centsEl=document.getElementById('tuner-cents');
   const hzEl=document.getElementById('tuner-hz');
   const needle=document.getElementById('tuner-needle');
+  /* The whole face goes green when it is in tune, not just the note on it.
+     Carl, 29-12-2026: "é melhor para ver ao longe" — and that is the case:
+     the phone is on a stand an arm away and the player is looking down at
+     their hands, so what reaches them is a colour filling the corner of their
+     eye, not a reading they would have to stop and focus on. */
+  const face=document.querySelector('.tuner-panel');
   if(!noteEl)return;
   if(f===null){
     noteEl.textContent='—';noteEl.classList.remove('in-tune');
+    face&&face.classList.remove('in-tune');faceVerdeAte=0;
     centsEl.textContent='';centsEl.classList.remove('in-tune');
     /* Not listening, in a mode that listens from the moment you arrive, means
        the microphone was refused — so the line says what to do about it rather
@@ -10697,6 +10705,15 @@ function renderTuner(f){
   const inTune=Math.abs(cents)<2;
   noteEl.innerHTML=noteNameOfMidi(midi)+'<span class="oct">'+(Math.floor(midi/12)-1)+'</span>';
   noteEl.classList.toggle('in-tune',inTune);
+  /* The face holds its green a third of a second past the last good reading.
+     The note and the needle may flicker — they are small and you are reading
+     them — but a whole dial is most of the screen, and |cents|<2 on a real
+     note played by a real person crosses back and forth several times a
+     second. Flashing a screen that size at that rate is unpleasant to watch
+     and worse than unpleasant for some people. The hold costs nothing: a
+     third of a second after you actually lose the pitch, the colour goes. */
+  if(inTune)faceVerdeAte=performance.now()+350;
+  face&&face.classList.toggle('in-tune',performance.now()<faceVerdeAte);
   /* The line under the note is the second thing read on this screen and it was
      the one piece of the tuner still speaking English in every language. */
   centsEl.textContent=tr('tuner.cents','{n} cents',{n:(cents>0?'+':'')+cents.toFixed(1)})+

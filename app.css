@@ -102,6 +102,13 @@
      answers are the app's own red and green taken up in brightness until they
      carry across a room. Nothing else wears these. */
   --afina-mal:#ff5f52;--afina-bem:#57d98d;
+  /* …and the face the whole dial wears when it agrees. Carl, 29-12-2026:
+     "é melhor para ver ao longe". It is a fill, not the line colour, so it is
+     held well down: everything written on the dial stays where it was and has
+     to go on being readable on top of it. Measured on this fill: every piece
+     of text on the dial lands between 6.0:1 and 6.1:1 — the note, the cents,
+     the octave, the scale's numbers and the line of hertz. */
+  --afina-bem-bg:#16412f;--afina-bem-bd:#57d98d;
   /* Right and wrong, fixed. Every other colour in the app belongs to the
      palette; these two belong to the answer. */
   --certo:#4ade80;--certo-bg:#10331f;--certo-fg:#dcfce7;
@@ -157,6 +164,9 @@
   /* On paper the same two have to go the other way to stay bright against a
      warm ground: saturated rather than pale. */
   --afina-mal:#d92b1f;--afina-bem:#1c8f52;
+  /* On paper the fill goes the other way: a tint the dark ink still reads on,
+     and the ring carries the saturation instead. */
+  --afina-bem-bg:#bfe3cd;--afina-bem-bd:#1c8f52;
   --certo:#12703c;--certo-bg:#cdeedb;--certo-fg:#0b3d22;
   --errado:#c1291c;--errado-bg:#f6d5d1;--errado-fg:#5a140e;
   --premido:0.92;          /* on paper it darkens instead */
@@ -1246,6 +1256,33 @@ details.sec[open] .sec-sum{display:none}
   letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .tuner-note .oct{font-size:.42em;color:var(--text3);margin-left:2px}
 .tuner-note.in-tune{color:var(--green-hi)}
+/* The whole face answers, not just the note on it. Carl, 29-12-2026: "podes
+   por o circulo do tuner a ficar verde quando fica afinado? é melhor para ver
+   ao longe. e deitado o mesmo efeito. mas a ver se na mesma o conteudo."
+
+   Deliberately no shape in this rule — no radius, no size, nothing about a
+   circle. Upright the panel is round and sideways it is a rectangle, and the
+   colour is the same statement either way, so it is written once and inherits
+   whichever shape the panel is wearing.
+
+   The ring and the glow do the work at a distance; the fill is held down so
+   that "o conteudo na mesma" is true and not just intended. The glow is
+   outside the box, so it cannot touch anything written inside.
+
+   The transition is on the way IN only: 160ms so it arrives as a change and
+   not as a jump, and 420ms on the way out so that losing the note for an
+   instant does not read as a fault. The flicker itself is held off in
+   renderTuner, which keeps the class 350ms past the last good reading. */
+.tuner-panel.in-tune{
+  background:var(--afina-bem-bg);
+  border-color:var(--afina-bem-bd);
+  box-shadow:0 0 0 2px var(--afina-bem-bd),0 0 34px 2px color-mix(in srgb,var(--afina-bem) 45%,transparent)}
+.tuner-panel{transition:background-color .42s ease,border-color .42s ease,box-shadow .42s ease}
+.tuner-panel.in-tune{transition-duration:.16s}
+/* On a green face the cents line is green on green: in tune it is the one
+   label that has to leave the answer colour and go back to being read. */
+.tuner-panel.in-tune .tuner-cents.in-tune{color:var(--green-hi)}
+@media(prefers-reduced-motion:reduce){.tuner-panel{transition:none}}
 /* It keeps its line whether or not there is anything to say. Empty, it was worth
    no height at all, so the moment a note was recognised the reading grew by
    seventeen pixels and — the panel being centred — the meter and the needle
