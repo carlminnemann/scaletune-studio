@@ -2454,7 +2454,92 @@ body.teclaspag #keys-page.notas-doze .btn-wrap{grid-template-columns:repeat(3,1f
   /* Sideways there is width: a page uses all of it, and a row of answers takes
      as many columns as fit rather than two long ones. Not the stacked answers —
      wide and short is what they are for — and not the twelve notes. */
-  body.sub .container{max-width:none}
+  /* Sideways there is width, and the front of a mode had been refusing it: 560
+     of 844, with the content stacked down a narrow strip and cut off at the
+     bottom. A page already took the whole width; the front now does too. */
+  body.sub .container,body.painel.frente .container{max-width:none}
+  /* And the front lays itself across that width instead of down. The scale's
+     chooser: the root and the way out in a narrow left-hand column, the six
+     families filling the rest, two rows instead of three. 374px of content in
+     173 of room became 124 — it fits, with nothing cut and nothing to scroll.
+     Measured sideways on a 844x390 phone. */
+  body.painel.frente #sec-scales>.sec-body{
+    display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);
+    /* max-content, and not the default: the families span these rows, and a
+       spanning item satisfied by rows 1 and 3 alone leaves row 2 at 2px — the
+       way out was being drawn on top of the Clear button. Each row takes its
+       own content first, and the span fills what is left. */
+    grid-template-rows:repeat(4,max-content);
+    column-gap:var(--s4);row-gap:var(--s1);align-content:start}
+  /* The root is a headline in a column 190 wide; sideways the height is what
+     is scarce, not the width, so it stops being one. */
+  body.painel.frente #root-box{min-height:0;padding:6px 10px}
+  /* Single and Study list come down with everything else. The row sits above
+     the panel and takes its height off it, so twelve pixels here are twelve
+     the chooser gets — and they are what the line naming the scale needed. */
+  body.painel.frente #listmode-row .mode-btn{height:32px}
+  body.painel.frente #root-box .root-big{font-size:28px;line-height:1.1}
+  body.painel.frente #sec-scales>.sec-body>#root-box{grid-area:1/1}
+  body.painel.frente #sec-scales>.sec-body>#scales-opts-line{grid-area:2/1;align-self:start}
+  /* Clear goes under them in the same column. Left unplaced, it and the line
+     below auto-flowed into rows of their own under the families and put the
+     body one pixel past its bottom — a scrollbar for nothing, on a screen that
+     had just been made to fit. */
+  body.painel.frente #sec-scales>.sec-body>#pitch-clear{
+    grid-area:3/1;align-self:start;margin-top:0}
+  body.painel.frente #sec-scales>.sec-body>#fam-row{grid-area:1/2/4/3;align-content:start}
+  /* The spelling gets a line of its own under both columns, and not a place in
+     the narrow one: "Dó Jónio — Dó, Ré, Mi, Fá, Sol, Lá, Si" in 190px showed
+     the word Si and nothing else. It is the one line here that is there to be
+     read, so it gets the width and stays on one line. */
+  body.painel.frente #sec-scales>.sec-body>#pitch-info{grid-area:4/1/5/3}
+  /* gridify writes a min-height onto this row from the number of lines it had
+     when it was measured — 141px for three rows of families. Sideways it is
+     three columns and two rows, and that stale minimum was handed to the grid
+     as a span across rows 1 to 3: row 1 already had the root box, row 3 the
+     Clear, so the remainder left row 2 at 2.5px and the way out was drawn over
+     the Clear button. The row asks for nothing and takes what it needs. */
+  /* and the boxes themselves come down from 66 to 52: two rows of them is the
+     tallest thing on this screen, and 66 is a height chosen for a thumb on a
+     phone held upright, with a whole screen to spend. Sideways there is 173px
+     for everything, and both numbers are a comfortable target. !important on
+     both because gridify writes them onto the element itself. */
+  body.painel.frente #fam-row{
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    min-height:0!important;grid-auto-rows:minmax(52px,auto)!important}
+  /* The twelve notes get the width too — six across and two down, where they
+     were four and three — but that one is in fitNoteGrids, not here: the
+     column count is written onto the element by hand after measuring a real
+     note, so a rule at this end is simply ignored.
+
+     Two rows of notes was not enough on its own: the drone still ran 53px past
+     the bottom and Free 154, because under the notes sit Clear and the way
+     out, and in Free a whole second picker above them. So the same shape as
+     the scale's — the short controls in a narrow column, the notes taking the
+     rest. Free's root row keeps the full width across the top: twelve notes
+     squeezed into a 190px column is not a picker, it is a list of slivers. */
+  body.painel.frente #drone-section>.sec-body,
+  body.painel.frente #sec-freenotes>.sec-body{
+    display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);
+    column-gap:var(--s4);row-gap:var(--s2);align-content:start}
+  body.painel.frente #drone-section>.sec-body>.legend{grid-area:1/2}
+  body.painel.frente #drone-section>.sec-body>#drone-grid{grid-area:2/2/4/3}
+  body.painel.frente #drone-section>.sec-body>#drone-clear{grid-area:1/1;align-self:start}
+  body.painel.frente #drone-section>.sec-body>.opts-line{grid-area:2/1;align-self:start}
+  /* Free has two pickers, so both want the width: the root across the top as
+     one row of twelve rather than two of six, the notes under it. Its label
+     steps aside into the narrow column and reads across at the row it names. */
+  body.painel.frente #sec-freenotes>.sec-body>.group-label{grid-area:1/1;align-self:center}
+  body.painel.frente #sec-freenotes>.sec-body>#free-root-row{grid-area:1/2}
+  body.painel.frente #sec-freenotes>.sec-body>.legend{grid-area:2/2}
+  body.painel.frente #sec-freenotes>.sec-body>#free-grid{grid-area:3/2/5/3}
+  body.painel.frente #sec-freenotes>.sec-body>#free-clear{grid-area:2/1;align-self:start}
+  body.painel.frente #sec-freenotes>.sec-body>.opts-line{grid-area:3/1;align-self:start}
+  body.painel.frente #free-root-row{
+    grid-template-columns:repeat(12,minmax(0,1fr));margin-bottom:0!important}
+  /* and the way out stops carrying a panel's worth of padding and its rule:
+     in a column of its own it is already apart from everything. */
+  body.painel.frente .opts-line{padding:0;border-top:0}
   body.sub .pagina-aberta .btn-wrap:not(.notas):not(.pilha):not(.unica){
     grid-template-columns:repeat(auto-fit,minmax(130px,1fr))!important}
   /* the page below is tight enough already; the button gives back what the gap

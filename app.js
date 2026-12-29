@@ -3031,7 +3031,7 @@ const TIMBRES=[
   {k:'vibraphone', label:'Vibraphone',  decays:true},
   {k:'sine',       label:'Sine',        decays:false},
 ];
-const APP_VERSION='studio-2026-12-29a';
+const APP_VERSION='studio-2026-12-29b';
 const DEFAULT_WAVE='sine';
 // A drone is a held tone to tune against, so it opens on the voice that sounds
 // like an instrument rather than a test tone. The sequence modes open on the
@@ -10367,15 +10367,23 @@ function measureNoteCell(force){
 }
 /* Four across where four across fits, fewer where it does not. minmax(0,1fr)
    so a track may be narrower than its contents rather than pushing the grid
-   past the panel — belt as well as braces, since the count already prevents it. */
+   past the panel — belt as well as braces, since the count already prevents it.
+
+   Six across sideways, where the shortage is height and not width. Four was a
+   ceiling meant for a phone held upright, and laid on its side it turned the
+   twelve notes into 198px slabs stacked three rows deep on a screen with room
+   for two — the bottom row and everything under it cut off mid-button. Six
+   leaves each note about 128 wide, which is still a target for a thumb. */
 function fitNoteGrids(force){
   const need=measureNoteCell(force);
   if(!need)return;
+  const deitado=matchMedia('(max-height:520px) and (orientation:landscape)').matches;
+  const teto=deitado?6:4;
   document.querySelectorAll('.note-grid').forEach(g=>{
     const room=g.clientWidth;
     if(!room)return;                 // inside a panel that is still folded away
     const gap=parseFloat(getComputedStyle(g).gap)||7;
-    const cols=Math.max(2,Math.min(4,Math.floor((room+gap)/(need+gap))));
+    const cols=Math.max(2,Math.min(teto,Math.floor((room+gap)/(need+gap))));
     g.style.gridTemplateColumns='repeat('+cols+',minmax(0,1fr))';
   });
 }
