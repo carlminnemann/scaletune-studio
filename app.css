@@ -867,8 +867,18 @@ body.sub details.fam>summary{display:none}
 body.sub details.fam{border:0;background:none;margin:0}
 
 /* Single or Study list governs every panel, so it belongs with the boxes and
-   not inside one of them. */
+   not inside one of them — but the front of a mode is a panel now, and the
+   front is where you choose what to practise. Hidden there, the app stopped
+   saying it can work from a list at all, which is half of what it does. It
+   stays on the front and goes away one level in, as before. */
 body.painel #listmode-row,body.painel #listlink-row{display:none}
+body.painel.frente #listmode-row{display:grid}
+body.painel.frente #listlink-row{display:flex}
+/* and nowhere else inside the mode: moving it to the front left it standing on
+   Options as well, which is the same control in two places — worse than it
+   being in either of them, because now neither is where it lives. */
+body.caixas:not(.painel) #listmode-row,
+body.caixas:not(.painel) #listlink-row{display:none}
 body.painel details.sec>summary{display:none}
 /* A panel drawn as a panel is a rounded card that clips its own corners. Inside
    a mode it is not drawn at all — no border, no ground — but it went on
@@ -1521,12 +1531,12 @@ body.painel .sec-body>.clear-btn:last-child,
    every other way into a page, but the full width of the screen and quieter
    than the controls above it: it is the exit from this screen, not another
    thing on it. The chevron says there is more behind it. */
-.panel-box.metro-opts{width:100%;min-height:var(--h);padding:0 16px;
+.panel-box.opts-box{width:100%;min-height:var(--h);padding:0 16px;
   flex-direction:row;align-items:center;justify-content:space-between;
   color:var(--text2);border-color:var(--border2);background:var(--bg3)}
-.panel-box.metro-opts::after{content:'›';font-size:1.3em;line-height:1;
+.panel-box.opts-box::after{content:'›';font-size:1.3em;line-height:1;
   color:var(--text3);margin-left:12px}
-.panel-box.metro-opts:active{color:var(--text)}
+.panel-box.opts-box:active{color:var(--text)}
 .ex-moving{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:var(--s3);
   font-size:11px;color:var(--text2);font-style:italic}
 /* An exercise on its way out. It opens where the row it belongs to is, like
@@ -2409,6 +2419,28 @@ body.teclaspag #keys-page.notas-doze .btn-wrap{grid-template-columns:repeat(3,1f
      it goes, as it did: the row is worth more as page than as name. */
   body:not(.home):not(.ouvido):not(.cabeca-na-barra) .header{display:none}
   body:not(.home):not(.ouvido) .mode-bar{margin-bottom:0.5rem}
+  /* A panel is a flex child that gives up its height and hides what will not
+     fit, so the page's own scroller never learns there is more: sideways, the
+     drone's Clear and Options sat 126px past the bottom edge of a panel that
+     reported nothing to scroll. Unreachable, not merely off-screen.
+
+     Measured, not guessed: 227 tall, 353 of content. The body inside the panel
+     scrolls, and the panel keeps clipping as it did.
+
+     The body and not the panel: a <details> scrolled with its own summary and
+     margins in the scroll height, 366 against a 175-tall body, so scrolling it
+     to the end carried the content clean out of the window and left the screen
+     blank. The body's scroll height is the content's.
+
+     Letting the panel take its natural height instead, so the page's own
+     scroller carries it, is the tidier shape and does not work here:
+     #pitch-section sits between the panel and the scroller as another flex
+     child that gives up its height, so the page still reported nothing to
+     scroll. That is the whole landscape flex chain, and a job of its own.
+
+     Where it already fitted there is no overflow to reach and nothing
+     changes. */
+  body.painel details.sec>.sec-body{overflow-y:auto;min-height:0}
   /* In the bar: the name and the three buttons at the right-hand end of it,
      small, sharing the row the way back already has. */
   body.cabeca-na-barra .mode-bar{min-height:30px}
@@ -2474,5 +2506,5 @@ body.teclaspag #keys-page.notas-doze .btn-wrap{grid-template-columns:repeat(3,1f
   body.sub:not(.bolinhas) .sec-body:has(>.pagina-aberta~.pagina-aberta) #metro-opts-line{
     grid-area:3/1;align-self:end;justify-self:start}
   body.sub:not(.bolinhas) .sec-body:has(>.pagina-aberta~.pagina-aberta)
-    #metro-opts-line .panel-box.metro-opts{width:auto;padding:0 14px}
+    #metro-opts-line .panel-box.opts-box{width:auto;padding:0 14px}
 }

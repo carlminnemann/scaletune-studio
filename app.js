@@ -395,14 +395,30 @@ function rootLabelFor(pc){
   return r?noteText(r.letters[0],r.accs[0]):spelledText(DEFAULT_SPELL[pc]);
 }
 
+/* Declared up here, and not beside the sampler where they used to sit, because
+   the fresh state below picks a note and needs them: a const is not hoisted. */
+const FREE_DEFAULT_OCT=3,DRONE_DEFAULT_OCT=3;
+
 let state={
   mode:'drone',
   // what the notes are called on the screen; nothing about the sound
   noteNames:'letters',
-  droneSelected:{},          // pitch class -> octave; a drone may be a chord
+  /* pitch class -> octave; a drone may be a chord.
+
+     A C to begin with, and below a C major scale and a C major chord, because
+     a mode that opens on its own instrument opens with Start under your thumb
+     and Start has to do something. Fresh, all three of these were empty: the
+     button was lit, looked normal, and played an empty sequence. That was
+     survivable while the first screen was a grid of boxes telling you to go
+     and choose; it is not survivable now that you land on the chooser.
+
+     The choice is on the screen you land on, already marked, one tap from
+     being something else — the app answers its own question out loud rather
+     than silently, which is what 60 BPM has always done for the metronome. */
+  droneSelected:{C:DRONE_DEFAULT_OCT},
   root:'C',rootOct:3,
-  scaleGroup:null,scaleName:null,
-  chordGroup:null,chordName:null,
+  scaleGroup:'gregorian',scaleName:'Ionian',   // Ionian is the major scale
+  chordGroup:'triad',chordName:'Major',
   // span/rootOct are what is playing now; the "Wanted" values are what the user
   // asked for, so a range clamp can be undone once the key allows it again
   span:1,spanWanted:1,rootOctWanted:3,direction:'up',startDeg:0,
@@ -464,7 +480,7 @@ let state={
   keyTimbre:'piano-real',
   /* How much keyboard is on the screen when the phone is held sideways. */
   keyOctaves:2,
-  freeSelected:{},freeRoot:'C',freeSpan:1,freeSpanWanted:1,freeDirection:'up',
+  freeSelected:{C:FREE_DEFAULT_OCT},freeRoot:'C',freeSpan:1,freeSpanWanted:1,freeDirection:'up',
   /* Whether a free set of notes takes its first note again an octave up before
      it turns back. C E G with it is C E G C; without it the line is the three
      notes and nothing else. A scale always takes its octave — that is what an
@@ -814,7 +830,6 @@ function countTick(){
 const NOTE_LENS=[{k:'sub',label:'Per figure'},{k:'beat',label:'Per beat'},{k:'bar',label:'Per bar'}];
 
 let sequence=[];
-const FREE_DEFAULT_OCT=3,DRONE_DEFAULT_OCT=3;
 let audioCtx=null,masterGain=null,masterLimit=null;
 /* How much of full scale the app is allowed to use, before the limiter. */
 const SAIDA=0.85;
@@ -3016,7 +3031,7 @@ const TIMBRES=[
   {k:'vibraphone', label:'Vibraphone',  decays:true},
   {k:'sine',       label:'Sine',        decays:false},
 ];
-const APP_VERSION='studio-2026-12-28b';
+const APP_VERSION='studio-2026-12-29a';
 const DEFAULT_WAVE='sine';
 // A drone is a held tone to tune against, so it opens on the voice that sounds
 // like an instrument rather than a test tone. The sequence modes open on the
@@ -3107,14 +3122,19 @@ function pintaCasa(){
     :(state.mode==='keys'&&teclaPag)?(teclaPag==='nota'?tr('keys.startOn','Starts on'):tr('sec.timbre','Timbre'))
     :(state.mode==='ear'&&earPag)?earNomeDaPagina()
     :(state.mode==='ear'&&state.ear.kind)?earKindLabel(state.ear.kind)
-    /* The metronome's own page is not a page called Tempo any more, it is the
-       metronome: the bar says so, in Metro and in every panel that holds one.
-       Behind Options the bar goes back to naming the panel, because there you
-       really are one level in. */
+    /* The front of a mode is the mode. The bar names what you came for — the
+       metronome, the drone's notes, the scale — and not the panel that holds
+       it: at the front door the panel's own name is plumbing. */
+    :naFrenteDoModo()?modeLabel(state.mode)
+    /* A metronome reached from inside another mode is still the metronome and
+       not a page called Tempo, but there it is a panel and wears the panel's
+       name. */
     :(painelAberto==='metro-section'&&subPag==='tempo'&&!paginaUnica('metro-section'))
-      ?(state.mode==='metro'?modeLabel(state.mode):soTexto(nomeDoPainel('metro-section')))
-    // and the boxes behind it are Options, named after the box that opened them
-    :(painelAberto==='metro-section'&&!subPag&&!paginaUnica('metro-section'))
+      ?soTexto(nomeDoPainel('metro-section'))
+    /* and the grids behind Options are Options, named after the box that opens
+       them, because there you really are one level in */
+    :(nasOpcoesDoModo()
+      ||(painelAberto==='metro-section'&&!subPag&&!paginaUnica('metro-section')))
       ?tr('metro.options','Options')
     :(subPag&&(painelAberto==='sec-scales'||PAGINAS[painelAberto]))?nomeDaSub()
     :(painelAberto&&state.mode==='metro')?modeLabel(state.mode)
@@ -3150,13 +3170,18 @@ function entraModo(m){
   /* Nothing is remembered between visits, the score included: coming into Ear
      is starting a round, not resuming one. */
   if(m==='ear'){earZera();state.ear.kind=null;}
-  /* Metro opens on the metronome. It used to open on the metronome's nine
-     boxes, which is the app asking what you want before handing you what you
-     came for — the tuner listens the moment you enter it and the keyboard is
-     already there to be played, and this was the one instrument that opened on
-     a questionnaire. The rest of what it can do is behind Options. */
-  if(m==='metro'){painelAberto='metro-section';subPag='tempo';}
   setMode(m);
+  /* A mode opens on its front: the metronome, the drone's notes, the scale.
+     What used to be here — a grid of boxes naming everything the mode can do —
+     is Options now, and Options is a tap away on the screen you land on.
+
+     Through abrePainel, and after setMode, not by setting the two variables by
+     hand: a panel is a <details>, and the one that is open has to be opened.
+     Set by hand it measured as laid out and drew nothing, because the element
+     was still closed. Metro got away with it only because its page machinery
+     forces its blocks open from somewhere else. */
+  const frente=frenteDoModo();
+  if(frente)abrePainel(frente);
   /* The tuner listens, and there is nothing to press. A mode you go to in order
      to hear yourself should be hearing you by the time it is on the screen —
      and the tap that opened it is the gesture a browser wants before it will
@@ -3232,8 +3257,20 @@ function voltaHome(){
     if(paginaUnica(painelAberto)){subPag=null;fechaPainel();return;}
     fechaSub();return;
   }
+  /* Out of the front of a mode is out of the mode: the notes, the scale, the
+     metronome — there is nothing behind them but home. Checked before the rule
+     under it, which would otherwise drop you on Options, a screen you did not
+     walk through to get here. */
+  if(painelAberto&&painelAberto===frenteDoModo()){
+    subPag=null;
+  } else
   // and inside a panel, back is back to the mode's boxes
   if(painelAberto&&paineisDoModo()){fechaPainel();return;}
+  else
+  /* And out of Options is back to the front. Options is one level in now, so
+     closing it cannot be leaving the mode — that would strand you with no way
+     back to the thing you came for. */
+  if(nasOpcoesDoModo()){abrePainel(frenteDoModo());return;}
   if(state.playing)togglePlay();
   stopTuner();
   emCasa=true;
@@ -3262,9 +3299,17 @@ function abreSub(k){
 /* Everything else the metronome can do. It is one tap from the metronome and
    one tap back, and it is a box rather than a word in a corner because on this
    screen a box is what a thing you can press looks like. */
-function abreOpcoesDoMetro(){
-  if(painelAberto!=='metro-section')return;
-  fechaSub();
+/* The one way to everything the mode can also do, from the front of the mode.
+   Where the front is a panel with pages of its own — the metronome — Options
+   is that panel's own grid, so closing the page is enough. Where the front is
+   the panel itself — the drone's notes, the scale, the free set — Options is
+   the mode's grid, which means closing the panel. One box, one name, two
+   depths: the user is told neither and should not have to care. */
+function abreOpcoesDoModo(){
+  const frente=frenteDoModo();
+  if(!frente||painelAberto!==frente)return;
+  if(subPag){fechaSub();return;}
+  if(paineisDoModo())fechaPainel();
 }
 function fechaSub(){
   if(!subPag)return;
@@ -3333,6 +3378,10 @@ function arrumaEscalas(){
   const naFrente=dentro&&!subPag;
   mostra('root-box',naFrente);
   mostra('fam-row',naFrente);
+  /* Options travels with the front of the mode, so it comes and goes with the
+     families — inside one, Back is already the way out and a second one would
+     be two doors side by side. */
+  mostra('scales-opts-line',naFrente&&frenteDoModo()==='sec-scales');
   mostra('root-cap-line',dentro&&subPag==='root');
   mostra('root-row',dentro&&subPag==='root');
   const listas=state.mode==='arpeggio'?'arp-lists':'scale-lists';
@@ -3916,6 +3965,40 @@ const PAINEIS_POR_MODO={
   drone:['drone-section','metro-section','sec-sound'],
 };
 function paineisDoModo(){return PAINEIS_POR_MODO[state.mode]||null;}
+/* ---------- the front of a mode ----------
+   The one thing the mode is for, which is what entering it hands you. The grid
+   of boxes — what used to be the front door — is now Options, one level in.
+
+   Carl, 29-12-2026, after the metronome moved: "no drone pode ficar logo,
+   aparecerem logo as notas e depois as opções". The same complaint, and the
+   same answer, for every mode whose first screen was a questionnaire: the
+   tuner listens the moment you enter it, the keyboard is there to be played,
+   and these four asked you what you wanted before handing you anything.
+
+   The name modes have no entry on purpose. The tuner, the keyboard and Ear
+   have no panel grid to begin with — nothing to be in front of. */
+const FRENTE_DO_MODO={
+  drone:'drone-section',
+  scale:'sec-scales', arpeggio:'sec-scales',
+  free:'sec-freenotes',
+  metro:'metro-section',
+};
+function frenteDoModo(m){return FRENTE_DO_MODO[m||state.mode]||null;}
+/* Standing in Options: inside a mode, on its grid of boxes with none of them
+   open. Metro has no such grid — its panel is the whole mode — so there is no
+   Options level to stand on there and Back from its front goes straight out.
+   Asking for the grid rather than just for a front is what keeps that true: a
+   mode with nowhere to go back to must never send you back. */
+function nasOpcoesDoModo(){
+  return !emCasa&&!pastaAberta&&!painelAberto&&!!frenteDoModo()&&!!paineisDoModo();
+}
+/* Standing on the front itself. The metronome's front is a page of its panel;
+   every other front is the panel, with no page open. */
+function naFrenteDoModo(){
+  const f=frenteDoModo();
+  if(!f||painelAberto!==f||pastaAberta)return false;
+  return f==='metro-section'?(subPag==='tempo'):!subPag;
+}
 function temMenuDePaineis(){return !!paineisDoModo()&&!pastaAberta&&!emCasa;}
 function abrePainel(id){
   painelAberto=id;
@@ -3978,7 +4061,13 @@ function buildPanelRow(){
   const ids=paineisDoModo();
   row.innerHTML='';
   if(!ids)return;
+  /* Options does not offer the screen it was opened from. The notes, the
+     scale, the metronome are the front of the mode, not one of the things it
+     can also do, and a box leading back to where you just were teaches people
+     that this grid is somewhere you can get lost. */
+  const frente=frenteDoModo();
   ids.forEach(id=>{
+    if(id===frente)return;
     const d=document.getElementById(id);
     if(!d||d.dataset.foraDoModo==='1')return;
     const b=document.createElement('button');
@@ -4009,6 +4098,11 @@ function arrumaPaineis(){
   if(row)row.style.display=(menu&&!emCasa)?'':'none';
   document.body.classList.toggle('caixas',!!(menu&&!emCasa&&ids));
   document.body.classList.toggle('painel',!!painelAberto&&!pastaAberta);
+  /* The front of a mode is a panel, but it is also the mode's own first screen,
+     and a few things belong to the mode rather than to the panel — Single and
+     Study list above all. Those were hidden by "a panel is open", which used to
+     mean "you have gone one level in" and no longer does. */
+  document.body.classList.toggle('frente',naFrenteDoModo());
   /* Metro is the one mode with no menu of panels — the metronome is the mode —
      so this returned here without ever reaching the pages, and nothing cleared
      what the pages had left on the body. Which is why the drawer's own name

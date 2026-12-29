@@ -239,6 +239,13 @@
     </div>
     <div class="note-grid free-grid" id="drone-grid"></div>
     <button class="clear-btn" id="drone-clear" onclick="clearDrone()" data-t="clear">✕ Clear</button>
+    <!-- The way to the metronome and the timbre. This panel is the front of
+         the drone now, so the rest of the mode travels on it. -->
+    <div class="mgroup opts-line">
+      <button class="panel-box opts-box" type="button" onclick="abreOpcoesDoModo()">
+        <span data-t="metro.options">Options</span>
+      </button>
+    </div>
   </div>
 </details>
 
@@ -258,6 +265,14 @@
         <span class="root-cap" data-t="sec.root">Root</span>
       </button>
       <div id="fam-row"></div>
+      <!-- The front of the mode carries the way to the rest of it: range,
+           progressions, metronome, phrasing, timbre. Shown only on this front
+           screen — inside a family, Back is already the way out. -->
+      <div class="mgroup opts-line" id="scales-opts-line" style="display:none">
+        <button class="panel-box opts-box" type="button" onclick="abreOpcoesDoModo()">
+          <span data-t="metro.options">Options</span>
+        </button>
+      </div>
       <div class="group-label" id="root-cap-line" data-t="sec.root" style="display:none">Root</div>
       <div class="btn-wrap" id="root-row" style="margin-bottom:var(--s4)"></div>
       <div id="scale-lists">
@@ -357,6 +372,12 @@
       </div>
       <div class="note-grid free-grid" id="free-grid" style="margin-bottom:0"></div>
       <button class="clear-btn" id="free-clear" onclick="clearFree()" data-t="clear-3">✕ Clear</button>
+      <!-- The front of Free, so the rest of the mode travels on it. -->
+      <div class="mgroup opts-line">
+        <button class="panel-box opts-box" type="button" onclick="abreOpcoesDoModo()">
+          <span data-t="metro.options">Options</span>
+        </button>
+      </div>
     </div>
   </details>
   <details class="sec" id="sec-freerange">
@@ -547,7 +568,7 @@
        the metronome now, so its nine other boxes are not what you are shown on
        the way in — they are a thing you ask for, and this is where you ask. -->
   <div class="mgroup" id="metro-opts-line">
-    <button class="panel-box metro-opts" id="metro-opts" type="button" onclick="abreOpcoesDoMetro()">
+    <button class="panel-box opts-box" id="metro-opts" type="button" onclick="abreOpcoesDoModo()">
       <span data-t="metro.options">Options</span>
     </button>
   </div>
