@@ -803,6 +803,45 @@ body.sub #sec-scales::details-content,body.sub details.fam::details-content{
   display:flex;flex-direction:column;flex:1 1 auto;min-height:0;height:auto}
 body.sub #root-cap-line,body.sub #pitch-info,body.sub #pitch-clear,
 body.sub #blue-line,body.sub #blue-info{flex:0 0 auto}
+/* And the same on the front of a mode, which the rule above predates.
+   Carl, 29-12-2026: "aquele sitio pequeno onde dizes quais sao as notas, fica
+   escondido no telefone e no computador passa a esondido quando ponho play."
+
+   A row of fixed size has to say so. The Options line is 18px of padding
+   around a 36px button — 72px, and nothing about it is elastic. Squeezed by
+   the flex column to 36 it does not make its button smaller: the padding
+   pushes the button out of the bottom of its own box, where it paints over
+   whatever is under it, which here is the line that spells the notes. The
+   boxes' own rects never overlap, so only a hit test at the point finds it.
+
+   Two ways in, which is why it looked like two faults: a phone, where the
+   room was never there, and a computer the moment Play puts the note readout
+   on screen and takes 60px away. Arpeggio escapes on both because two
+   families leave room where six do not.
+
+   The rule that does the squeezing catches it by its NAME:
+
+     body.painel .sec-body>div[id$="-line"]{flex:1 1 auto;min-height:0}
+
+   written for the metronome's blocks, which genuinely should grow into the
+   room. The Options line is caught by it only because its id ends in -line,
+   and that selector beats a bare class, so the fix has to be written at the
+   same specificity rather than hopefully. min-height goes back to auto in the
+   same breath: 0 is the other half of the permission to disappear. */
+body.painel .sec-body>div[id$="-line"].opts-line{flex:0 0 auto;min-height:auto}
+/* And the band itself stops being 18px of air on all four sides of a 36px
+   button. Holding it to its true 72px was right and cost 36px of a screen
+   that, with the note readout on it, was 25px short to begin with — the fix
+   for the spelling line put Clear under the readout instead. The padding is
+   decoration: sideways it was already being thrown away, and without it the
+   capsule lines up with the boxes above instead of sitting inset from them.
+   36 + 8 = 44, and the screen fits while it plays.
+
+   Both classes, because .mgroup carries the 18px and sits further down the
+   file: at equal specificity the later one wins, and a bare .opts-line here
+   loses silently. */
+.mgroup.opts-line{padding:var(--s2) 0 0}
+body.painel.frente #pitch-info,body.painel.frente #pitch-clear{flex:0 0 auto}
 body.sub #sec-scales .btn-wrap{flex:1 1 auto;min-height:min-content;grid-auto-rows:min-content;align-content:center;align-content:safe center}
 /* The other panels' fronts and pages, filling the same way. */
 /* The front of a panel is a grid of boxes that shares out the screen, so its
