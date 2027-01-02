@@ -3072,7 +3072,7 @@ const TIMBRES=[
   {k:'vibraphone', label:'Vibraphone',  decays:true},
   {k:'sine',       label:'Sine',        decays:false},
 ];
-const APP_VERSION='studio-2026-12-29m';
+const APP_VERSION='studio-2027-01-02a';
 const DEFAULT_WAVE='sine';
 // A drone is a held tone to tune against, so it opens on the voice that sounds
 // like an instrument rather than a test tone. The sequence modes open on the
@@ -3346,7 +3346,16 @@ function abreSub(k){
    the panel itself — the drone's notes, the scale, the free set — Options is
    the mode's grid, which means closing the panel. One box, one name, two
    depths: the user is told neither and should not have to care. */
+/* The first of those two depths does not belong to the front. A page open
+   inside a panel that has pages of its own is a page you leave by showing that
+   panel's grid, in whatever mode the panel was opened from — and the metronome
+   is the mode's front in Metro alone. Asking for the front before doing
+   anything meant the box that leads to the rest of the metronome answered only
+   there: in Drone, Scale, Arpeggio and Free, where the metronome is one panel
+   among several, it did nothing at all. Carl, 02-01-2027: "as opcoes do
+   metronomo nao funcionam sem ser no metronomo a solo. nao abrem." */
 function abreOpcoesDoModo(){
+  if(subPag&&PAGINAS[painelAberto]){fechaSub();return;}
   const frente=frenteDoModo();
   if(!frente||painelAberto!==frente)return;
   if(subPag){fechaSub();return;}
